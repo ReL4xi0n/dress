@@ -15,7 +15,7 @@
 "Tişört" = 't[- ]?shirt|tisort|\btee\b|\btees\b|atlet|tank ?top|singlet|vest_?top|\bbody\b|long ?sleeve|forma\b|jersey|(spor|kosu) ustu|_tops\b|_vest\b'
 "Polo" = '\bpolo( shirt)?'
 "Gömlek" = 'gomle[kg]|\bshirt|_shirt'
-"Sweatshirt" = 'sweat-?shirt|sweat\b|hoodie|kapusonlu|kapsonlu|svit?sort|\bpelus\b'
+"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|\bpelus\b'
 "Kazak ve hırka" = 'kaza[kg]|hirka|triko|\bknit|sweater|cardigan|jumper|pullover|suveter|crochet'
 "Ceket ve mont" = 'ceket|\bmont|kaban|yele[kg]|trenc|parka|palto|jacket|\bcoat|waistcoat|\bvest\b|puffer|bomber|ruzgarlik|yagmurluk|gilet|overshirt|anorak|softshell|\bdis giyim|outerwear'
 "Blazer ve takım elbise" = 'blazer|takim elbise|smokin|\bsuit|tuxedo'

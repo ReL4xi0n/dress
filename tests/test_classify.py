@@ -35,6 +35,14 @@ from bot.classify import category, color_group, norm_size, tr_lower
     (("pullandbear", ["BATHROOM / FLIP-FLOP", "SWIMWEAR"], "", "Lastikli Terlik"), "Terlik ve sandalet"),
     (("pullandbear", [], "Ayakkabı", "Graffik Wood Parfüm"), "Parfüm"),
     (("zara", ["SWIMWEAR"], "", "DESENLİ BERMUDA"), "Mayo"),
+    (("hm", ["men_shorts_chinos"], "", "Chino Şort Loose Fit"), "Şort"),
+    (("bershka", ["TRIKO"], "", "Baskılı kapüşonlu sweatshirt"), "Sweatshirt"),
+    (("pullandbear", ["CEKET"], "", "Basic hırka"), "Kazak ve hırka"),
+    (("void", [], "SWEATSHIRT", "Baskılı Oversize Long Sleeve Tişört"), "Tişört"),
+    (("hm", ["sportswear_men_hoodies"], "", "Kapüşonlu Spor Üstü"), "Sweatshirt"),
+    (("thedad", [], "SWEATSHIRT", "YIKAMALI BASİC SWEETSHİRT"), "Sweatshirt"),
+    (("hm", ["men_jacketscoats_shirtjackets"], "", "Gabardin Overshirt Gömlek"), "Ceket ve mont"),
+    (("bershka", [], "Fular ve kravat", "Klasik baskılı bandana"), "Atkı ve eldiven"),
     (("void", [], "Yeni", "Bilinmeyen şey"), "Diğer"),
 ])
 def test_category(args, want):

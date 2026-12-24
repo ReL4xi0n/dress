@@ -8,6 +8,14 @@ WORDS = {k: re.compile(v) for k, v in RULES["words"].items()}
 COLORS = {k: re.compile(v) for k, v in RULES["colors"].items()}
 OTHER, NO_COLOR = "Diğer", "Belirtilmemiş"
 WAIST = {"Pantolon", "Jean", "Şort", "Eşofman"}
+# Ürün adının söylediği tür -> markanın bu türlere koyduğu ürünlerde ad haklı
+NAME_WINS = {
+    "Şort": WAIST,
+    "Sweatshirt": {"Kazak ve hırka", "Tişört", "Ceket ve mont"},
+    "Kazak ve hırka": {"Sweatshirt", "Ceket ve mont"},
+    "Tişört": {"Sweatshirt"},
+    "Atkı ve eldiven": {"Kravat"},
+}
 SHOES = {"Sneaker", "Bot", "Klasik ve loafer", "Terlik ve sandalet"}
 SAME_SIZE = {"2XL": "XXL", "XXXL": "3XL", "XXXXL": "4XL", "2XS": "XXS",
              **dict.fromkeys(("ONE SIZE", "ONESIZE", "NOSIZE", "STANDART", "STD", "TEK BEDEN", "TEK EBAT"), "Tek beden")}
@@ -50,7 +58,7 @@ def category(brand, types, source, name):
     mixed = re.search(r"[|,&/]| ve | - ", source)
     hint = fold(" ".join([*types, name, "" if mixed else source]))
     # "SHOE" ve "PLAJ" gibi türler makosenden terliğe her şeyi kapsıyor
-    if by_name and (found == "Sneaker" or found == "Mayo" and by_name in SHOES):
+    if by_name and (found == "Sneaker" or found == "Mayo" and by_name in SHOES or found in NAME_WINS.get(by_name, ())):
         found = by_name
     if found == "Pantolon" and re.search(r"\bdenim|\bjean|\bkot\b", hint):
         return "Jean"

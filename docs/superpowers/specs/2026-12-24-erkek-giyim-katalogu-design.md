@@ -54,6 +54,8 @@ Bershka ve Pull&Bear: önce `/itxrest/3/catalog/store/{mağaza}/{katalog}/catego
 
 H&M: `?page=2` çalışıyor, sayfa başına 36 ürün. `priceType` `redPrice` indirimli, `whitePrice` eski fiyat. Tür `category` (`men_trousers_casual`).
 
+**Zara bedenleri alınamıyor (deneme sonucu):** beden stoğu yalnızca `robots.txt` dosyasının kapattığı `/availability` adresinden geliyor, ürün sayfası da bot doğrulaması istiyor. Zorlanmadı. Zara ürünleri bedensiz listelenir.
+
 Doğrulanmadı: Zara'da indirimli ürünün eski fiyat alanı (bakılan ürünlerde indirim yoktu), ikas bedenlerinin ölçeği. Marka kodu yazılırken ilk iş olarak bakılır.
 
 Fotoğraflar: dört markadan birer fotoğraf başka bir adresteki sayfada açıldı. H&M görünmez (headless) tarayıcı kimliğini reddediyor, normal kimlikle açılıyor; otomatik ekran testinde buna dikkat. H&M ve Zara'da genişlik istenebiliyor (`?imwidth=564`, `&w=563`). Bershka'da ilk fotoğraf 23x23'lük renk karesi olabiliyor, ürün fotoğrafı seçilmeli.
@@ -97,7 +99,7 @@ Kampanya, "çok satanlar", iş birliği gibi kategoriler ürün bulmak için tar
 
 ## Site
 
-Dil Türkçe. Görünüm kullanıcının isteğiyle frontend-design skill'ine göre yapılır.
+Dil Türkçe. Yalnızca açık tema (kullanıcının isteği). Görünüm kullanıcının isteğiyle frontend-design skill'ine göre yapılır.
 
 - **Filtreler:** marka, kategori, fiyat aralığı, beden, renk grubu, sadece indirimdekiler. Aynı filtrede seçilenler "veya", farklı filtreler "ve" ile birleşir. Her seçeneğin yanında ürün sayısı yazar. Beden listesi kategoriye göre değişir (harf, pantolon, ayakkabı).
 - İlk günkü bütün ürünler "yeni" sayılmaz, "yeni gelenler" ikinci günden itibaren anlam kazanır.
@@ -130,11 +132,9 @@ Bilgisayar                                     Telefon
 **Görsel yön (benim kararım):** Akılda kalacak tek fikir, kategorilerin **baştan ayağa** dizilmesi: Baş, Üst, Dış, Alt, Ayak, Yanına. Bu yalnızca gezinme düzeni, veri kategorileri yukarıdaki gibi kalır. Gerisi sakin, öne çıkan ürün fotoğrafları.
 Renkler: beyaz `#FFFFFF`, soğuk gri `#E9EDF2`, mürekkep `#1B2230`, denim `#27406B`, indirim için etiket sarısı `#FFD23F`. Tek yazı tipi: Schibsted Grotesk, siteyle birlikte sunulur. Kesin hali çalışan sayfada ekran görüntüsüyle değerlendirilir.
 
-## Dolap (benim önerim)
+## Dolap
 
-Dolap ilanları listeye **çekilmez**. Site bir kategoride 20 ilan veriyor, ikinci sayfa aynı ilanları getiriyor. Devamı `/arama?` ve `/api/` altında, `robots.txt` ikisini de botlara kapatıyor. Uygulamanın gizli servisini çözmek de aynı kapıyı arkadan zorlamak olur. Ayrıca ilanlar kişilere ait, herkese açık bir sitede yeniden yayınlanmamalı.
-
-Bunun yerine sonuçların üstünde **"Dolap'ta ara"** düğmesi olur: seçili kategori, marka ve arama kelimesiyle Dolap'ın kendi aramasını yeni sekmede açar.
+Bu sürümde yok. Kullanıcı "Dolap'ta ara" düğmesini yeterli bulmadı, ilanların Android emülatöründe gerçek uygulamadan okunmasını istiyor. Ana sistemden sonra ayrı bir deneme olarak ele alınacak.
 
 ## Kısıtlar
 
