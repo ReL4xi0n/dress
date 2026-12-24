@@ -1,0 +1,135 @@
+# Erkek giyim kataloğu: tasarım
+
+Tarih: 24 Aralık 2026. "(Benim kararım)" yazan yerler kullanıcının söylemediği, önerilen seçimlerdir.
+
+## Amaç ve neden
+
+Kullanıcı, seçtiği markaların erkek ürünlerini tek yerde görüp filtrelemek istiyor. Sistem kendisi için. Beğendiği ürüne tıklayıp markanın sitesine gidecek.
+
+## Hedefler
+
+- Zara, Bershka, Pull&Bear ve H&M'in Türkiye sitelerindeki bütün erkek **giyim, ayakkabı ve aksesuar** ürünleri.
+- Her gün kendiliğinden yenilenme, bilgisayar kapalıyken de.
+- Farklı markaların aynı tür ürünleri aynı kategoride.
+- Marka başta olmak üzere filtreleme. Telefonda ve bilgisayarda rahat kullanım.
+- Yeni marka eklemek: tek bir marka dosyası ve kategori eşleme satırları.
+
+## Hedef olmayanlar
+
+Fiyat geçmişi, bildirim, üyelik, favoriler, sepet, kadın ve çocuk ürünleri, ev ürünleri, hediye kartları.
+
+## Olmaması gerekenler
+
+- Bir marka bozulunca bütün listenin boşalması.
+- Eski verinin güncelmiş gibi görünmesi.
+- Eşleşmeyen ürünün sessizce kaybolması.
+- Siteleri yoran, sık veya paralel istek yağdıran bir bot.
+
+## Yaklaşımlar
+
+1. **GitHub Actions + doğrudan veri çekme + GitHub Pages. Seçilen.** Hızlı ve ücretsiz, bilgisayardan bağımsız. Marka veri yapısını değiştirirse o markanın kodu düzeltilir.
+2. Aynı yer, her sayfa gerçek tarayıcıyla. Yavaş ve ağır, şu an gereksiz.
+3. Bot kullanıcının bilgisayarında. Engellenme ihtimali en düşük, ama bilgisayar kapalıyken yenilenmez. Bir marka GitHub'ı engellerse o marka için yedek yol. İlk sürümde yapılmaz, ama bot komutu yerelde de aynen çalışır.
+
+CLI-Anything kullanılmıyor: yazılımlara komut satırı ekler, site verisi çekmez.
+
+## Denemelerde görülenler (24 Aralık 2026)
+
+İstekler Scrapling 0.5.4 `Fetcher.get(url, impersonate="chrome", stealthy_headers=True)` ile, tarayıcısız. Dört marka da hem ev bağlantısından hem GitHub sunucusundan (`ubuntu-latest`) 200 ve gerçek veri döndürdü.
+
+| Marka | Kategoriler | Ürünler | Notlar |
+|---|---|---|---|
+| Zara | `/tr/tr/categories?ajax=true`, `sectionName=MAN` | `/tr/tr/category/{id}/products?ajax=true`, `productGroups[].elements[].commercialComponents[]` | Fiyat kuruş. `familyName`, `subfamilyName`, renkler, fotoğraf, `availability` var. **Beden yok.** Ürün detay adresleri ara sayfa veya 403 döndürdü |
+| Bershka | `/itxrest/2/catalog/store/44109521/40259537/category?languageId=-43&appId=1&typeCatalog=1` | Aşağıda | 33 kategoride 2007 farklı ürün no. Bazı renk adları anlamsız (`0-155`) |
+| Pull&Bear | Aynı yapı, `25009521/20309459` | Aşağıda | 20 kategoride 2341 farklı ürün no. `viewCategoryId` 0 değilse o kullanılır |
+| H&M | Erkek menüsündeki `/tr_tr/erkek/...html` linkleri | Sayfadaki `__NEXT_DATA__` | Sayfalı (`totalPages`, `totalHits`). Pantolon 418, ayakkabı 70, aksesuar 156 ürün. Bedenler `sizes[].stock` ile |
+
+Bershka ve Pull&Bear: önce `/itxrest/3/catalog/store/{mağaza}/{katalog}/category/{id}/product?languageId=-43&appId=1&showProducts=false` ürün numaralarını, sonra `/productsArray?productIds=...` ayrıntıyı verir. Beden `sizes[].isBuyable` ve `visibilityValue`, fiyat kuruş, fotoğraf `deliveryUrl`, link `productUrl`.
+
+Doğrulanmadı: Bershka ve Pull&Bear'da indirim öncesi fiyatın alan adı (incelenen birkaç üründe yoktu), H&M'in ikinci sayfa adresi (`?page=2` denendi, sayfa bilgisi okunamadı), markaların fotoğraflarının başka sitede açılması. Her birine marka kodu yazılırken ilk iş olarak bakılır.
+
+## Parçalar
+
+1. **Marka okuyucular** (Python, marka başına bir dosya): siteden okur, ortak ürün biçiminde döndürür.
+2. **Kategori eşleme** (elle düzenlenebilir dosya): marka kategorisi ve ürün türü → ortak kategori.
+3. **Birleştirici**: doğrular, eski veriyle karşılaştırır, sitenin okuduğu JSON'u yazar.
+4. **Site**: sunucusuz statik sayfa. Filtreleme tarayıcıda.
+5. **Günlük görev**: markalar ayrı işlerde, sonra birleştirme ve yayın.
+
+## Ürün bilgisi
+
+Marka, marka ürün no, ad, ortak kategori, markanın kendi kategorisi, fiyat (TL), varsa eski fiyat, link, ilk görüldüğü gün ve renk listesi. Her renkte ad, ortak renk grubu, fotoğraf, bedenler (ad + stokta mı).
+
+- Bir ürün birden çok kategoride çıksa da **bir kez** görünür. Renkler aynı kartta. H&M'de aynı ürünün renkleri numaranın ilk 7 hanesiyle birleştirilir. Bir rengin fiyatı farklıysa renkte ayrıca tutulur, kart seçili rengin fiyatını gösterir. (Benim kararım)
+- Hiçbir bedeni stokta olmayan ürün gösterilmez. Zara'da `availability` esas alınır. (Benim kararım)
+- Zara'da ilk sürümde beden yok. Beden filtresi seçiliyken Zara ürünleri gizlenir ve ekranda "Zara beden bilgisi vermiyor, N ürün gizlendi" yazar, yanında göstermek için düğme olur. (Benim kararım)
+
+## Ortak kategoriler (benim kararım, dosyadan değişir)
+
+- **Giyim:** Tişört, Polo, Gömlek, Sweatshirt, Kazak ve hırka, Ceket ve mont, Blazer ve takım elbise, Pantolon, Jean, Şort, Eşofman, Mayo, İç giyim ve çorap
+- **Ayakkabı:** Sneaker, Bot, Klasik ve loafer, Terlik ve sandalet
+- **Aksesuar:** Çanta, Şapka ve bere, Kemer, Gözlük, Takı, Atkı ve eldiven, Kravat, Parfüm
+- **Diğer:** eşleşmeyenler. Günlük özette sayıları ve adları yazar.
+
+Kampanya, "çok satanlar", iş birliği gibi kategoriler ürün bulmak için taranır ama türü belirlemez. Öncelik: markanın ürün türü alanı, sonra en ayrıntılı ürün kategorisi, sonra ürün adındaki kelimeler.
+
+## Günlük çalışma
+
+- Her gün 06.17 (Türkiye). Elle de başlatılabilir.
+- Marka içinde istekler sırayla ve aralıklı. Geçici hatada birkaç kez denenir. 403 gelirse zorlanmaz, o marka o gün başarısız sayılır.
+- Marka başarısızsa veya ürün sayısı önceki günün yarısının altına düşerse **o markanın son sağlam verisi kalır**, sitede "Şu tarihten beri güncellenmedi" yazar ve görev başarısız işaretlenir. Diğer markalar yayınlanır. İlk çalışmada karşılaştırma yapılmaz.
+- Listeden kalkan ürün siteden de kalkar.
+- Ürün verisi `data` adlı ayrı dalda, her gün üstüne yazılan tek commit olarak durur, böylece repo şişmez. Ana dala her gün küçük bir özet dosyası işlenir. Bu, 60 gün hareketsizlikte görevin durmasını önlemek içindir. (Benim kararım)
+
+## Site
+
+Dil Türkçe. Görünüm kullanıcının isteğiyle frontend-design skill'ine göre yapılır.
+
+- **Filtreler:** marka, kategori, fiyat aralığı, beden, renk grubu, sadece indirimdekiler. Aynı filtrede seçilenler "veya", farklı filtreler "ve" ile birleşir. Her seçeneğin yanında ürün sayısı yazar. Beden listesi kategoriye göre değişir (harf, pantolon, ayakkabı).
+- **Arama:** ürün adında. "tisort" yazınca "Tişört" de bulunur.
+- **Sıralama:** yeni gelenler (varsayılan), artan fiyat, azalan fiyat, indirim oranı.
+- Filtreler adres çubuğunda durur: geri tuşu çalışır, link kaydedilebilir.
+- Karta tıklayınca ürün markanın sitesinde yeni sekmede açılır. Renge basınca karttaki fotoğraf değişir.
+- Sonuç yoksa hangi filtrenin kaldırılacağı önerilir. Üstte son güncelleme zamanı yazar.
+- Yaklaşık 5-8 bin üründe (tahmin) telefonda takılmadan çalışır. Fotoğraflar markanın adresinden, göründükçe yüklenir.
+- Arama motorlarına kapalı (`noindex`), marka logoları kullanılmaz. (Benim kararım)
+
+```
+Bilgisayar                                     Telefon
++----------------------------------------+     +------------------+
+| Ara...              Bugün güncellendi  |     | Ara...           |
+|----------------------------------------|     | Baş Üst Alt Ayak |
+| Baş     | 418 pantolon     Sırala  v   |     | 418 pantolon     |
+| Üst     | +------+ +------+ +------+   |     | +-----+ +-----+  |
+| Dış     | | foto | | foto | | foto |   |     | |foto | |foto |  |
+| Alt   < | |      | |      | |      |   |     | |     | |     |  |
+|  Jean   | +------+ +------+ +------+   |     | +-----+ +-----+  |
+|  Şort   | Ad       Ad       Ad         |     | Ad      Ad       |
+| Ayak    | Zara     H&M      Bershka    |     | H&M     Zara     |
+| Yanına  | 2.190 TL 1.290 TL 990 TL     |     | 1.290   2.190    |
+|---------|                              |     |                  |
+| Marka, Beden, Renk, Fiyat              |     | [ Filtrele (2) ] |
++----------------------------------------+     +------------------+
+```
+
+**Görsel yön (benim kararım):** Akılda kalacak tek fikir, kategorilerin **baştan ayağa** dizilmesi: Baş, Üst, Dış, Alt, Ayak, Yanına. Bu yalnızca gezinme düzeni, veri kategorileri yukarıdaki gibi kalır. Gerisi sakin, öne çıkan ürün fotoğrafları.
+Renkler: beyaz `#FFFFFF`, soğuk gri `#E9EDF2`, mürekkep `#1B2230`, denim `#27406B`, indirim için etiket sarısı `#FFD23F`. Tek yazı tipi: Schibsted Grotesk, siteyle birlikte sunulur. Kesin hali çalışan sayfada ekran görüntüsüyle değerlendirilir.
+
+## Kısıtlar
+
+- Ücretsiz GitHub: repo ve site **herkese açık**. Kişisel bilgi konmaz, commit'lerde GitHub'ın gizli e-posta adresi kullanılır.
+- GitHub'ın Actions şartlarında veri çekme açıkça izinli veya yasak değil, gri alan. Kullanım günde bir kez ve hafif.
+- Üç marka sıradan bot isteklerini reddediyor. İleride engelleyebilirler.
+- GitHub yoğunsa günlük görev gecikebilir veya atlanabilir.
+
+## Bitti sayılması için
+
+- Dört marka GitHub'da gerçek veriyle çalışıyor, site telefondan açılıyor.
+- Her markadan rastgele 10 ürünün adı, fiyatı ve linki markanın sitesiyle elle karşılaştırılmış.
+- "Diğer" ürünlerin %5'inden az.
+- Bir marka bilerek bozulduğunda diğerleri yayınlanıyor, eski veri tarihiyle görünüyor.
+- Okuyucular ve kategori eşleme, kaydedilmiş küçük örneklerle otomatik test ediliyor.
+
+## Yapana bırakılanlar
+
+Site için kütüphane seçimi, JSON'un biçimi, istek aralıkları, dosya düzeni, renk gruplarının tam listesi.
