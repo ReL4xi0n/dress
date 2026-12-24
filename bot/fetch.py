@@ -1,4 +1,5 @@
 import json
+import logging
 import time
 
 TRIES = 3
@@ -11,6 +12,7 @@ class Blocked(Exception):
 def scrapling_send(url, **kw):
     from scrapling.fetchers import Fetcher
 
+    logging.getLogger("scrapling").setLevel(logging.WARNING)
     method = Fetcher.post if "json" in kw else Fetcher.get
     r = method(url, impersonate="chrome", stealthy_headers=True, timeout=30, retries=1, **kw)
     body = r.body

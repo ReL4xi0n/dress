@@ -1,0 +1,564 @@
+{
+ "products": [
+  {
+   "id": 748866960,
+   "type": "BundleBean",
+   "name": "Dik yaka şişme mont",
+   "section": "2",
+   "familyName": "MONT",
+   "subFamilyName": "",
+   "productUrl": "dik-yaka-sisme-mont-l07720509",
+   "bundleProductSummaries": [
+    {
+     "id": 748864513,
+     "type": "ProductBean",
+     "name": "Dik yaka şişme mont",
+     "section": "2",
+     "familyName": "MONT",
+     "subFamilyName": "",
+     "productUrl": "dik-yaka-sisme-mont-l07720509",
+     "detail": {
+      "colors": [
+       {
+        "id": "800",
+        "name": "Siyah",
+        "sizes": [
+         {
+          "name": "XS",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "139000",
+          "oldPrice": "161000"
+         },
+         {
+          "name": "S",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "139000",
+          "oldPrice": "161000"
+         },
+         {
+          "name": "M",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "139000",
+          "oldPrice": "161000"
+         },
+         {
+          "name": "L",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "139000",
+          "oldPrice": "161000"
+         },
+         {
+          "name": "XL",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "139000",
+          "oldPrice": "161000"
+         }
+        ]
+       },
+       {
+        "id": "505",
+        "name": "Haki",
+        "sizes": [
+         {
+          "name": "XS",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "139000",
+          "oldPrice": "161000"
+         },
+         {
+          "name": "S",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "139000",
+          "oldPrice": "161000"
+         },
+         {
+          "name": "M",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "139000",
+          "oldPrice": "161000"
+         },
+         {
+          "name": "L",
+          "isBuyable": true,
+          "visibilityValue": "RUNNING_OUT",
+          "price": "139000",
+          "oldPrice": "161000"
+         },
+         {
+          "name": "XL",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "139000",
+          "oldPrice": "161000"
+         }
+        ]
+       }
+      ],
+      "xmedia": [
+       {
+        "path": "/505",
+        "xmediaItems": [
+         {
+          "medias": [
+           {
+            "clazz": 2,
+            "extraInfo": {
+             "originalName": "r1",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/47f1/70a8/faf949689b23/b8173c6a0a33/COLOR_505/COLOR_505.jpg?ts=1741606772837"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a6m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/4ff5/7bf4/628948b7bd5e/1643ebae58de/07720509505-A6M/07720509505-A6M.jpg?ts=1787582340583"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a20m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/7b87/967f/9ff24b088336/2f278d5080b1/07720509505-A20M/07720509505-A20M.jpg?ts=1787582339640"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "path": "/800",
+        "xmediaItems": [
+         {
+          "medias": [
+           {
+            "clazz": 2,
+            "extraInfo": {
+             "originalName": "r1",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/3ba7/6a5b/08b24267acb4/d97ad9b4dcfc/COLOR_800/COLOR_800.jpg?ts=1741606853179"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a20m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/ab5c/c116/bebe4c9fbc7a/b3406701598e/07720509800-A20M/07720509800-A20M.jpg?ts=1787582339736"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "c1",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/76bc/5bc5/ea2b42c786b3/1e9362ab6922/07720509800-C/07720509800-C.jpg?ts=1787582339846"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": 761746504,
+   "type": "BundleBean",
+   "name": "Regular straight jean",
+   "section": "2",
+   "familyName": "PANTOLON",
+   "subFamilyName": "BASIC DENIM",
+   "productUrl": "regular-straight-jean-l07660517",
+   "bundleProductSummaries": [
+    {
+     "id": 761740419,
+     "type": "ProductBean",
+     "name": "Regular straight jean",
+     "section": "2",
+     "familyName": "PANTOLON",
+     "subFamilyName": "BASIC DENIM",
+     "productUrl": "regular-straight-jean-l07660517",
+     "detail": {
+      "colors": [
+       {
+        "id": "427",
+        "name": "Orta mavi",
+        "sizes": [
+         {
+          "name": "34",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "36",
+          "isBuyable": true,
+          "visibilityValue": "RUNNING_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "38",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "40",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "42",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "44",
+          "isBuyable": true,
+          "visibilityValue": "RUNNING_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "46",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         }
+        ]
+       },
+       {
+        "id": "250",
+        "name": "Beyaz",
+        "sizes": [
+         {
+          "name": "34",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "36",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "38",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "40",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "42",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "44",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "46",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         }
+        ]
+       }
+      ],
+      "xmedia": [
+       {
+        "path": "/250",
+        "xmediaItems": [
+         {
+          "medias": [
+           {
+            "clazz": 2,
+            "extraInfo": {
+             "originalName": "r",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/43b6/e331/cb3a4be7bd7d/414bbd023f1a/COLOR_250/COLOR_250.jpg?ts=1741606738132"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a8m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/92d9/4145/f7fb41a8aa89/b4ce72818189/07660917250-A8M/07660917250-A8M.jpg?ts=1789382440114"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a6m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/472e/33c9/5942469dae1f/bd9a7691717f/07660917250-A6M/07660917250-A6M.jpg?ts=1789382440529"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "path": "/427",
+        "xmediaItems": [
+         {
+          "medias": [
+           {
+            "clazz": 2,
+            "extraInfo": {
+             "originalName": "r1",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/19c9/c96c/6fce4c0f8470/04bc21781aeb/COLOR_427/COLOR_427.jpg?ts=1741606759190"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a6m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/7ed0/ff71/44cf425e9c5b/297a7268caac/07660917427-A6M/07660917427-A6M.jpg?ts=1789995812268"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "c1",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/d064/0d8f/4194426f9f88/48ad68789df4/07660917427-C/07660917427-C.jpg?ts=1789995811186"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": 761746505,
+   "type": "BundleBean",
+   "name": "Regular straight jean",
+   "section": "2",
+   "familyName": "PANTOLON",
+   "subFamilyName": "BASIC DENIM",
+   "productUrl": "regular-straight-jean-l07660517",
+   "bundleProductSummaries": [
+    {
+     "id": 761740419,
+     "type": "ProductBean",
+     "name": "Regular straight jean",
+     "section": "2",
+     "familyName": "PANTOLON",
+     "subFamilyName": "BASIC DENIM",
+     "productUrl": "regular-straight-jean-l07660517",
+     "detail": {
+      "colors": [
+       {
+        "id": "705",
+        "name": "Tütün kahvesi",
+        "sizes": [
+         {
+          "name": "34",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "36",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "38",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "40",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "42",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "44",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "46",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         }
+        ]
+       },
+       {
+        "id": "250",
+        "name": "Beyaz",
+        "sizes": [
+         {
+          "name": "34",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "36",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "38",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "40",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "42",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "44",
+          "isBuyable": true,
+          "visibilityValue": "SOLD_OUT",
+          "price": "129000",
+          "oldPrice": "219000"
+         },
+         {
+          "name": "46",
+          "isBuyable": true,
+          "visibilityValue": "SHOW",
+          "price": "129000",
+          "oldPrice": "219000"
+         }
+        ]
+       }
+      ],
+      "xmedia": [
+       {
+        "path": "/250",
+        "xmediaItems": [
+         {
+          "medias": [
+           {
+            "clazz": 2,
+            "extraInfo": {
+             "originalName": "r",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/43b6/e331/cb3a4be7bd7d/414bbd023f1a/COLOR_250/COLOR_250.jpg?ts=1741606738132"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a8m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/92d9/4145/f7fb41a8aa89/b4ce72818189/07660917250-A8M/07660917250-A8M.jpg?ts=1789382440114"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a6m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/472e/33c9/5942469dae1f/bd9a7691717f/07660917250-A6M/07660917250-A6M.jpg?ts=1789382440529"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "path": "/705",
+        "xmediaItems": [
+         {
+          "medias": [
+           {
+            "clazz": 2,
+            "extraInfo": {
+             "originalName": "r1",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/408d/73cb/818f487388ae/630523f2644b/COLOR_705/COLOR_705.jpg?ts=1741606833050"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "z1",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/69da/7ea2/9e9f4a86ae98/c9e851098e6a/07660517705-Z/07660517705-Z.jpg?ts=1788939902247"
+            }
+           },
+           {
+            "clazz": 1,
+            "extraInfo": {
+             "originalName": "a20m",
+             "deliveryUrl": "https://static.pullandbear.net/assets/public/6c52/b626/bdde4197ab30/06ac51815b1a/07660517705-A20M/07660517705-A20M.jpg?ts=1788939902306"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

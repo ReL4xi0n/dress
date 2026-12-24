@@ -1,0 +1,54 @@
+import json
+import re
+
+from ..classify import category, color_group, norm_size
+from ..model import Color, Product, Size
+
+BASE = "https://www2.hm.com"
+LISTS = [
+    "urune-gore-satin-al/view-all.html",
+    "ayakkabi/hepsini-incele.html",
+    "aksesuar/hepsini-incele.html",
+    "spor/hepsini-incele.html",
+    "indirim/hepsini-incele.html",
+]
+DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
+
+
+def parse(raw):
+    code, name = raw["articleCode"], raw["title"]
+    cat = category("hm", [raw.get("category") or ""], "", name)
+    prices = {p["priceType"]: round(p["price"] * 100) for p in raw["prices"]}
+    white, red = prices.get("whitePrice"), prices.get("redPrice")
+    price = red or white
+    if not price:
+        return None
+    sizes = [Size(s["name"], (s.get("stock") or 0) > 0, norm_size(s["name"], cat, "inch")) for s in raw.get("sizes") or []]
+    color = raw["productColor"]["colorName"]
+    image = raw.get("imageProductSrc") or raw.get("imageModelSrc")
+    return Product(f"hm:{code[:7]}", "hm", name, BASE + raw["pdpUrl"], cat, raw.get("category") or "", [
+        Color(color, color_group(color), f"{image}?imwidth=564" if image else "", price,
+              white if red and white and white > red else None, any(s.stock for s in sizes), sizes)])
+
+
+def listing(html):
+    props = json.loads(DATA.search(html)[1])["props"]["pageProps"]
+    return props["plpProps"]["productListingSectionProps"]["productListingData"]
+
+
+def scrape(client, lists=LISTS):
+    products = {}
+    for path in lists:
+        url, page, total = f"{BASE}/tr_tr/erkek/{path}", 1, 1
+        while page <= total:
+            data = listing(client.text(url if page == 1 else f"{url}?page={page}", must_contain="__NEXT_DATA__"))
+            total = data["pagination"]["totalPages"]
+            for raw in data["hits"]:
+                p = parse(raw)
+                if not p:
+                    continue
+                known = products.setdefault(p.id, p)  # ilk 7 hane aynıysa aynı ürünün başka rengi
+                if p.colors[0].name not in {c.name for c in known.colors}:
+                    known.colors += p.colors
+            page += 1
+    return list(products.values())

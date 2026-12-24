@@ -5,3 +5,4 @@ __pycache__/
 node_modules/
 out/
 site/data/
+out_*.log

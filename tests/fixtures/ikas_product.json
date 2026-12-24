@@ -1,0 +1,358 @@
+{
+ "id": "6f3fbe44-f8ff-46c4-a7c1-a8d2dafe6e3e",
+ "name": "SKILL DESENLİ TRİKO  - YEŞİL",
+ "type": "PHYSICAL",
+ "metaData": {
+  "slug": "skill-desenli-triko"
+ },
+ "productVariantTypes": [
+  {
+   "variantType": {
+    "id": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+    "name": "RENK",
+    "selectionType": "COLOR",
+    "values": [
+     {
+      "id": "9ddbc6fd-bf92-4661-9ccb-b0df9b8a46d5",
+      "name": "YEŞİL"
+     },
+     {
+      "id": "05aae263-196d-4e0f-b4df-de89667259a2",
+      "name": "LACİVERT"
+     }
+    ]
+   }
+  },
+  {
+   "variantType": {
+    "id": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+    "name": "Beden",
+    "selectionType": "CHOICE",
+    "values": [
+     {
+      "id": "9c5c4d81-5672-4b06-9431-ac46fcb550c1",
+      "name": "S"
+     },
+     {
+      "id": "ba45e43f-988f-4a04-822c-12d6d62587c7",
+      "name": "M"
+     },
+     {
+      "id": "2c22c6c6-0b39-496a-b526-d14c7218731d",
+      "name": "L"
+     },
+     {
+      "id": "b7ed93a6-8ec6-48ff-a66c-43006c9f9863",
+      "name": "XL"
+     }
+    ]
+   }
+  }
+ ],
+ "variants": [
+  {
+   "isActive": true,
+   "sellIfOutOfStock": false,
+   "stocks": [
+    {
+     "stockCount": 10,
+     "stockLocationId": "f45738b4-792f-40e5-b6d3-d2a6afba8a54"
+    }
+   ],
+   "variantValues": [
+    {
+     "variantTypeId": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+     "variantValueId": "9ddbc6fd-bf92-4661-9ccb-b0df9b8a46d5"
+    },
+    {
+     "variantTypeId": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+     "variantValueId": "9c5c4d81-5672-4b06-9431-ac46fcb550c1"
+    }
+   ],
+   "prices": [
+    {
+     "sellPrice": 1599,
+     "discountPrice": 999
+    }
+   ],
+   "images": [
+    {
+     "id": "d9696086-afe4-4955-ae3d-8d236668cece",
+     "isMain": true,
+     "isVideo": false
+    },
+    {
+     "id": "b6186037-3df1-4ca6-817e-465bcaa0a2ac",
+     "isMain": false,
+     "isVideo": false
+    }
+   ]
+  },
+  {
+   "isActive": true,
+   "sellIfOutOfStock": false,
+   "stocks": [
+    {
+     "stockCount": 10,
+     "stockLocationId": "f45738b4-792f-40e5-b6d3-d2a6afba8a54"
+    }
+   ],
+   "variantValues": [
+    {
+     "variantTypeId": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+     "variantValueId": "05aae263-196d-4e0f-b4df-de89667259a2"
+    },
+    {
+     "variantTypeId": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+     "variantValueId": "9c5c4d81-5672-4b06-9431-ac46fcb550c1"
+    }
+   ],
+   "prices": [
+    {
+     "sellPrice": 1599,
+     "discountPrice": 999
+    }
+   ],
+   "images": [
+    {
+     "id": "3871e8c8-b8bc-4471-a2ae-ad0e6c74c9c7",
+     "isMain": true,
+     "isVideo": false
+    },
+    {
+     "id": "23c2cf5a-80f9-48c4-957f-8d44aeb4ed43",
+     "isMain": false,
+     "isVideo": false
+    }
+   ]
+  },
+  {
+   "isActive": true,
+   "sellIfOutOfStock": false,
+   "stocks": [
+    {
+     "stockCount": 10,
+     "stockLocationId": "f45738b4-792f-40e5-b6d3-d2a6afba8a54"
+    }
+   ],
+   "variantValues": [
+    {
+     "variantTypeId": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+     "variantValueId": "05aae263-196d-4e0f-b4df-de89667259a2"
+    },
+    {
+     "variantTypeId": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+     "variantValueId": "ba45e43f-988f-4a04-822c-12d6d62587c7"
+    }
+   ],
+   "prices": [
+    {
+     "sellPrice": 1599,
+     "discountPrice": 999
+    }
+   ],
+   "images": [
+    {
+     "id": "3871e8c8-b8bc-4471-a2ae-ad0e6c74c9c7",
+     "isMain": true,
+     "isVideo": false
+    },
+    {
+     "id": "23c2cf5a-80f9-48c4-957f-8d44aeb4ed43",
+     "isMain": false,
+     "isVideo": false
+    }
+   ]
+  },
+  {
+   "isActive": true,
+   "sellIfOutOfStock": false,
+   "stocks": [
+    {
+     "stockCount": 10,
+     "stockLocationId": "f45738b4-792f-40e5-b6d3-d2a6afba8a54"
+    }
+   ],
+   "variantValues": [
+    {
+     "variantTypeId": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+     "variantValueId": "05aae263-196d-4e0f-b4df-de89667259a2"
+    },
+    {
+     "variantTypeId": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+     "variantValueId": "2c22c6c6-0b39-496a-b526-d14c7218731d"
+    }
+   ],
+   "prices": [
+    {
+     "sellPrice": 1599,
+     "discountPrice": 999
+    }
+   ],
+   "images": [
+    {
+     "id": "3871e8c8-b8bc-4471-a2ae-ad0e6c74c9c7",
+     "isMain": true,
+     "isVideo": false
+    },
+    {
+     "id": "23c2cf5a-80f9-48c4-957f-8d44aeb4ed43",
+     "isMain": false,
+     "isVideo": false
+    }
+   ]
+  },
+  {
+   "isActive": true,
+   "sellIfOutOfStock": false,
+   "stocks": [
+    {
+     "stockCount": 10,
+     "stockLocationId": "f45738b4-792f-40e5-b6d3-d2a6afba8a54"
+    }
+   ],
+   "variantValues": [
+    {
+     "variantTypeId": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+     "variantValueId": "05aae263-196d-4e0f-b4df-de89667259a2"
+    },
+    {
+     "variantTypeId": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+     "variantValueId": "b7ed93a6-8ec6-48ff-a66c-43006c9f9863"
+    }
+   ],
+   "prices": [
+    {
+     "sellPrice": 1599,
+     "discountPrice": 999
+    }
+   ],
+   "images": [
+    {
+     "id": "3871e8c8-b8bc-4471-a2ae-ad0e6c74c9c7",
+     "isMain": true,
+     "isVideo": false
+    },
+    {
+     "id": "23c2cf5a-80f9-48c4-957f-8d44aeb4ed43",
+     "isMain": false,
+     "isVideo": false
+    }
+   ]
+  },
+  {
+   "isActive": true,
+   "sellIfOutOfStock": false,
+   "stocks": [
+    {
+     "stockCount": 10,
+     "stockLocationId": "f45738b4-792f-40e5-b6d3-d2a6afba8a54"
+    }
+   ],
+   "variantValues": [
+    {
+     "variantTypeId": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+     "variantValueId": "9ddbc6fd-bf92-4661-9ccb-b0df9b8a46d5"
+    },
+    {
+     "variantTypeId": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+     "variantValueId": "ba45e43f-988f-4a04-822c-12d6d62587c7"
+    }
+   ],
+   "prices": [
+    {
+     "sellPrice": 1599,
+     "discountPrice": 999
+    }
+   ],
+   "images": [
+    {
+     "id": "d9696086-afe4-4955-ae3d-8d236668cece",
+     "isMain": true,
+     "isVideo": false
+    },
+    {
+     "id": "b6186037-3df1-4ca6-817e-465bcaa0a2ac",
+     "isMain": false,
+     "isVideo": false
+    }
+   ]
+  },
+  {
+   "isActive": true,
+   "sellIfOutOfStock": false,
+   "stocks": [
+    {
+     "stockCount": 10,
+     "stockLocationId": "f45738b4-792f-40e5-b6d3-d2a6afba8a54"
+    }
+   ],
+   "variantValues": [
+    {
+     "variantTypeId": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+     "variantValueId": "9ddbc6fd-bf92-4661-9ccb-b0df9b8a46d5"
+    },
+    {
+     "variantTypeId": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+     "variantValueId": "2c22c6c6-0b39-496a-b526-d14c7218731d"
+    }
+   ],
+   "prices": [
+    {
+     "sellPrice": 1599,
+     "discountPrice": 999
+    }
+   ],
+   "images": [
+    {
+     "id": "d9696086-afe4-4955-ae3d-8d236668cece",
+     "isMain": true,
+     "isVideo": false
+    },
+    {
+     "id": "b6186037-3df1-4ca6-817e-465bcaa0a2ac",
+     "isMain": false,
+     "isVideo": false
+    }
+   ]
+  },
+  {
+   "isActive": true,
+   "sellIfOutOfStock": false,
+   "stocks": [
+    {
+     "stockCount": 10,
+     "stockLocationId": "f45738b4-792f-40e5-b6d3-d2a6afba8a54"
+    }
+   ],
+   "variantValues": [
+    {
+     "variantTypeId": "92fc1d6c-89e6-46ec-b465-f6066c0ce960",
+     "variantValueId": "9ddbc6fd-bf92-4661-9ccb-b0df9b8a46d5"
+    },
+    {
+     "variantTypeId": "9e699aba-a66f-4694-babd-86a2df5eaa26",
+     "variantValueId": "b7ed93a6-8ec6-48ff-a66c-43006c9f9863"
+    }
+   ],
+   "prices": [
+    {
+     "sellPrice": 1599,
+     "discountPrice": 999
+    }
+   ],
+   "images": [
+    {
+     "id": "d9696086-afe4-4955-ae3d-8d236668cece",
+     "isMain": true,
+     "isVideo": false
+    },
+    {
+     "id": "b6186037-3df1-4ca6-817e-465bcaa0a2ac",
+     "isMain": false,
+     "isVideo": false
+    }
+   ]
+  }
+ ]
+}

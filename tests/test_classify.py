@@ -8,11 +8,33 @@ from bot.classify import category, color_group, norm_size, tr_lower
     (("pullandbear", ["MONT"], "", "Dik yaka şişme mont"), "Ceket ve mont"),
     (("zara", ["BERMUDA"], "", "X"), "Şort"),
     (("zara", ["RUNNING SHOES"], "", "X"), "Sneaker"),
+    (("zara", ["TROUSERS"], "", "RELAXED FIT EŞOFMAN ALTI"), "Eşofman"),
     (("zara", ["T-SHIRT"], "", "Triko polo"), "Polo"),
     (("hm", ["men_trousers_casual"], "", "Pantolon Relaxed Fit"), "Pantolon"),
     (("hm", ["men_hoodiessweatshirts_hoodies"], "", "X"), "Sweatshirt"),
     (("void", [], "Polo Yaka Tişört", "X"), "Polo"),
     (("void", [], "Çok satanlar", "KEMER SİYAH"), "Kemer"),
+    (("hypetr", [], "T Shirt", "X"), "Tişört"),
+    (("zara", ["POLO SHIRT"], "", "CROPPED FIT POLO T-SHIRT"), "Polo"),
+    (("void", [], "DIŞ GİYİM", "Premium Zip Oversize Hoodie"), "Sweatshirt"),
+    (("void", [], "DIŞ GİYİM", "Bilinmeyen şey"), "Ceket ve mont"),
+    (("void", [], "VOID | DENIM", "Oversize Kot Ceket"), "Ceket ve mont"),
+    (("void", [], "VOID | DENIM", "Premium Baggy Pantolon"), "Jean"),
+    (("void", [], "ERKEK", "Half-Zip Oversize Peluş"), "Sweatshirt"),
+    (("hypetr", [], "Alt Giyim", "Camo Jorts"), "Şort"),
+    (("hm", ["men_shorts_joggers"], "", "Scuba Şort Relaxed Fit"), "Şort"),
+    (("hm", ["men_shoes_dressed"], "", "Derby Ayakkabı"), "Klasik ve loafer"),
+    (("hm", ["sportswear_men_activity_training_tops"], "", "Spor Üstü Muscle Fit"), "Tişört"),
+    (("hm", ["sportswear_men_clothing_tops_vest"], "", "Kolsuz Spor Üstü"), "Tişört"),
+    (("hm", ["sportswear_men_clothing_socks"], "", "5'li Spor Çorabı"), "İç giyim ve çorap"),
+    (("hm", ["sportswear_women_activity_skiing_accessories"], "", "Spor Kar Maskesi"), "Şapka ve bere"),
+    (("zara", [], "ZARA ATHLETICZ", "YÜN VE İPEK KOŞU BERESİ"), "Şapka ve bere"),
+    (("pullandbear", ["SHOE", "SHOES"], "", "Dokulu makosenler"), "Klasik ve loafer"),
+    (("pullandbear", ["SHOE", "SHOES"], "", "Tokalı deri sabo"), "Terlik ve sandalet"),
+    (("pullandbear", ["AYAKKABILAR", "SWIMWEAR"], "", "Deri tokalı sandalet"), "Terlik ve sandalet"),
+    (("pullandbear", ["BATHROOM / FLIP-FLOP", "SWIMWEAR"], "", "Lastikli Terlik"), "Terlik ve sandalet"),
+    (("pullandbear", [], "Ayakkabı", "Graffik Wood Parfüm"), "Parfüm"),
+    (("zara", ["SWIMWEAR"], "", "DESENLİ BERMUDA"), "Mayo"),
     (("void", [], "Yeni", "Bilinmeyen şey"), "Diğer"),
 ])
 def test_category(args, want):
@@ -22,6 +44,9 @@ def test_category(args, want):
 @pytest.mark.parametrize("name,want", [
     ("SİYAH", "Siyah"), ("Koyu gri-bej", "Bej"), ("İNDİGO", "Mavi"),
     ("0-155", "Belirtilmemiş"), ("Dark Taupe", "Bej"), ("LACİVERT", "Lacivert"),
+    ("Şarap rengi", "Bordo"), ("Kömür", "Gri"), ("Kestane", "Kahverengi"), ("Koyu erik rengi", "Mor"),
+    ("Çi̇zgi̇li̇", "Çok renkli"), ("Çokrenkli", "Çok renkli"), ("Fildişi", "Beyaz"), ("Kemik", "Bej"),
+    ("Orta-devetüyü", "Bej"), ("Nane", "Yeşil"), ("KOYU ANTRA", "Gri"), ("Koyusarı", "Sarı"), ("Saydam", "Belirtilmemiş"), ("Karadut moru", "Mor"),
 ])
 def test_color(name, want):
     assert color_group(name) == want
@@ -33,7 +58,12 @@ def test_color(name, want):
     (("48", "Pantolon", "inch"), "48"),  # inçte 40'tan büyük sayı zaten Avrupa bedeni
     (("42", "Pantolon", "eu"), "42"),
     (("xl", "Tişört", "inch"), "XL"),
-    (("42", "Sneaker", "inch"), "42"),
+    (("42", "Sneaker", "inch"), "42 numara"),  # pantolon 42 ile karışmasın
+    (("42,5", "Bot", "eu"), "42.5 numara"),
+    (("NOSIZE", "Çanta", "inch"), "Tek beden"),
+    (("One Size", "Kemer", "inch"), "Tek beden"),
+    (("2XL", "Tişört", "inch"), "XXL"),
+    (("XXXL", "Tişört", "inch"), "3XL"),
 ])
 def test_size(args, want):
     assert norm_size(*args) == want

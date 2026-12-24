@@ -1,0 +1,82 @@
+{
+ "productGroups": [
+  {
+   "elements": [
+    {
+     "commercialComponents": [
+      {
+       "id": 554994409,
+       "kind": "Wear",
+       "name": "%100 YÜN REGULAR FIT TAKIM PANTOLONU",
+       "price": 489000,
+       "sectionName": "MAN",
+       "familyName": "TROUSERS",
+       "subfamilyName": "Tailoring Pants",
+       "availability": "in_stock",
+       "seo": {
+        "keyword": "100-yun-regular-fit-takim-pantolonu",
+        "seoProductId": "01221767"
+       },
+       "detail": {
+        "colors": [
+         {
+          "id": "800",
+          "name": "Siyah",
+          "price": 489000,
+          "availability": "in_stock",
+          "pdpMedia": {
+           "url": "https://static.zara.net/assets/public/5b21/c7ea/45a54a80a6a3/f860c55744e6/01221767800-f1/01221767800-f1.jpg?ts=1786452547286&w={width}"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "commercialComponents": [
+      {
+       "id": 549025150,
+       "kind": "Wear",
+       "name": "RELAXED FIT EŞOFMAN ALTI",
+       "price": 289000,
+       "sectionName": "MAN",
+       "familyName": "TROUSERS",
+       "subfamilyName": "Tracksuit Pants",
+       "availability": "in_stock",
+       "seo": {
+        "keyword": "relaxed-fit-esofman-alti",
+        "seoProductId": "04393302"
+       },
+       "detail": {
+        "colors": [
+         {
+          "id": "800",
+          "name": "Siyah",
+          "price": 289000,
+          "availability": "in_stock",
+          "pdpMedia": {
+           "url": "https://static.zara.net/assets/public/989c/d4f0/70654708be10/a9942b84dc00/04393302800-f1/04393302800-f1.jpg?ts=1786452534521&w={width}"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "commercialComponents": [
+      {
+       "id": 1,
+       "kind": "Marketing",
+       "name": ""
+      }
+     ]
+    },
+    {
+     "id": "bos"
+    }
+   ]
+  }
+ ]
+}

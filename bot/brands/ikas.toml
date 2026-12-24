@@ -1,0 +1,29 @@
+# ikas altyapısındaki mağazalar. categories: sitedeki kategori adresleri, genelden özele.
+# Ürünün türü, bulunduğu son kategoriden anlaşılır.
+[void]
+base = "https://voidtr.com"
+scale = "inch"
+categories = [
+  "ust-giyim", "alt-giyim", "aksesuar", "plaj-giyim", "takim", "deri",
+  "tisort", "atlet", "forma", "polo-yaka-tisort", "gomlek", "sweatshirt", "triko",
+  "ceket", "kot-ceket", "kaban", "puffer", "yelek",
+  "pantolon", "void-denim", "sort", "bermuda", "esofman", "parasut-esofman",
+  "ic-camasir", "boxer", "corap", "ayakkabi",
+  "canta", "sapka", "bere", "kemer", "gozluk", "pantolon-zinciri", "parfum",
+]
+
+[thedad]
+base = "https://thedad.com.tr"
+scale = "inch"
+categories = [
+  "tum-urunler", "oversize-tisort", "atlet", "gomlek", "triko", "sweatshirt", "hoodie", "zip-hoodie",
+  "ceket", "yelek", "pantolon", "jean", "esofman", "sort-bermuda",
+]
+
+[hypetr]
+base = "https://hypetr.com"
+scale = "inch"
+categories = [
+  "ust-giyim", "alt-giyim", "dis-giyim", "basic-koleksiyonu", "son-eklenenler",
+  "t-shirt", "sweatshirt", "ceket", "pantolon", "esofman", "aksesuar", "bere", "boxer",
+]
