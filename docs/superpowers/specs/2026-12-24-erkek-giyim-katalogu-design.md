@@ -46,7 +46,11 @@ CLI-Anything kullanılmıyor: yazılımlara komut satırı ekler, site verisi ç
 
 Bershka ve Pull&Bear: önce `/itxrest/3/catalog/store/{mağaza}/{katalog}/category/{id}/product?languageId=-43&appId=1&showProducts=false` ürün numaralarını, sonra `/productsArray?productIds=...` ayrıntıyı verir. Beden `sizes[].isBuyable` ve `visibilityValue`, fiyat kuruş, fotoğraf `deliveryUrl`, link `productUrl`.
 
-Doğrulanmadı: Bershka ve Pull&Bear'da indirim öncesi fiyatın alan adı (incelenen birkaç üründe yoktu), H&M'in ikinci sayfa adresi (`?page=2` denendi, sayfa bilgisi okunamadı), markaların fotoğraflarının başka sitede açılması. Her birine marka kodu yazılırken ilk iş olarak bakılır.
+Doğrulanmadı: Bershka ve Pull&Bear'da indirim öncesi fiyatın alan adı (incelenen birkaç üründe yoktu), H&M'in ikinci sayfa adresi (`?page=2` denendi, sayfa bilgisi okunamadı). Her birine marka kodu yazılırken ilk iş olarak bakılır.
+
+Fotoğraflar: dört markadan birer fotoğraf başka bir adresteki sayfada açıldı. H&M görünmez (headless) tarayıcı kimliğini reddediyor, normal kimlikle açılıyor; otomatik ekran testinde buna dikkat. H&M ve Zara'da genişlik istenebiliyor (`?imwidth=564`, `&w=563`). Bershka'da ilk fotoğraf 23x23'lük renk karesi olabiliyor, ürün fotoğrafı seçilmeli.
+
+Pantolon bedenleri farklı ölçekte: örnekte Bershka 32-46 (Avrupa), H&M 28-38 (inç bel). Aynı "32" farklı beden demek.
 
 ## Parçalar
 
@@ -62,6 +66,8 @@ Marka, marka ürün no, ad, ortak kategori, markanın kendi kategorisi, fiyat (T
 
 - Bir ürün birden çok kategoride çıksa da **bir kez** görünür. Renkler aynı kartta. H&M'de aynı ürünün renkleri numaranın ilk 7 hanesiyle birleştirilir. Bir rengin fiyatı farklıysa renkte ayrıca tutulur, kart seçili rengin fiyatını gösterir. (Benim kararım)
 - Hiçbir bedeni stokta olmayan ürün gösterilmez. Zara'da `availability` esas alınır. (Benim kararım)
+- Pantolon ve jean bedenleri filtrede Avrupa ölçüsüne çevrilir: inç bel + 10 (32 → 42). Bu yaklaşık bir çeviridir. Kartta markanın kendi bedeni yazar. Her marka dosyası hangi ölçeği kullandığını belirtir. Harf ve ayakkabı bedenleri olduğu gibi kalır, harf ile sayı birbirine çevrilmez. (Benim kararım)
+- Beden ve renk birlikte seçilirse ikisi **aynı renkte** aranır.
 - Zara'da ilk sürümde beden yok. Beden filtresi seçiliyken Zara ürünleri gizlenir ve ekranda "Zara beden bilgisi vermiyor, N ürün gizlendi" yazar, yanında göstermek için düğme olur. (Benim kararım)
 
 ## Ortak kategoriler (benim kararım, dosyadan değişir)
@@ -86,6 +92,7 @@ Kampanya, "çok satanlar", iş birliği gibi kategoriler ürün bulmak için tar
 Dil Türkçe. Görünüm kullanıcının isteğiyle frontend-design skill'ine göre yapılır.
 
 - **Filtreler:** marka, kategori, fiyat aralığı, beden, renk grubu, sadece indirimdekiler. Aynı filtrede seçilenler "veya", farklı filtreler "ve" ile birleşir. Her seçeneğin yanında ürün sayısı yazar. Beden listesi kategoriye göre değişir (harf, pantolon, ayakkabı).
+- İlk günkü bütün ürünler "yeni" sayılmaz, "yeni gelenler" ikinci günden itibaren anlam kazanır.
 - **Arama:** ürün adında. "tisort" yazınca "Tişört" de bulunur.
 - **Sıralama:** yeni gelenler (varsayılan), artan fiyat, azalan fiyat, indirim oranı.
 - Filtreler adres çubuğunda durur: geri tuşu çalışır, link kaydedilebilir.
