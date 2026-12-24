@@ -102,3 +102,15 @@ def test_check_fails_when_a_brand_is_stale(tmp_path, capsys):
     with pytest.raises(SystemExit) as e:
         cli.main(["check", str(f)])
     assert e.value.code == 1 and "Zara" in capsys.readouterr().err
+
+
+def test_accepted_brand_may_shrink():
+    r = merge({"zara": many("zara", 10), "hm": many("hm", 10)}, old("zara", 100), TODAY, accept=["zara"])
+    assert (brand_row(r, "zara")["stale"], len([i for i in ids(r) if i.startswith("zara")])) == (False, 10)
+    assert brand_row(merge({}, old("zara", 100), TODAY, accept=["zara"]), "zara")["stale"]
+
+
+def test_nothing_is_written_when_no_brand_arrived(tmp_path):
+    with pytest.raises(SystemExit) as e:
+        cli.main(["merge", "--new", str(tmp_path / "yok"), "--out", str(tmp_path / "data"), "--summary", str(tmp_path / "s.json")])
+    assert e.value.code == 1 and not list(tmp_path.iterdir())

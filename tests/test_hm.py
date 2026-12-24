@@ -65,3 +65,10 @@ def test_zero_stock_size():
     raw["sizes"][1]["stock"] = 4
     c = hm.parse(raw).colors[0]
     assert [s.stock for s in c.sizes][:3] == [False, True, False] and c.in_stock
+
+
+def test_each_color_links_to_its_own_page():
+    raw = {**variant("1341400007", "Mavi"), "pdpUrl": "/tr_tr/productpage.1341400007.html"}
+    [p] = hm.scrape(FakeClient([[HIT, raw]]), lists=["x.html"])
+    assert [c.url for c in p.colors] == ["https://www2.hm.com/tr_tr/productpage.1341400003.html",
+                                         "https://www2.hm.com/tr_tr/productpage.1341400007.html"]

@@ -28,7 +28,7 @@ def parse(raw):
     image = raw.get("imageProductSrc") or raw.get("imageModelSrc")
     return Product(f"hm:{code[:7]}", "hm", name, BASE + raw["pdpUrl"], cat, raw.get("category") or "", [
         Color(color, color_group(color), f"{image}?imwidth=564" if image else "", price,
-              white if red and white and white > red else None, any(s.stock for s in sizes), sizes)])
+              white if red and white and white > red else None, any(s.stock for s in sizes), sizes, BASE + raw["pdpUrl"])])
 
 
 def listing(html):

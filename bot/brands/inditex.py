@@ -79,7 +79,7 @@ def scrape(brand, client):
     names = {}
     for cat_id, name in men_categories(tree).items():
         listing = client.json(f"{api.format(3)}/category/{cat_id}/product?{Q}&showProducts=false")
-        for pid in listing.get("productIds") or []:
+        for pid in listing["productIds"]:
             names.setdefault(pid, []).append(name)
 
     products = {}

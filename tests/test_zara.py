@@ -2,6 +2,8 @@ import copy
 import json
 from pathlib import Path
 
+import pytest
+
 from bot.brands import zara
 
 RAW = json.loads((Path(__file__).parent / "fixtures/zara_products.json").read_text("utf-8"))
@@ -83,3 +85,8 @@ def test_follows_redirect_and_skips_other_departments():
                          node(40, layout="marketing-content-view", subs=[node(41)])], {77: RAW})
     zara.scrape(client)
     assert client.asked == [77, 41]
+
+
+def test_reply_without_product_groups_is_an_error():
+    with pytest.raises(KeyError):
+        zara.scrape(FakeClient([node(10)], {10: {"message": "verify"}}))

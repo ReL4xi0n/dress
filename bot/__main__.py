@@ -28,11 +28,14 @@ def scrape(brand, out):
     print(dict(counts.most_common()))
 
 
-def publish(new, old_url, out, summary):
+def publish(new, old_url, out, summary, accept):
     old = read_old(old_url) if old_url else None
     now = datetime.now(TURKEY)
     fresh = {f.stem: json.loads(f.read_text("utf-8")) for f in new.glob("*.json")}
-    result = merge(fresh, old, now.date().isoformat())
+    result = merge(fresh, old, now.date().isoformat(), accept)
+    if all(b["stale"] for b in result["brands"]):
+        print("Hiçbir marka alınamadı, yayındaki site olduğu gibi kalıyor.", file=sys.stderr)
+        sys.exit(1)
     out.mkdir(parents=True, exist_ok=True)
     data = {"generated": now.isoformat(timespec="seconds"), **result}
     (out / "products.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
@@ -62,6 +65,7 @@ def main(argv=None):
     m.add_argument("--old-url", help="yayındaki products.json")
     m.add_argument("--out", type=Path, default=Path("site/data"))
     m.add_argument("--summary", type=Path, default=Path("data/summary.json"))
+    m.add_argument("--accept", nargs="*", default=[], help="ürün sayısı yarıdan fazla düşse de kabul edilecek markalar")
     c = sub.add_parser("check", help="güncellenmeyen marka varsa hata ver")
     c.add_argument("summary", type=Path)
     args = parser.parse_args(argv)
@@ -70,7 +74,7 @@ def main(argv=None):
     elif args.command == "check":
         check(args.summary)
     else:
-        publish(args.new, args.old_url, args.out, args.summary)
+        publish(args.new, args.old_url, args.out, args.summary, args.accept)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-import { BODY, EMPTY, apply, discount, fromQuery, sizeGroups, suggest, toQuery, without } from "./catalog.js";
+import { BODY, EMPTY, apply, discount, fromQuery, sizeGroups, suggest, toQuery, withCats, without } from "./catalog.js";
 
 const STEP = 60;
 const SWATCH = {
@@ -48,10 +48,10 @@ function renderBody(counts) {
     const open = all.some((c) => state.cats.includes(c));
     return h("li", { class: open && "open" },
       h("button", { type: "button", class: "zone", "data-key": `zone:${zone}`, "aria-pressed": String(whole), "aria-expanded": String(open),
-        onclick: () => change({ ...state, cats: whole ? [] : all, sizes: [] }) }, zone),
+        onclick: () => change(withCats(products, state, whole ? [] : all)) }, zone),
       open && h("ul", {}, ...all.map((c) => h("li", {},
         pick(`cat:${c}`, !whole && state.cats.includes(c), c, counts[c] ?? 0,
-          () => change({ ...state, cats: whole && all.length > 1 ? [c] : toggle(state.cats, c), sizes: [] }))))));
+          () => change(withCats(products, state, whole && all.length > 1 ? [c] : toggle(state.cats, c))))))));
   })));
 }
 
@@ -133,6 +133,8 @@ function card({ product: p, color: first }, index) {
     onerror: () => { img.hidden = true; }, onload: () => { img.hidden = false; } });
   const price = h("p", { class: "price" }), sizes = h("p", { class: "fits" });
   const show = (c) => {
+    const url = c.url || p.url;
+    if (url.startsWith("https://")) link.href = url;
     if (c.image.startsWith("https://")) img.src = c.image; else img.hidden = true;
     price.replaceChildren(...(c.old_price
       ? [h("strong", { class: "cut" }, money(c.price)), " ", h("s", {}, money(c.old_price)), " ", h("span", {}, `%${Math.round(discount(c) * 100)}`)]
@@ -148,10 +150,10 @@ function card({ product: p, color: first }, index) {
     if (SWATCH[c.group]) dot.firstChild.style.background = SWATCH[c.group];
     return dot;
   }));
+  const link = h("a", { target: "_blank", rel: "noopener" }, h("div", { class: "photo" }, img), h("h2", {}, p.name));
   show(first);
-  return h("li", {},
-    h("a", { href: p.url.startsWith("https://") ? p.url : null, target: "_blank", rel: "noopener" }, h("div", { class: "photo" }, img), h("h2", {}, p.name)),
-    h("p", { class: "brand" }, brandName(p.brand)), price, dots, sizes);
+  return h("li", {}, link,
+    h("p", { class: "brand" }, p.brand_name), price, dots, sizes);
 }
 
 function more() {
@@ -204,7 +206,12 @@ function wire() {
   const place = () => { if (wide.matches) sheet.close(); $(wide.matches ? "rail" : "sheet-body").append($("filters")); };
   wide.addEventListener("change", place);
   place();
-  addEventListener("popstate", () => { state = fromQuery(location.search, known); render(); });
+  addEventListener("popstate", () => {
+    clearTimeout(timer);
+    if (document.activeElement?.matches("input")) document.activeElement.blur(); // yazılan eski metin kutuda kalmasın
+    state = fromQuery(location.search, known);
+    render();
+  });
 }
 
 try {
@@ -213,6 +220,7 @@ try {
   const data = await reply.json();
   products = data.products;
   brands = data.brands;
+  for (const p of products) p.brand_name = brandName(p.brand);
   known = {
     brands: brands.map((b) => b.id),
     cats: Object.values(BODY).flat().filter((c) => products.some((p) => p.category === c)),

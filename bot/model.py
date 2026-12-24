@@ -17,6 +17,7 @@ class Color:
     old_price: int | None
     in_stock: bool
     sizes: list[Size] = field(default_factory=list)
+    url: str = ""  # rengin kendi sayfası varsa
 
 
 @dataclass

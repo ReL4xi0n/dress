@@ -18,6 +18,7 @@ GitHub'da hemen yenilemek için: Actions → daily → Run workflow.
 ## Bir şey ters giderse
 
 - Bir marka alınamazsa sitede önceki verisi tarihiyle kalır, `daily` görevi hata verir ve GitHub e-posta atar.
+- Ürün sayısı bir günde yarıdan fazla düşen marka da bozulmuş sayılır. Düşüş gerçekse: Actions → daily → Run workflow, `accept` alanında markayı seç.
 - Ürün yanlış kategorideyse kural `bot/categories.toml` içindedir. Eşleşmeyen ürünlerin adları her gün `data/summary.json` dosyasına yazılır.
 
 ## Yeni marka

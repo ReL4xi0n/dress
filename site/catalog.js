@@ -23,6 +23,10 @@ const SORTS = {
   indirim: (a, b) => discount(b.color) - discount(a.color),
 };
 
+// Arama kelimeleri. "&" silinir (h&m → hm), "t-shirt" tişört sayılır.
+const tokens = (text) =>
+  fold(text).replaceAll("&", "").replace(/\bt[- ]?shirt/g, "tisort").split(/[^a-z0-9]+/).filter(Boolean);
+
 export const discount = (c) => (c.old_price ? 1 - c.price / c.old_price : 0);
 
 const any = (list, value) => !list.length || list.includes(value);
@@ -32,8 +36,9 @@ function matches(p, s, words, skip) {
   if (skip !== "brands" && !any(s.brands, p.brand)) return [];
   if (skip !== "cats" && !any(s.cats, p.category)) return [];
   if (words.length) {
-    const text = (p.folded ??= fold(`${p.name} ${p.category} ${p.colors.map((c) => c.name).join(" ")}`));
-    if (!words.every((w) => text.includes(w))) return [];
+    const brand = p.brand_name ?? "";
+    p.tokens ??= tokens([p.name, p.category, p.brand, brand, brand.replace("&", " "), ...p.colors.map((c) => c.name)].join(" "));
+    if (!words.every((w) => p.tokens.some((t) => t.startsWith(w)))) return [];
   }
   return p.colors.filter((c) =>
     c.in_stock &&
@@ -67,12 +72,15 @@ function newest(items) {
 }
 
 export function apply(products, s) {
-  const words = fold(s.q).split(/\s+/).filter(Boolean);
+  const words = tokens(s.q);
   let items = [];
   const hiddenNoSize = {};
   for (const product of products) {
     const colors = matches(product, s, words);
-    if (colors.length) items.push({ product, color: colors[0] });
+    if (colors.length) {
+      const rows = colors.map((color) => ({ product, color }));
+      items.push(SORTS[s.sort] ? rows.sort(SORTS[s.sort])[0] : rows[0]);
+    }
     else if (s.sizes.length && matches(product, s, words, "sizes").some((c) => !c.sizes.length))
       hiddenNoSize[product.brand] = (hiddenNoSize[product.brand] ?? 0) + 1;
   }
@@ -140,6 +148,13 @@ export function sizeGroups(counts) {
 // "price" iki alanı birden kapsar.
 export const without = (s, key) =>
   key === "price" ? { ...s, min: null, max: null } : { ...s, [key]: EMPTY[key] };
+
+// Kategori değişince beden seçimi, yeni kategoride de varsa kalır.
+export function withCats(products, s, cats) {
+  const next = { ...s, cats };
+  const { sizes } = apply(products, next).counts;
+  return { ...next, sizes: s.sizes.filter((z) => sizes[z]) };
+}
 
 export function suggest(products, s) {
   let best = null;

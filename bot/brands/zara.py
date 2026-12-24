@@ -9,7 +9,7 @@ MEN = re.compile(r"HOMBRE(?!.*(GIFTCARD|PERSONALIZED))")
 
 
 def components(listing):
-    for group in listing.get("productGroups") or []:
+    for group in listing["productGroups"]:
         for element in group.get("elements") or []:
             for c in element.get("commercialComponents") or []:
                 if c.get("kind") != "Marketing" and c.get("seo") and c.get("detail"):

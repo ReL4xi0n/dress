@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: "17 3 * * *" # 06.17 Türkiye
   workflow_dispatch:
+    inputs:
+      accept:
+        description: Ürün sayısı yarıdan fazla düşse de yeni listesi kabul edilecek marka
+        type: choice
+        default: ""
+        options: ["", zara, bershka, pullandbear, hm, void, thedad, hypetr]
 permissions:
   contents: read
 concurrency: daily
@@ -38,7 +44,6 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
       - uses: actions/configure-pages@v5
         id: pages
       - uses: actions/download-artifact@v4
@@ -46,8 +51,10 @@ jobs:
           pattern: brand-*
           path: out
           merge-multiple: true
-      - run: uv run --frozen --no-dev python -m bot merge --new out --old-url "$SITE/data/products.json" --out site/data
+      # Birleştirme yalnızca standart kütüphaneyi kullanır, yazma izni olan işe paket kurulmaz
+      - run: python3 -m bot merge --new out --old-url "$SITE/data/products.json" --out site/data --accept "$ACCEPT"
         env:
+          ACCEPT: ${{ inputs.accept }}
           SITE: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -60,5 +67,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/summary.json
           git commit -m "chore: daily summary"
+          git pull --rebase
           git push
-      - run: uv run --frozen --no-dev python -m bot check data/summary.json
+      - run: python3 -m bot check data/summary.json
+        if: ${{ !cancelled() }}

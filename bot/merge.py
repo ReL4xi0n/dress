@@ -17,7 +17,8 @@ def read_old(url, opener=urllib.request.urlopen):
         raise
 
 
-def merge(new, old, today):
+def merge(new, old, today, accept=()):
+    """accept: ürün sayısı yarıdan fazla düşse de yeni verisi alınacak markalar."""
     old = old or {"brands": [], "products": []}
     old_rows = {b["id"]: b for b in old["brands"]}
     first_seen = {p["id"]: p["first_seen"] for p in old["products"]}
@@ -25,7 +26,7 @@ def merge(new, old, today):
     for brand, name in BRAND_NAMES.items():
         before = [p for p in old["products"] if p["brand"] == brand]
         now = [p for p in new.get(brand, []) if any(c["in_stock"] for c in p["colors"])]
-        fresh = bool(now) and len(now) * 2 >= len(before)
+        fresh = bool(now) and (brand in accept or len(now) * 2 >= len(before))
         kept = [{**p, "first_seen": first_seen.get(p["id"], today)} for p in now] if fresh else before
         updated = today if fresh else (old_rows.get(brand) or {}).get("updated")
         brands.append({"id": brand, "name": name, "updated": updated, "stale": not fresh, "count": len(kept)})
