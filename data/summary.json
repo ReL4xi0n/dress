@@ -1,0 +1,72 @@
+{
+ "generated": "2026-12-25T00:06:40+03:00",
+ "brands": [
+  {
+   "id": "zara",
+   "name": "Zara",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 1083
+  },
+  {
+   "id": "bershka",
+   "name": "Bershka",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 853
+  },
+  {
+   "id": "pullandbear",
+   "name": "Pull&Bear",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 1290
+  },
+  {
+   "id": "hm",
+   "name": "H&M",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 1402
+  },
+  {
+   "id": "void",
+   "name": "VOID",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 400
+  },
+  {
+   "id": "thedad",
+   "name": "The Dad",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 102
+  },
+  {
+   "id": "hypetr",
+   "name": "Hypetr",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 149
+  }
+ ],
+ "other": [
+  "zara: MANTECO® YÜN KARIŞIMLI POLAR BATTANİYE",
+  "zara: DERİ ASKILI ANAHTARLIK",
+  "zara: MANTECO® YÜN KARIŞIMLI POLAR BATTANİYE",
+  "zara: YÜNLÜ ELASTİK SPOR BANDI",
+  "bershka: Nathan Walker kombine anahtarlık",
+  "bershka: Boncuklu anahtarlık",
+  "bershka: Asma kilit anahtarlık",
+  "pullandbear: Wood You Be My Fresh Vücut Spreyi",
+  "pullandbear: Wood You Be My Warm Vücut Spreyi",
+  "pullandbear: Wood You Be My Balance Vücut Spreyi",
+  "hm: Metal Zincir Anahtarlık",
+  "hm: Metal Zincir Anahtarlık",
+  "hm: Onarım Amaçlı Jarse Yama",
+  "hm: Anahtarlık",
+  "hm: Metal Zincir Anahtarlık",
+  "hypetr: 48'li Sticker Set"
+ ]
+}
