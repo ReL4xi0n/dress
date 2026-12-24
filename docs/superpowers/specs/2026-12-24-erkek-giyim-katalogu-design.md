@@ -33,6 +33,8 @@ Fiyat geçmişi, bildirim, üyelik, favoriler, sepet, kadın ve çocuk ürünler
 
 CLI-Anything kullanılmıyor: yazılımlara komut satırı ekler, site verisi çekmez.
 
+**reverse-api-engineer** (github.com/kalil0321/reverse-api-engineer) yardımcı araçtır, günlük botun parçası değildir. Tarayıcı trafiğini kaydedip yapay zekâya istemci kodu yazdırır. İki yerde kullanılır: Zara'nın beden verisini bulmak için bir deneme, ileride yeni marka eklerken veri adreslerini bulmak. Ürettiği kod okunmadan kullanılmaz, bulunan adres Scrapling'li marka okuyucuya elle taşınır.
+
 ## Denemelerde görülenler (24 Aralık 2026)
 
 İstekler Scrapling 0.5.4 `Fetcher.get(url, impersonate="chrome", stealthy_headers=True)` ile, tarayıcısız. Dört marka da hem ev bağlantısından hem GitHub sunucusundan (`ubuntu-latest`) 200 ve gerçek veri döndürdü.
@@ -68,7 +70,7 @@ Marka, marka ürün no, ad, ortak kategori, markanın kendi kategorisi, fiyat (T
 - Hiçbir bedeni stokta olmayan ürün gösterilmez. Zara'da `availability` esas alınır. (Benim kararım)
 - Pantolon ve jean bedenleri filtrede Avrupa ölçüsüne çevrilir: inç bel + 10 (32 → 42). Bu yaklaşık bir çeviridir. Kartta markanın kendi bedeni yazar. Her marka dosyası hangi ölçeği kullandığını belirtir. Harf ve ayakkabı bedenleri olduğu gibi kalır, harf ile sayı birbirine çevrilmez. (Benim kararım)
 - Beden ve renk birlikte seçilirse ikisi **aynı renkte** aranır.
-- Zara'da ilk sürümde beden yok. Beden filtresi seçiliyken Zara ürünleri gizlenir ve ekranda "Zara beden bilgisi vermiyor, N ürün gizlendi" yazar, yanında göstermek için düğme olur. (Benim kararım)
+- Zara'nın bedenleri için reverse-api-engineer ile bir deneme yapılır. Beden, siteyi yormayan bir istek sayısıyla ve GitHub'dan da alınabiliyorsa eklenir. Alınamazsa Zara'da ilk sürümde beden yok. Beden filtresi seçiliyken Zara ürünleri gizlenir ve ekranda "Zara beden bilgisi vermiyor, N ürün gizlendi" yazar, yanında göstermek için düğme olur. (Benim kararım)
 
 ## Ortak kategoriler (benim kararım, dosyadan değişir)
 
