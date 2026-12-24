@@ -1,0 +1,121 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { BODY, EMPTY, apply, fold, fromQuery, toQuery, sizeGroups, suggest } from "./catalog.js";
+
+const color = (group, sizes, extra = {}) => ({
+  name: group, group, image: "", price: 100000, old_price: null,
+  in_stock: sizes.length ? sizes.some((s) => s[1] !== false) : true,
+  sizes: sizes.map(([norm, stock = true]) => ({ name: norm, norm, stock })), ...extra,
+});
+let n = 0;
+const item = (brand, category, colors, extra = {}) =>
+  ({ id: `${brand}:${++n}`, brand, name: `${category} ${n}`, category, colors, first_seen: "2026-12-24", ...extra });
+const run = (items, state) => apply(items, { ...EMPTY, ...state });
+
+const jeanZ = item("zara", "Jean", [color("Mavi", [])]);
+const jeanH = item("hm", "Jean", [color("Siyah", [["42"], ["44", false]]), color("Mavi", [["44"]])]);
+const shirtH = item("hm", "Gömlek", [color("Beyaz", [["M"]], { price: 50000, old_price: 80000 })], { name: "İndigo gömlek" });
+const all = [jeanZ, jeanH, shirtH];
+
+test("aynı filtrede veya, filtreler arasında ve", () => {
+  assert.equal(run(all, { cats: ["Jean", "Gömlek"] }).items.length, 3);
+  assert.deepEqual(run(all, { cats: ["Jean"], brands: ["hm"] }).items.map((r) => r.product), [jeanH]);
+});
+
+test("beden ve renk aynı renkte aranır", () => {
+  assert.equal(run(all, { sizes: ["42"], colors: ["Mavi"] }).items.length, 0);
+  const [hit] = run(all, { sizes: ["44"], colors: ["Mavi"] }).items;
+  assert.equal(hit.product, jeanH);
+  assert.equal(hit.color.group, "Mavi");
+});
+
+test("stokta olmayan beden eşleşmez", () => {
+  assert.equal(run(all, { sizes: ["44"], colors: ["Siyah"] }).items.length, 0);
+});
+
+test("tükenen renk gösterilmez", () => {
+  const p = item("hm", "Jean", [color("Siyah", [["42", false]]), color("Gri", [["42"]])]);
+  assert.equal(run([p], {}).items[0].color.group, "Gri");
+  assert.equal(run([p], { colors: ["Siyah"] }).items.length, 0);
+});
+
+test("bir filtrenin sayıları kendi seçimini yok sayar", () => {
+  const { counts } = run(all, { brands: ["zara"] });
+  assert.deepEqual(counts.brands, { zara: 1, hm: 2 });
+  assert.deepEqual(counts.cats, { Jean: 1 });
+});
+
+test("bedensiz ürünler gizlenir ve markasıyla sayılır, istenirse gösterilir", () => {
+  const r = run(all, { cats: ["Jean"], sizes: ["42"] });
+  assert.deepEqual(r.items.map((i) => i.product), [jeanH]);
+  assert.deepEqual(r.hiddenNoSize, { zara: 1 });
+  assert.equal(run(all, { cats: ["Jean"], sizes: ["42"], nosize: true }).items.length, 2);
+});
+
+test("fiyat ve indirim gösterilen renge bakar", () => {
+  assert.deepEqual(run(all, { sale: true }).items.map((r) => r.product), [shirtH]);
+  assert.deepEqual(run(all, { max: 600 }).items.map((r) => r.product), [shirtH]);
+  assert.equal(run(all, { min: 1000 }).items.length, 2);
+});
+
+test("Türkçe arama harf ve aksan ayırmaz", () => {
+  assert.equal(fold("ŞORT"), fold("sort"));
+  assert.equal(fold("İndigo"), fold("ındigo"));
+  assert.equal(fold("Tişört"), "tisort");
+  assert.deepEqual(run(all, { q: "gomlek INDIGO" }).items.map((r) => r.product), [shirtH]);
+});
+
+test("sıralama", () => {
+  const prices = (sort) => run(all, { sort }).items.map((r) => r.color.price);
+  assert.deepEqual(prices("artan"), [50000, 100000, 100000]);
+  assert.deepEqual(prices("azalan"), [100000, 100000, 50000]);
+  assert.equal(run(all, { sort: "indirim" }).items[0].product, shirtH);
+});
+
+test("yeni gelenler önce, aynı günde markalar karışık", () => {
+  const items = [1, 2].map(() => item("zara", "Jean", [color("Mavi", [])]))
+    .concat([1, 2].map(() => item("hm", "Jean", [color("Mavi", [])])),
+      item("void", "Jean", [color("Mavi", [])], { first_seen: "2026-12-25" }));
+  assert.deepEqual(run(items, {}).items.map((r) => r.product.brand), ["void", "zara", "hm", "zara", "hm"]);
+});
+
+test("adres çubuğu gidiş dönüş", () => {
+  const known = { brands: ["zara", "hm"], cats: ["Jean", "Şapka ve bere"], colors: ["Mavi"] };
+  const state = { ...EMPTY, brands: ["hm", "zara"], cats: ["Şapka ve bere"], sizes: ["42", "32/34"], colors: ["Mavi"],
+    min: 100, max: 900, sale: true, nosize: true, q: "a&b", sort: "artan" };
+  assert.deepEqual(fromQuery(toQuery(state), known), state);
+  assert.equal(toQuery(EMPTY), "");
+});
+
+test("bilinmeyen değerler atılır", () => {
+  const known = { brands: ["zara"], cats: ["Jean"], colors: [] };
+  const s = fromQuery("?marka=yok&kategori=Jean&enaz=abc&sirala=xyz", known);
+  assert.deepEqual(s, { ...EMPTY, cats: ["Jean"] });
+});
+
+test("her kategori bedende tam bir yerde", () => {
+  const cats = Object.values(BODY).flat();
+  assert.equal(cats.length, 26);
+  assert.equal(new Set(cats).size, 26);
+});
+
+test("bedenler gruplanır ve sıralanır", () => {
+  const counts = { L: 1, "42 numara": 2, 44: 1, S: 3, "Tek beden": 1, 38: 1, "9 numara": 1, "39/42": 1, "3XL": 1, XXS: 1 };
+  assert.deepEqual(sizeGroups(counts), [
+    ["Harf", ["XXS", "S", "L", "3XL"]],
+    ["Pantolon ve takım", ["38", "44"]],
+    ["Ayakkabı", ["9 numara", "42 numara"]],
+    ["Diğer", ["39/42", "Tek beden"]],
+  ]);
+  assert.deepEqual(sizeGroups({ M: 1 }), [["Harf", ["M"]]]);
+});
+
+test("sonuç yoksa kaldırılınca en çok ürün getiren filtre önerilir", () => {
+  const color = { name: "Siyah", group: "Siyah", price: 100000, old_price: null, in_stock: true, sizes: [{ norm: "M", stock: true }] };
+  const product = (id, brand, category) => ({ id, brand, category, name: "x", first_seen: "2026-12-24", colors: [color] });
+  const list = [product("1", "zara", "Jean"), product("2", "zara", "Jean"), product("3", "hm", "Tişört")];
+  const state = { ...EMPTY, brands: ["hm"], cats: ["Jean"] };
+  assert.deepEqual(suggest(list, state), { key: "brands", count: 2 });
+  assert.equal(suggest(list, { ...EMPTY, brands: ["hm"], cats: ["Jean"], q: "olmayan kelime" }), null);
+  assert.deepEqual(suggest(list, { ...EMPTY, max: 1 }), { key: "price", count: 3 });
+});

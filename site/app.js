@@ -1,0 +1,230 @@
+import { BODY, EMPTY, apply, discount, fromQuery, sizeGroups, suggest, toQuery, without } from "./catalog.js";
+
+const STEP = 60;
+const SWATCH = {
+  "Siyah": "#15171c", "Beyaz": "#ffffff", "Gri": "#9aa0a8", "Bej": "#d9c7a7", "Kahverengi": "#6d4a33",
+  "Lacivert": "#1d2b4f", "Mavi": "#4a7ab8", "Yeşil": "#3f7d53", "Haki": "#6f7048", "Kırmızı": "#c5282f",
+  "Bordo": "#6e1f2f", "Pembe": "#e8a3b6", "Mor": "#7a5a9c", "Sarı": "#efc83c", "Turuncu": "#e2792f",
+};
+const $ = (id) => document.getElementById(id);
+const number = new Intl.NumberFormat("tr-TR");
+const money = (kurus) => `${(kurus / 100).toLocaleString("tr-TR", { minimumFractionDigits: kurus % 100 ? 2 : 0 })} TL`;
+const day = (date) => new Date(date).toLocaleDateString("tr-TR", { day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
+
+let products = [], brands = [], known = {}, state = EMPTY, results = [], shown = 0;
+
+function h(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v === true) node.setAttribute(k, "");
+    else if (v !== false && v != null) node.setAttribute(k, v);
+  }
+  node.append(...children.filter((c) => c != null && c !== false));
+  return node;
+}
+
+const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+const same = (a, b) => a.length === b.length && a.every((v) => b.includes(v));
+const brandName = (id) => brands.find((b) => b.id === id)?.name ?? id;
+
+// push: geri tuşu bu adıma döner. Yazarken adım biriktirmemek için replace.
+function change(next, push = true) {
+  state = next;
+  history[push ? "pushState" : "replaceState"](null, "", toQuery(state) || location.pathname);
+  render();
+  const top = document.querySelector("main").offsetTop - document.querySelector("header").offsetHeight;
+  if (scrollY > top) scrollTo({ top });
+}
+
+const pick = (key, pressed, label, count, onclick, ...extra) =>
+  h("button", { type: "button", "data-key": key, "aria-pressed": String(pressed), onclick }, ...extra,
+    h("span", {}, label), count != null && h("small", {}, number.format(count)));
+
+function renderBody(counts) {
+  $("body").replaceChildren(h("ul", {}, ...Object.entries(BODY).map(([zone, cats]) => {
+    const all = cats.filter((c) => known.cats.includes(c));
+    const whole = all.length > 0 && same(all, state.cats);
+    const open = all.some((c) => state.cats.includes(c));
+    return h("li", { class: open && "open" },
+      h("button", { type: "button", class: "zone", "data-key": `zone:${zone}`, "aria-pressed": String(whole), "aria-expanded": String(open),
+        onclick: () => change({ ...state, cats: whole ? [] : all, sizes: [] }) }, zone),
+      open && h("ul", {}, ...all.map((c) => h("li", {},
+        pick(`cat:${c}`, !whole && state.cats.includes(c), c, counts[c] ?? 0,
+          () => change({ ...state, cats: whole && all.length > 1 ? [c] : toggle(state.cats, c), sizes: [] }))))));
+  })));
+}
+
+function renderFilters(counts) {
+  $("brands").replaceChildren(...brands.map((b) =>
+    pick(`brand:${b.id}`, state.brands.includes(b.id), b.name, counts.brands[b.id] ?? 0,
+      () => change({ ...state, brands: toggle(state.brands, b.id) }))));
+
+  // Seçili beden sayımdan düşse de listede kalır, yoksa kaldırılamaz.
+  const sizes = { ...Object.fromEntries(state.sizes.map((s) => [s, 0])), ...counts.sizes };
+  $("sizes").querySelector(".options").replaceChildren(...sizeGroups(sizes).map(([group, list]) => {
+    const buttons = h("div", { class: "grid" }, ...list.map((s) => h("button", {
+      type: "button", "data-key": `size:${s}`, "aria-pressed": String(state.sizes.includes(s)),
+      "aria-label": `${s}, ${sizes[s]} ürün`, onclick: () => change({ ...state, sizes: toggle(state.sizes, s) }),
+    }, s.replace(" numara", ""))));
+    const picked = list.some((s) => state.sizes.includes(s));
+    return h("details", { open: picked || openGroups.has(group), ontoggle: (e) => openGroups[e.target.open ? "add" : "delete"](group) },
+      h("summary", { "data-key": `group:${group}` }, group), buttons);
+  }));
+
+  const groups = known.colors.filter((c) => counts.colors[c] || state.colors.includes(c));
+  $("colors").querySelector(".options").replaceChildren(...groups.map((c) => {
+    const dot = h("i", { class: SWATCH[c] ? "dot" : c === "Çok renkli" ? "dot many" : "dot none" });
+    if (SWATCH[c]) dot.style.background = SWATCH[c];
+    return pick(`color:${c}`, state.colors.includes(c), c, counts.colors[c] ?? 0,
+      () => change({ ...state, colors: toggle(state.colors, c) }), dot);
+  }));
+
+  for (const key of ["min", "max"]) if (document.activeElement !== $(key)) $(key).value = state[key] ?? "";
+  $("sale").checked = state.sale;
+  $("sort").value = state.sort;
+  if (document.activeElement !== $("q")) $("q").value = state.q;
+}
+const openGroups = new Set(["Harf"]);
+
+const LABEL = { brands: "Marka", cats: "Kategori", sizes: "Beden", colors: "Renk", price: "Fiyat", sale: "İndirim", q: "Arama" };
+
+function renderChosen() {
+  const chip = (label, next) => h("button", { type: "button", "data-key": `chip:${label}`, "aria-label": `${label}, kaldır`, onclick: () => change(next) },
+    label, h("span", { "aria-hidden": "true" }, "×"));
+  const range = state.min != null && state.max != null ? `${number.format(state.min)} – ${number.format(state.max)} TL`
+    : state.min != null ? `En az ${number.format(state.min)} TL`
+    : state.max != null ? `En çok ${number.format(state.max)} TL` : null;
+  const chips = [
+    ...state.sizes.map((s) => chip(`Beden ${s}`, { ...state, sizes: toggle(state.sizes, s) })),
+    ...state.colors.map((c) => chip(c, { ...state, colors: toggle(state.colors, c) })),
+    range && chip(range, without(state, "price")),
+    state.sale && chip("İndirimdekiler", without(state, "sale")),
+    state.q.trim() && chip(`“${state.q.trim()}”`, without(state, "q")),
+  ].filter(Boolean);
+  const any = chips.length || state.brands.length || state.cats.length;
+  $("chosen").replaceChildren(...chips,
+    ...(any ? [h("button", { type: "button", class: "clear", "data-key": "clear", onclick: () => change({ ...EMPTY, sort: state.sort }) }, "Hepsini temizle")] : []));
+  const n = state.sizes.length + state.colors.length + (range ? 1 : 0) + (state.sale ? 1 : 0);
+  $("open").textContent = n ? `Filtrele (${n})` : "Filtrele";
+}
+
+function renderNotes(hidden) {
+  const notes = brands.filter((b) => b.stale).map((b) => h("p", {},
+    b.updated ? `${b.name} bugün alınamadı. Gördüklerin ${day(b.updated)} tarihli.` : `${b.name} henüz alınamadı.`));
+  const total = Object.values(hidden).reduce((a, b) => a + b, 0);
+  if (total || state.nosize) {
+    const who = Object.entries(hidden).sort((a, b) => b[1] - a[1]).map(([b, n]) => `${brandName(b)} ${number.format(n)}`).join(", ");
+    notes.push(h("p", {},
+      state.nosize ? "Beden bilgisi olmayan ürünler de listede. " : `${number.format(total)} üründe beden bilgisi yok, gizlendi (${who}). `,
+      h("button", { type: "button", "data-key": "nosize", onclick: () => change({ ...state, nosize: !state.nosize }) }, state.nosize ? "Gizle" : "Yine de göster")));
+  }
+  if (!results.length) {
+    const s = suggest(products, state);
+    notes.push(h("p", { class: "empty" }, "Bu seçimlere uyan ürün yok. ", s
+      ? h("button", { type: "button", "data-key": "suggest", onclick: () => change(without(state, s.key)) }, `${LABEL[s.key]} seçimini kaldır, ${number.format(s.count)} ürün gör`)
+      : h("button", { type: "button", "data-key": "suggest", onclick: () => change(EMPTY) }, "Hepsini temizle")));
+  }
+  $("notes").replaceChildren(...notes);
+}
+
+function card({ product: p, color: first }, index) {
+  const img = h("img", { alt: "", width: 2, height: 3, decoding: "async", loading: index < 6 ? null : "lazy", fetchpriority: index === 0 ? "high" : null,
+    onerror: () => { img.hidden = true; }, onload: () => { img.hidden = false; } });
+  const price = h("p", { class: "price" }), sizes = h("p", { class: "fits" });
+  const show = (c) => {
+    if (c.image.startsWith("https://")) img.src = c.image; else img.hidden = true;
+    price.replaceChildren(...(c.old_price
+      ? [h("strong", { class: "cut" }, money(c.price)), " ", h("s", {}, money(c.old_price)), " ", h("span", {}, `%${Math.round(discount(c) * 100)}`)]
+      : [h("strong", {}, money(c.price))]));
+    sizes.textContent = c.sizes.filter((z) => z.stock).map((z) => z.name).join("  ");
+  };
+  const colors = p.colors.filter((c) => c.in_stock);
+  const dots = colors.length > 1 && h("div", { class: "dots", role: "group", "aria-label": "Renkler" }, ...colors.map((c) => {
+    const dot = h("button", { type: "button", title: c.name, "aria-label": c.name, "aria-pressed": String(c === first), onclick: () => {
+      for (const d of dots.children) d.setAttribute("aria-pressed", String(d === dot));
+      show(c);
+    } }, h("i", { class: SWATCH[c.group] ? "dot" : c.group === "Çok renkli" ? "dot many" : "dot none" }));
+    if (SWATCH[c.group]) dot.firstChild.style.background = SWATCH[c.group];
+    return dot;
+  }));
+  show(first);
+  return h("li", {},
+    h("a", { href: p.url.startsWith("https://") ? p.url : null, target: "_blank", rel: "noopener" }, h("div", { class: "photo" }, img), h("h2", {}, p.name)),
+    h("p", { class: "brand" }, brandName(p.brand)), price, dots, sizes);
+}
+
+function more() {
+  const next = results.slice(shown, shown + STEP);
+  $("list").append(...next.map((r, i) => card(r, shown + i)));
+  shown += next.length;
+  $("more").hidden = shown >= results.length;
+}
+
+function render() {
+  const focus = document.activeElement?.dataset?.key;
+  const { items, counts, hiddenNoSize } = apply(products, state);
+  results = items;
+  shown = 0;
+  renderBody(counts.cats);
+  renderFilters(counts);
+  renderChosen();
+  renderNotes(hiddenNoSize);
+  const noun = state.cats.length === 1 ? state.cats[0].toLocaleLowerCase("tr") : "ürün";
+  $("title").textContent = `${number.format(items.length)} ${noun}`;
+  $("close").textContent = `${number.format(items.length)} ürünü göster`;
+  $("list").replaceChildren();
+  more();
+  if (focus) document.querySelector(`[data-key="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
+}
+
+function wire() {
+  let timer;
+  const later = (fn) => { clearTimeout(timer); timer = setTimeout(fn, 200); };
+  $("q").addEventListener("input", () => later(() => change({ ...state, q: $("q").value }, false)));
+  for (const key of ["min", "max"]) $(key).addEventListener("input", () => later(() => {
+    const digits = $(key).value.replace(/\D/g, "");
+    change({ ...state, [key]: digits ? Number(digits) : null }, false);
+  }));
+  $("filters").addEventListener("submit", (e) => e.preventDefault());
+  $("sale").addEventListener("change", () => change({ ...state, sale: $("sale").checked }));
+  $("sort").addEventListener("change", () => change({ ...state, sort: $("sort").value }));
+  $("more").addEventListener("click", more);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !$("more").hidden) more(); }, { rootMargin: "1200px" }).observe($("more"));
+
+  const sheet = $("sheet");
+  $("open").addEventListener("click", () => sheet.showModal());
+  $("close").addEventListener("click", () => sheet.close());
+  if (!("closedBy" in HTMLDialogElement.prototype)) sheet.addEventListener("click", (e) => {
+    const r = sheet.getBoundingClientRect();
+    if (e.target === sheet && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) sheet.close();
+  });
+  // Aynı form geniş ekranda kenarda, telefonda pencerede durur.
+  const wide = matchMedia("(min-width: 60rem)");
+  const place = () => { if (wide.matches) sheet.close(); $(wide.matches ? "rail" : "sheet-body").append($("filters")); };
+  wide.addEventListener("change", place);
+  place();
+  addEventListener("popstate", () => { state = fromQuery(location.search, known); render(); });
+}
+
+try {
+  const reply = await fetch("data/products.json");
+  if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+  const data = await reply.json();
+  products = data.products;
+  brands = data.brands;
+  known = {
+    brands: brands.map((b) => b.id),
+    cats: Object.values(BODY).flat().filter((c) => products.some((p) => p.category === c)),
+    colors: [...Object.keys(SWATCH), "Çok renkli", "Belirtilmemiş"],
+  };
+  const when = new Date(data.generated);
+  $("updated").textContent = `${day(when)} ${when.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })} güncellendi`;
+  state = fromQuery(location.search, known);
+  wire();
+  render();
+} catch (error) {
+  console.error(error);
+  $("title").textContent = "Ürün listesi yüklenemedi";
+  $("notes").replaceChildren(h("p", {}, "Bağlantını kontrol edip sayfayı yenile."));
+}

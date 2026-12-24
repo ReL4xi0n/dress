@@ -1,0 +1,64 @@
+name: daily
+on:
+  schedule:
+    - cron: "17 3 * * *" # 06.17 Türkiye
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: daily
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [zara, bershka, pullandbear, hm, void, thedad, hypetr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --frozen --no-dev python -m bot scrape ${{ matrix.brand }} --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brand-${{ matrix.brand }}
+          path: out
+          retention-days: 3
+
+  publish:
+    needs: scrape
+    if: ${{ !cancelled() }} # bir marka düşse de diğerleri yayınlanır
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/configure-pages@v5
+        id: pages
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: brand-*
+          path: out
+          merge-multiple: true
+      - run: uv run --frozen --no-dev python -m bot merge --new out --old-url "$SITE/data/products.json" --out site/data
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      # Her gün küçük bir kayıt: GitHub 60 gün hareketsiz repoda zamanlanmış görevi durduruyor
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/summary.json
+          git commit -m "chore: daily summary"
+          git push
+      - run: uv run --frozen --no-dev python -m bot check data/summary.json

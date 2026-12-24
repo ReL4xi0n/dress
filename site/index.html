@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https: data:; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
+<title>Baştan ayağa</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/products.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="./">Baştan ayağa</a>
+  <search>
+    <input id="q" type="search" aria-label="Ürün ara" placeholder="Ürün, renk ya da tür ara" autocomplete="off" enterkeyhint="search">
+  </search>
+  <p id="updated"></p>
+</header>
+
+<div id="side">
+<nav id="body" aria-label="Kategoriler"></nav>
+
+<aside id="rail" aria-label="Filtreler">
+  <form id="filters">
+    <fieldset id="sizes"><legend>Beden</legend><div class="options"></div></fieldset>
+    <fieldset id="colors"><legend>Renk</legend><div class="options"></div></fieldset>
+    <fieldset id="price">
+      <legend>Fiyat</legend>
+      <div class="range">
+        <label>En az <input id="min" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+        <label>En çok <input id="max" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+        <span>TL</span>
+      </div>
+    </fieldset>
+    <label class="check"><input id="sale" type="checkbox"> <span>Sadece indirimdekiler</span></label>
+  </form>
+</aside>
+</div>
+
+<main>
+  <div id="brands" role="group" aria-label="Markalar"></div>
+  <div class="bar">
+    <h1 id="title" aria-live="polite">Ürünler yükleniyor</h1>
+    <button id="open" type="button" aria-haspopup="dialog">Filtrele</button>
+    <label class="sort">Sırala
+      <select id="sort">
+        <option value="yeni">Yeni gelenler</option>
+        <option value="artan">Artan fiyat</option>
+        <option value="azalan">Azalan fiyat</option>
+        <option value="indirim">İndirim oranı</option>
+      </select>
+    </label>
+  </div>
+  <div id="chosen"></div>
+  <div id="notes"></div>
+  <ul id="list"></ul>
+  <button id="more" type="button" hidden>Daha fazla göster</button>
+</main>
+
+<dialog id="sheet" closedby="any" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <h2 id="sheet-title">Filtrele</h2>
+  </div>
+  <div id="sheet-body"></div>
+  <button id="close" type="button">Göster</button>
+</dialog>
+</body>
+</html>
