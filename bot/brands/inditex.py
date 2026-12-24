@@ -60,8 +60,10 @@ def parse(brand, raw, source=""):
         cheapest = min(priced, key=lambda s: int(s["price"]))
         price, old = int(cheapest["price"]), int(cheapest.get("oldPrice") or 0)
         # isBuyable tükenen bedende de true geliyor, stok visibilityValue'da
-        sizes = [Size(s["name"], s.get("visibilityValue") in ("SHOW", "RUNNING_OUT"),
-                      norm_size(s["name"], cat, "eu")) for s in priced]
+        stock = {}  # aynı beden farklı kalıplarla iki kez gelebiliyor
+        for s in priced:
+            stock[s["name"]] = stock.get(s["name"], False) or s.get("visibilityValue") in ("SHOW", "RUNNING_OUT")
+        sizes = [Size(size, there, norm_size(size, cat, "eu")) for size, there in stock.items()]
         colors.append(Color(c["name"], color_group(c["name"]), image(item["detail"]["xmedia"], c["id"]),
                             price, old if old > price else None, any(s.stock for s in sizes), sizes))
     if not colors:

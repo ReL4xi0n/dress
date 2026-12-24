@@ -60,6 +60,15 @@ def test_image_skips_color_swatch():
         assert c.image.endswith("&w=563")  # asıl boy 2000 piksel
 
 
+def test_repeated_size_listed_once_and_in_stock_if_any_is():
+    raw = copy.deepcopy(PUFFER)
+    color = next(c for c in raw["bundleProductSummaries"][0]["detail"]["colors"] if c["name"] == "Haki")
+    sold_out = next(s for s in color["sizes"] if s["name"] == "S")
+    color["sizes"].append({**sold_out, "visibilityValue": "SHOW"})
+    haki = next(c for c in inditex.parse("pullandbear", raw).colors if c.name == "Haki")
+    assert [s.stock for s in haki.sizes if s.name == "S"] == [True]
+
+
 def test_image_skips_video():
     def media(url):
         return {"clazz": 1, "extraInfo": {"deliveryUrl": url}}

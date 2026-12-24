@@ -221,6 +221,7 @@ try {
   const when = new Date(data.generated);
   $("updated").textContent = `${day(when)} ${when.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })} güncellendi`;
   state = fromQuery(location.search, known);
+  document.body.classList.remove("wait");
   wire();
   render();
 } catch (error) {

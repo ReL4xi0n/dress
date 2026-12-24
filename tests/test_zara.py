@@ -42,6 +42,14 @@ def test_photo_falls_back_to_first_still_image():
     assert zara.parse(raw).colors[0].image == "https://static.zara.net/b.jpg?ts=1&w=563"
 
 
+def test_old_price_only_when_higher():
+    raw = copy.deepcopy(FIRST)
+    raw["detail"]["colors"][0] |= {"price": 100000, "oldPrice": 150000}
+    assert zara.parse(raw).colors[0].old_price == 150000
+    raw["detail"]["colors"][0]["oldPrice"] = 100000
+    assert zara.parse(raw).colors[0].old_price is None
+
+
 def test_marketing_tiles_skipped():
     assert len(list(zara.components(RAW))) == 2
 

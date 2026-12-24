@@ -56,7 +56,7 @@ H&M: `?page=2` çalışıyor, sayfa başına 36 ürün. `priceType` `redPrice` i
 
 **Zara bedenleri alınamıyor (deneme sonucu):** beden stoğu yalnızca `robots.txt` dosyasının kapattığı `/availability` adresinden geliyor, ürün sayfası da bot doğrulaması istiyor. Zorlanmadı. Zara ürünleri bedensiz listelenir.
 
-Doğrulanmadı: Zara'da indirimli ürünün eski fiyat alanı (bakılan ürünlerde indirim yoktu), ikas bedenlerinin ölçeği. Marka kodu yazılırken ilk iş olarak bakılır.
+Canlı veride doğrulandı: Zara'da eski fiyat `oldPrice` alanında geliyor. ikas mağazalarında 40 ve altı pantolon bedenleri inç kabul edilir (`ikas.toml`, `scale`).
 
 Fotoğraflar: dört markadan birer fotoğraf başka bir adresteki sayfada açıldı. H&M görünmez (headless) tarayıcı kimliğini reddediyor, normal kimlikle açılıyor; otomatik ekran testinde buna dikkat. H&M ve Zara'da genişlik istenebiliyor (`?imwidth=564`, `&w=563`). Bershka'da ilk fotoğraf 23x23'lük renk karesi olabiliyor, ürün fotoğrafı seçilmeli.
 
