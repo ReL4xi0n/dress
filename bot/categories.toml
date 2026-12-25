@@ -27,7 +27,7 @@
 # Kelime kuralları: küçük harfe çevrilmiş, aksansız, alt çizgisi boşluk olmuş metinde aranır.
 # Birden çok kelime geçerse sondaki kazanır ("kemerli pantolon" -> Pantolon), aynı yerde bitiyorsa uzun olan.
 [words]
-"Şapka ve bere" = 'sapka|\bbere(si|ler)?\b|kar maskesi|balaklava|\bcaps?\b|\bhats?\b|beanie|kasket|bucket|balaclava|(spor|kafa|sac) bandi'
+"Şapka ve bere" = 'sapka|\bbere(si|ler)?\b|kar maskesi|balaklava|\bcaps?\b|\bhats?\b|beanie|kasket|bucket|balaclava|(spor|kafa|sac) bandi|kulaklik|\bmaskesi?\b'
 "Gözlük" = 'gozlu[kg]|sunglass|eyewear|\bglasses\b'
 
 "Tişört" = 't[- ]?shirts?|tisort|\btees?\b|long ?sleeve|forma(si)?\b|jersey|(spor|kosu) ustu'

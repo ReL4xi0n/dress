@@ -1,4 +1,5 @@
 from ..fetch import Client, session_send
+from ..shoes import only_shoes
 from . import aksesuarix, hm, ikas, inditex, shopier, shopify, ticimax, tsoft, zara
 
 BRANDS = {
@@ -19,8 +20,8 @@ BRANDS = {
     "lute": lambda: ikas.scrape("lute", Client()),
     "serline": lambda: ikas.scrape("serline", Client()),
     # Replika ayakkabıcılar, bkz. bot/shoes.py
-    "sneakerlife": lambda: ikas.scrape("sneakerlife", Client()),
-    "lntstep": lambda: shopify.scrape("lntstep", Client(session_send())),
-    "lodblan": lambda: shopier.scrape("lodblan", Client(session_send(), delay=shopier.DELAY)),
-    "bythreestars": lambda: shopier.scrape("bythreestars", Client(session_send(), delay=shopier.DELAY)),
+    "sneakerlife": lambda: only_shoes(ikas.scrape("sneakerlife", Client())),
+    "lntstep": lambda: only_shoes(shopify.scrape("lntstep", Client(session_send()))),
+    "lodblan": lambda: only_shoes(shopier.scrape("lodblan", Client(session_send(), delay=shopier.DELAY))),
+    "bythreestars": lambda: only_shoes(shopier.scrape("bythreestars", Client(session_send(), delay=shopier.DELAY))),
 }

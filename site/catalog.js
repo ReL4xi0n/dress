@@ -1,15 +1,17 @@
 // Filtre mantığı. Ekranla ilgisi yok, node --test ile denenir.
 
+// bot/classify.py içindeki ZONES ile aynı
 export const BODY = {
   "Baş": ["Şapka ve bere", "Gözlük"],
-  "Üst": ["Tişört", "Polo", "Gömlek", "Sweatshirt", "Kazak ve hırka"],
-  "Dış": ["Ceket ve mont", "Blazer ve takım elbise"],
-  "Alt": ["Pantolon", "Jean", "Şort", "Eşofman", "Mayo"],
-  "Ayak": ["Sneaker", "Bot", "Klasik ve loafer", "Terlik ve sandalet"],
-  "Yanına": ["Çanta", "Kemer", "Takı", "Atkı ve eldiven", "Kravat", "İç giyim ve çorap", "Parfüm", "Diğer"],
+  "Üst": ["Tişört", "Atlet ve crop", "Polo", "Gömlek", "Bluz", "Sweatshirt", "Kazak ve hırka", "Elbise ve tulum"],
+  "Dış": ["Ceket", "Mont ve kaban", "Yelek", "Blazer"],
+  "Alt": ["Pantolon", "Jean", "Etek", "Tayt", "Şort", "Eşofman", "Mayo ve bikini"],
+  "Ayak": ["Sneaker", "Bot ve çizme", "Topuklu", "Klasik, loafer ve babet", "Terlik ve sandalet"],
+  "Yanına": ["Çanta", "Cüzdan", "Kemer", "Takı", "Atkı ve eldiven", "Kravat", "İç giyim", "Çorap", "Parfüm", "Takım", "Diğer"],
 };
 
 export const EMPTY = {
+  who: "erkek", // ya da "kadin"
   brands: [], cats: [], sizes: [], colors: [], min: null, max: null, sale: false, nosize: false, q: "", sort: "yeni",
   view: "", off: null, // view: "", "yeni" ya da "indirim". off: en az indirim yüzdesi
 };
@@ -44,10 +46,12 @@ export const percent = (c) => (c.old_price ? Math.round((1 - c.price / c.old_pri
 
 const any = (list, value) => !list.length || list.includes(value);
 
+// Replika ayakkabıda her "renk" başka bir mağazanın teklifidir
+export const shopOf = (p, c) => c.shop || p.brand;
+
 // Ürünün, seçimlerin hepsine birden uyan renkleri. skip: sayım için yok sayılan filtre.
 function matches(p, s, words, skip) {
   if (s.view === "yeni" && !p.new) return [];
-  if (skip !== "brands" && !any(s.brands, p.brand)) return [];
   if (skip !== "cats" && !any(s.cats, p.category)) return [];
   if (words.length) {
     const brand = p.brand_name ?? "";
@@ -56,6 +60,7 @@ function matches(p, s, words, skip) {
   }
   return p.colors.filter((c) =>
     c.in_stock &&
+    (skip === "brands" || any(s.brands, shopOf(p, c))) &&
     (skip === "colors" || any(s.colors, c.group)) &&
     (s.min == null || c.price >= s.min * 100) &&
     (s.max == null || c.price <= s.max * 100) &&
@@ -77,7 +82,7 @@ function tally(products, s, words, key, valuesOf) {
 function spread(items, rankOf) {
   const turn = {};
   const keyed = items.map((r, i) => {
-    const rank = rankOf(r), k = `${rank}|${r.product.brand}`;
+    const rank = rankOf(r), k = `${rank}|${shopOf(r.product, r.color ?? {})}`;
     return { r, i, rank, turn: (turn[k] = (turn[k] ?? 0) + 1) };
   });
   keyed.sort((a, b) => (a.rank < b.rank ? 1 : a.rank > b.rank ? -1 : a.turn - b.turn || a.i - b.i));
@@ -108,7 +113,7 @@ export function apply(products, s) {
     items,
     hiddenNoSize,
     counts: {
-      brands: count("brands", (p) => [p.brand]),
+      brands: count("brands", (p, cs) => cs.map((c) => shopOf(p, c))),
       cats: count("cats", (p) => [p.category]),
       colors: count("colors", (p, cs) => cs.map((c) => c.group)),
       off: count("off", (p, cs) => OFFS.filter((n) => cs.some((c) => percent(c) >= n))),
@@ -121,6 +126,7 @@ const LISTS = { marka: "brands", kategori: "cats", beden: "sizes", renk: "colors
 
 export function toQuery(s) {
   const q = new URLSearchParams();
+  if (s.who !== EMPTY.who) q.set("kim", s.who);
   if (s.view) q.set("bolum", s.view);
   for (const [param, key] of Object.entries(LISTS)) for (const v of s[key]) q.append(param, v);
   if (s.min != null) q.set("enaz", s.min);
@@ -142,6 +148,7 @@ export function fromQuery(search, known) {
     s[key] = q.getAll(param).filter((v) => !known[key] || known[key].includes(v));
   return {
     ...s,
+    who: q.get("kim") === "kadin" ? "kadin" : EMPTY.who,
     view,
     off: OFFS.find((n) => n === number("oran")) ?? null,
     min: number("enaz"),
@@ -191,21 +198,35 @@ export function suggest(products, s) {
 
 // Ana sayfadaki kombin: gövdenin her bölgesinden bir parça.
 export const PIECES = {
-  "Baş": ["Şapka ve bere"],
-  "Üst": ["Tişört", "Polo", "Gömlek", "Sweatshirt", "Kazak ve hırka"],
-  "Dış": ["Ceket ve mont"],
-  "Alt": ["Pantolon", "Jean"],
-  "Ayak": ["Sneaker", "Bot", "Klasik ve loafer"],
-  "Yanına": ["Çanta"],
+  erkek: {
+    "Baş": ["Şapka ve bere"],
+    "Üst": ["Tişört", "Polo", "Gömlek", "Sweatshirt", "Kazak ve hırka"],
+    "Dış": ["Ceket", "Mont ve kaban"],
+    "Alt": ["Pantolon", "Jean"],
+    "Ayak": ["Sneaker", "Bot ve çizme", "Klasik, loafer ve babet"],
+    "Yanına": ["Çanta"],
+  },
+  kadin: {
+    "Baş": ["Şapka ve bere"],
+    "Üst": ["Tişört", "Atlet ve crop", "Gömlek", "Bluz", "Kazak ve hırka"],
+    "Dış": ["Ceket", "Mont ve kaban", "Blazer"],
+    "Alt": ["Pantolon", "Jean", "Etek"],
+    "Ayak": ["Sneaker", "Bot ve çizme", "Topuklu", "Klasik, loafer ve babet"],
+    "Yanına": ["Çanta"],
+  },
 };
+const DRESS = "Elbise ve tulum";
+const DRESS_ODDS = 1 / 3;
+export const isDress = (piece) => piece?.product.category === DRESS;
 // Bu markaların bu adla biten fotoğrafları düz beyaz fonda ve aynı ölçekte: sayfanın zemininde fon görünmez.
 const PLAIN = { zara: /-[ef]1\.jpg/, bershka: /-s\.jpg/, pullandbear: /-C\.jpg/ };
 const SMALL = /cuzdan|kartlik|neseser|makyaj/; // "Çanta" sayılıyor ama kombinde çanta yerine geçmez
 const CALM = new Set(["Siyah", "Beyaz", "Gri", "Bej", "Kahverengi", "Lacivert", "Haki"]);
 
-export function pieces(products) {
+export function pieces(products, who) {
   const out = {};
-  for (const [zone, cats] of Object.entries(PIECES)) out[zone] = products.flatMap((product) =>
+  const zones = who === "kadin" ? { ...PIECES[who], [DRESS]: [DRESS] } : PIECES[who];
+  for (const [zone, cats] of Object.entries(zones)) out[zone] = products.flatMap((product) =>
     !cats.includes(product.category) || !PLAIN[product.brand] || SMALL.test(fold(product.name)) ? [] :
       product.colors.filter((c) => c.in_stock && PLAIN[product.brand].test(c.image)).map((color) => ({ product, color })));
   return out;
@@ -216,12 +237,17 @@ const calm = ({ product, color }) => CALM.has(color.group) || product.category =
 // Bir kombinde en çok bir parça canlı renkte olur, gerisi birbirine uyar.
 export function choose(pool, worn, zone, random = Math.random) {
   const others = Object.entries(worn).filter(([z, piece]) => z !== zone && piece).map(([, piece]) => piece);
-  const fits = (pool[zone] ?? []).filter((r) => r.product !== worn[zone]?.product && (others.every(calm) || calm(r)));
+  const fits = (pool[isDress(worn[zone]) ? DRESS : zone] ?? []).filter((r) => r.product !== worn[zone]?.product && (others.every(calm) || calm(r)));
   return fits[Math.floor(random() * fits.length)] ?? worn[zone] ?? null;
 }
 
+// Elbise hem üstün hem altın yerini tutar.
 export function outfit(pool, random = Math.random) {
   const worn = {};
-  for (const zone of Object.keys(PIECES)) worn[zone] = choose(pool, worn, zone, random);
+  const dress = pool[DRESS]?.length && random() < DRESS_ODDS;
+  for (const zone of Object.keys(PIECES.erkek)) {
+    if (dress && zone === "Alt") continue;
+    worn[zone] = choose(dress && zone === "Üst" ? { [zone]: pool[DRESS] } : pool, worn, zone, random);
+  }
   return worn;
 }

@@ -25,7 +25,7 @@
 body, h1, h2, h3, p, ul, fieldset, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
-[hidden], .wait :is(search, #views, #top, #stores, .bar, footer) { display: none !important; }
+[hidden], .wait :is(search, #who, #views, #top, #stores, .bar, footer) { display: none !important; }
 
 body { background: var(--floor); color: var(--ink); font: 400 1rem/1.4 "Sofia Sans", Arial, sans-serif; }
 button, input, select { font: inherit; color: inherit; }
@@ -39,16 +39,19 @@ small { font-size: inherit; }
 /* Üst sıra */
 header {
   position: sticky; top: 0; z-index: 2;
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1.25rem;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 1.25rem;
   padding: 0.5rem var(--edge);
   background: var(--floor);
 }
 .name { font: 900 1.875rem/1 var(--tall); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
-#views { display: flex; gap: 1.25rem; }
-#views a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+:is(#who, #views) { display: flex; gap: 1.25rem; }
+#who { grid-area: 2 / 1; }
+#views { grid-area: 1 / 2; justify-self: end; }
+:is(#who, #views) a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+#who a:not([aria-current]) { color: var(--soft); }
 #views [data-view="indirim"] { color: var(--red); }
-#views a:hover, #views [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
-search { grid-column: 1 / -1; position: relative; }
+#views a:hover, #who a:hover, :is(#who, #views) [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+search { grid-area: 2 / 2; position: relative; }
 search svg { position: absolute; inset: 0 auto 0 0; margin-block: auto; pointer-events: none; }
 #q { width: 100%; height: 2.75rem; padding: 0 0 0 2rem; border: 0; border-radius: 0; background: none; box-shadow: inset 0 -2px var(--ink); font-size: 1.0625rem; }
 #q::placeholder { color: var(--soft); opacity: 1; }
@@ -85,6 +88,7 @@ main { overflow-x: clip; }
 .piece[data-zone="Alt"] { grid-area: 3 / 2; --ratio: 1 / 1.11; --from: 50%; }
 .piece[data-zone="Ayak"] { grid-area: 4 / 2; --size: calc(var(--w) * 0.68); --ratio: 1 / 0.6; --from: 68%; }
 .piece[data-zone="Dış"] { grid-area: 1 / 1 / 3 / 2; align-self: end; --ratio: 1 / 1.15; --from: 57%; }
+.piece.long[data-zone="Üst"] { grid-area: 2 / 2 / 4 / 3; --ratio: 1 / 1.5; --from: 50%; }
 .piece[data-zone="Yanına"] { grid-area: 3 / 1 / 5 / 2; --size: calc(var(--w) * 0.86); --ratio: 1 / 1.11; --from: 27%; }
 #sum-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; padding-top: 1.25rem; }
 #sum { font: 900 clamp(2.75rem, 13vw, 4rem)/0.88 var(--tall); letter-spacing: -0.015em; }
@@ -148,12 +152,17 @@ select { height: 2.75rem; padding: 0 0.25rem; border: 0; background: transparent
 :is(#list, .row) li > a { display: block; text-decoration: none; }
 .photo { position: relative; aspect-ratio: 2 / 3; background: var(--floor); overflow: hidden; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.whole .photo img { object-fit: contain; object-position: bottom; } /* ayakkabı fotoğrafları kare */
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; padding-top: 0.5rem; font-size: 1.0625rem; line-height: 1.25; }
 .price strong { font-weight: 800; }
 .price s { color: var(--soft); font-size: 0.9375rem; }
 .price:has(s) strong, .tag { color: var(--red); font-weight: 800; }
 h3 { font-size: 0.9375rem; line-height: 1.3; font-weight: 400; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 li > a:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
+.compare { min-height: 1.75rem; font-size: 0.9375rem; font-weight: 700; text-align: start; text-decoration: underline; text-underline-offset: 0.25em; }
+.compare:hover { text-decoration-thickness: 2px; }
+.row .compare { display: none; }
+.loading main { opacity: 0.4; pointer-events: none; }
 .brand, .fits { color: var(--soft); font-size: 0.9375rem; }
 .fits { white-space: pre-wrap; }
 .fresh { position: absolute; inset: 0 auto auto 0; padding: 0.125rem 0.5rem; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 700; }
@@ -200,10 +209,25 @@ details[open] summary::after { transform: rotate(225deg); }
 .check { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; cursor: pointer; font-weight: 600; }
 .check input { width: 1.25rem; height: 1.25rem; margin: 0; }
 
+/* Aynı replika ayakkabıyı satan mağazalar */
+#offers .sheet-head { align-items: start; gap: 1rem; }
+#offers h2 { font-size: 2.25rem; line-height: 0.95; overflow-wrap: anywhere; }
+#offers-close { min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+#offers-note { padding: 0 1.25rem 0.75rem; color: var(--soft); }
+#offers-list { flex: 1; overflow-y: auto; padding: 0 0 max(1rem, env(safe-area-inset-bottom)); }
+#offers-list a { display: grid; grid-template: auto 1fr / 5rem 1fr auto; align-items: baseline; gap: 0 1rem; padding: 0.75rem 1.25rem; text-decoration: none; }
+#offers-list img { grid-row: 1 / 3; width: 5rem; height: 5rem; object-fit: cover; align-self: center; background: var(--floor); }
+#offers-list :is(.shop, strong) { font-size: 1.1875rem; font-weight: 800; }
+#offers-list li:first-child strong { color: var(--red); }
+#offers-list .fits { grid-column: 2 / 4; }
+#offers-list a:focus-visible { outline-offset: -3px; }
+
 @media (min-width: 40rem) {
   :root { --bar: 3.75rem; }
-  header { grid-template-columns: auto 1fr minmax(0, 26rem); column-gap: 2.25rem; }
-  search { grid-column: 3; }
+  header { grid-template-columns: auto auto 1fr minmax(0, 24rem); column-gap: 2.25rem; }
+  #who { grid-area: 1 / 2; }
+  #views { grid-area: 1 / 3; justify-self: start; }
+  search { grid-area: 1 / 4; }
   #outfit { --w: min(34vw, 18rem); }
   #pieces { justify-content: center; column-gap: 3rem; }
   .sort { font-size: 1rem; }
@@ -213,7 +237,7 @@ details[open] summary::after { transform: rotate(225deg); }
 }
 
 @media (min-width: 60rem) {
-  #body > ul { justify-content: start; column-gap: 1.75rem; }
+  #body > ul { grid-template-columns: repeat(6, auto) 1fr; column-gap: 1.75rem; }
   .zone { font-size: 3.25rem; }
 
   /* Ana sayfa: kelimeler gövde boyunca, yanında kombin */
@@ -244,6 +268,7 @@ details[open] summary::after { transform: rotate(225deg); }
 
 @media (hover: hover) {
   .zone:hover, #brands button:hover { color: var(--red); }
+  #offers-list a:hover { background: var(--floor); }
   :is(#shuffle, #open, #close, #more):hover { background: #3a3f43; }
   .piece button:hover { background: var(--floor-2); }
   .grid button:not([aria-pressed="true"]):hover { background: var(--floor-2); }
@@ -276,5 +301,5 @@ details[open] summary::after { transform: rotate(225deg); }
 
 /* Farede yatay kaydırma yok: sığmayan mağazalar alt satıra geçer. */
 @media (hover: hover) and (min-width: 48rem) {
-  #brands { flex-wrap: wrap; row-gap: 0; }
+  #brands, #body li ul { flex-wrap: wrap; row-gap: 0; }
 }

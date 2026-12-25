@@ -1,6 +1,10 @@
+import json
+import re
+from pathlib import Path
+
 import pytest
 
-from bot.classify import category, color_group, norm_size, tr_lower
+from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lower
 
 
 @pytest.mark.parametrize("args,want", [
@@ -98,3 +102,10 @@ def test_size(args, want):
 
 def test_turkish_lowercase():
     assert tr_lower("IŞIK İNCE") == "ışık ince"
+
+
+def test_site_shows_the_same_categories():
+    js = (Path(__file__).parent.parent / "site/catalog.js").read_text("utf-8")
+    body = re.search(r"export const BODY = (\{.*?\n\});?", js, re.S)[1].rstrip(";")
+    assert json.loads(re.sub(r",(\s*\})", r"\1", body)) == ZONES
+    assert set(WORDS) | {"Diğer"} == {c for cats in ZONES.values() for c in cats}

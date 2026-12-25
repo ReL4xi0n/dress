@@ -5,15 +5,15 @@ import urllib.error
 import pytest
 
 from bot import __main__ as cli
-from bot.merge import merge, read_old
+from bot.merge import merge, read_old, section
 
 TODAY = "2026-12-25"
 
 
 def product(brand, n, stock=True, category="Jean"):
-    return {"id": f"{brand}:{n}", "brand": brand, "name": f"Ürün {n}", "url": "https://x", "category": category,
+    return {"id": f"{brand}:{n}", "brand": brand, "name": f"Ürün {n}", "url": "https://x", "category": category, "gender": "erkek",
             "source_category": "", "colors": [{"name": "Siyah", "group": "Siyah", "image": "", "price": 100,
-                                               "old_price": None, "in_stock": stock, "sizes": []}]}
+                                               "old_price": None, "url": "", "in_stock": stock, "sizes": []}]}
 
 
 def many(brand, count):
@@ -92,6 +92,8 @@ def test_merge_command_writes_files(tmp_path):
     summary = json.loads((tmp_path / "s.json").read_text("utf-8"))
     assert len(data["products"]) == 2 and data["generated"].startswith("20")
     assert summary["other"] == ["zara: Ürün 2"]
+    assert len(json.loads((tmp_path / "data/erkek.json").read_text("utf-8"))["products"]) == 2
+    assert json.loads((tmp_path / "data/kadin.json").read_text("utf-8"))["products"] == []
 
 
 def test_check_fails_when_a_brand_is_stale(tmp_path, capsys):
@@ -140,3 +142,48 @@ def test_brand_that_failed_on_its_first_day_is_not_all_new():
     assert brand_row(failed, "zara")["since"] is None
     r = merge({"zara": many("zara", 3)}, failed, TODAY)
     assert not any(p["new"] for p in r["products"] if p["brand"] == "zara")
+
+
+def test_sections_share_unisex_products():
+    rows = [{**product("void", n), "gender": g, "types": []} for n, g in enumerate(["erkek", "kadin", "unisex"])]
+    data = merge({"void": rows}, None, TODAY)
+    men, women = section(data, "erkek"), section(data, "kadin")
+    assert (ids(men), ids(women)) == (["void:0", "void:2"], ["void:1", "void:2"])
+    assert not {"gender", "types", "source_category"} & set(men["products"][0])
+
+
+def test_section_lists_its_own_stores_and_the_ones_that_never_arrived():
+    data = merge({"void": [{**product("void", 1), "gender": "kadin"}], "thedad": [{**product("thedad", 1), "gender": "erkek"}]}, None, TODAY)
+    women = {b["id"] for b in section(data, "kadin")["brands"]}
+    assert "void" in women and "thedad" not in women and "zara" in women
+
+
+def test_same_shoe_is_one_product_in_section_but_raw_in_record():
+    shoe = lambda shop, name: {**product(shop, 1, category="Sneaker"), "name": name, "gender": "unisex"}
+    data = merge({"lodblan": [shoe("lodblan", "Air Jordan 4 Black Cat")], "lntstep": [shoe("lntstep", "Nike Air Jordan 4 Retro Black Cat")]}, None, TODAY)
+    assert len(data["products"]) == 2
+    [p] = section(data, "erkek")["products"]
+    assert {c["shop"] for c in p["colors"]} == {"lodblan", "lntstep"}
+    assert {"lodblan", "lntstep"} <= {b["id"] for b in section(data, "erkek")["brands"]}
+
+
+def test_first_run_with_women_does_not_mark_everything_new():
+    before = old("zara", 3, "2026-12-01")
+    for p in before["products"]:
+        del p["gender"]  # kadın bölümünden önceki kayıt
+    now = [{**p, "gender": "kadin"} for p in many("zara", 5)]
+    r = merge({"zara": now}, before, "2026-12-10")
+    assert not any(p["new"] for p in r["products"])
+    later = merge({"zara": now + [{**product("zara", 9), "gender": "kadin"}]}, r, "2026-12-11")
+    assert [p["id"] for p in later["products"] if p["new"]] == ["zara:9"]
+
+
+@pytest.mark.parametrize("was,name,want", [
+    ("Ceket ve mont", "Siyah Şişme Mont", "Mont ve kaban"), ("Ceket ve mont", "Kapitone Yelek", "Yelek"),
+    ("Bot", "Deri model", "Bot ve çizme"), ("İç giyim ve çorap", "3'lü Boxer", "İç giyim"),
+    ("Klasik ve loafer", "Deri model", "Klasik, loafer ve babet"), ("Mayo", "Desenli model", "Mayo ve bikini"),
+    ("Diğer", "Metal Anahtarlık", "Takı"), ("Tişört", "Ürün", "Tişört")])
+def test_store_that_failed_today_gets_the_new_category_names(was, name, want):
+    before = merge({"zara": [{**product("zara", 1), "name": name}]}, None, "2026-12-24")
+    before["products"][0]["category"] = was
+    assert merge({}, before, TODAY)["products"][0]["category"] == want
