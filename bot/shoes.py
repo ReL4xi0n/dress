@@ -11,9 +11,11 @@ SAME = [(re.compile(v), k) for k, v in RULES["same"].items()]
 MODELS = [(re.compile(rf"\b(?:{k})\b"), v) for k, v in RULES["models"].items()]
 ORDER = set(RULES["order"]["words"])
 EXTRA = set(RULES["extra"])
+GENERIC = set(RULES["generic"])
 SHOPS = ("lntstep", "lodblan", "sneakerlife", "bythreestars")
 ONLY_SHOES = {"lodblan", "bythreestars"}
 PREFIX = "ayakkabi:"
+EDITION = re.compile(r"\b(og|se)\b")
 
 
 def plain(name):
@@ -38,7 +40,7 @@ def one_key(text):
     rest = sorted({w for w in words if w not in ORDER})
     if found:
         # Rengi yazmayan ad ("Birkenstock Arizona Terlik") hangi ayakkabı olduğunu söylemez
-        return "-".join([*re.sub(r"(dunk|air force 1) low", r"\1", found[0]).split(), *colors, *rest]) if colors or rest else None
+        return "-".join([*re.sub(r"(dunk|air force 1) low", r"\1", found[0]).split(), *colors, *rest]) if colors or len(rest) > (found[0] in GENERIC) else None
     # Modeli tanınmayan ayakkabı ancak adı bütünüyle aynıysa ve rengini de söylüyorsa eşleşir
     return "-".join([*rest, *colors]) if colors and len(words) > 3 else None
 
@@ -66,14 +68,14 @@ def gender(name, cat, offers):
     sizes = [float(m[0]) for c in offers for s in c["sizes"] if s["stock"] and (m := re.match(r"\d+(\.\d)?", s["norm"]))]
     if not sizes:
         return gender_of(name) or "unisex"
-    if min(sizes) < 40 < max(sizes):
+    if min(sizes) < 40 < max(sizes) or min(sizes) == max(sizes) == 40:
         return "unisex"
     return "kadin" if max(sizes) <= 40 else "erkek"
 
 
 def only_shoes(products):
     """Bu mağazaların bir kısmı çanta, gözlük ve giyim de satıyor. Ayakkabı, ayakkabı numarası olan üründür;
-    hiç bedeni yazmıyorsa modelinden, türünden ya da mağazasından anlaşılır."""
+    beden yazmayan ürün ancak yalnızca ayakkabı satan mağazada ayakkabı sayılır ("mini" çanta da olur, bot da)."""
     kept = []
     for p in products:
         found = model(plain(p.name))
@@ -82,7 +84,10 @@ def only_shoes(products):
         said = category(p.brand, p.types, "" if fold(p.source_category).startswith("tum ") else p.source_category, text)
         sizes = [s.name.strip() for c in p.colors for s in c.sizes]
         numbered = any(re.match(r"(3[4-9]|4\d)(?!\d)", s) for s in sizes)
-        if said not in SHOES | {OTHER} or not (numbered or not sizes and (found or said in SHOES or p.brand in ONLY_SHOES)):
+        if not (numbered or not sizes and p.brand in ONLY_SHOES):
+            continue
+        # Bilinen bir sneaker modelinin adında "Shorts", "Pony Hair" geçse de o ayakkabıdır
+        if said not in SHOES | {OTHER} and not (found and found[2] == "Sneaker"):
             continue
         p.category = found[2] if found else said if said in SHOES else "Sneaker"
         for c in p.colors:
@@ -103,6 +108,12 @@ def offers(products):
                 **c, "name": name, "group": color_of(name), "url": c["url"] or p["url"], "shop": p["brand"]}}
 
 
+def edition(key, name):
+    """Jordan 1 Low'un OG ve SE sürümleri ayrı ayakkabıdır. Travis Scott'ınkilerin hepsi OG'dir."""
+    found = key.startswith("jordan-1-low") and "travis" not in key and EDITION.search(plain(name))
+    return f"-{found[0]}" if found else ""
+
+
 def group(products):
     """Aynı ayakkabının teklifleri tek üründe, ucuzdan pahalıya. Anahtarı olmayan ayakkabı tek başına kalır."""
     root = {}
@@ -117,9 +128,16 @@ def group(products):
         for k in found[1:]:
             a, b = sorted((top(found[0]), top(k)))
             root[b] = a
+    rows = [(o, found and top(found[0])) for o, found in rows]
+    # Mağazalar sürümü çoğu kez yazmaz. Ayrı ayakkabı olduğu ancak bir mağaza ikisini birden satıyorsa bellidir.
+    sold = {}
+    for o, key in rows:
+        if key:
+            sold.setdefault((key, o["brand"]), set()).add(edition(key, o["name"]))
+    split = {key for (key, _), editions in sold.items() if len(editions) > 1}
     groups = {}
-    for o, found in rows:
-        groups.setdefault(PREFIX + top(found[0]) if found else o["id"], []).append(o)
+    for o, key in rows:
+        groups.setdefault(PREFIX + key + (edition(key, o["name"]) if key in split else "") if key else o["id"], []).append(o)
 
     result = []
     for key, members in groups.items():

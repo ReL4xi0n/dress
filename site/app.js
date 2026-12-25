@@ -15,6 +15,7 @@ const day = (date) => new Date(date).toLocaleDateString("tr-TR", { day: "numeric
 const blank = () => ({ ...EMPTY, who: state.who });
 const stocked = (c) => c.sizes.filter((z) => z.stock).map((z) => z.name).join("  ");
 let products = [], brands = [], known = {}, state = EMPTY, results = [], shown = 0;
+let waiting = null, turn = 0, failed = false; // verisi inmekte olan görünüm, geçiş sırası, son yükleme hatası
 
 function h(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -33,6 +34,11 @@ const brandName = (id) => brands.find((b) => b.id === id)?.name ?? id;
 
 // push: geri tuşu bu adıma döner. Yazarken adım biriktirmemek için replace.
 function change(next, push = true) {
+  // Öteki bölümün verisi inerken yapılan seçim kaybolmasın, beklenen görünüme eklenir
+  if (waiting) {
+    waiting = { ...waiting, ...Object.fromEntries(Object.entries(next).filter(([key, value]) => value !== state[key])) };
+    return;
+  }
   state = next;
   history[push ? "pushState" : "replaceState"](null, "", toQuery(state) || location.pathname);
   render();
@@ -317,6 +323,7 @@ function more() {
 }
 
 function render() {
+  failed = false;
   const focus = document.activeElement?.dataset?.key;
   const { items, counts, hiddenNoSize } = apply(products, state);
   results = items;
@@ -361,7 +368,7 @@ function wire() {
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     clearTimeout(timer);
-    if (link.dataset.who !== asked) go({ ...state, q: $("q").value, who: link.dataset.who });
+    if (failed || link.dataset.who !== (waiting ?? state).who) go({ ...state, q: $("q").value, who: link.dataset.who });
   });
 
   const sheet = $("sheet");
@@ -406,27 +413,28 @@ function use(data) {
 
 function fail(error) {
   console.error(error);
+  failed = true;
+  results = [];
+  $("more").hidden = true;
   $("title").textContent = "Ürün listesi yüklenemedi";
   $("list").replaceChildren();
   $("notes").replaceChildren(h("p", {}, "Bağlantını kontrol edip sayfayı yenile."));
 }
 
 // Bölüm değiştirebilen geçiş. Öteki bölümde olmayan marka ve kategoriler düşer, gerisi kalır.
-let asked; // en son istenen bölüm, verisi henüz inmemiş olabilir
 async function go(next, push = true) {
-  asked = next.who;
-  document.body.classList.toggle("loading", next.who !== state.who);
-  if (next.who !== state.who) {
-    try {
-      const data = await load(next.who);
-      if (asked !== next.who) return; // beklerken başka bölüme geçildi
-      use(data);
-    } catch (error) {
-      asked = state.who;
-      return fail(error);
-    } finally {
-      if (asked === next.who || asked === state.who) document.body.classList.remove("loading");
-    }
+  const mine = ++turn;
+  waiting = next.who === state.who ? null : next;
+  document.body.classList.toggle("loading", waiting != null);
+  if (waiting) {
+    let data, error;
+    try { data = await load(next.who); } catch (e) { error = e; }
+    if (mine !== turn) return; // beklerken başka yere geçildi
+    next = waiting;
+    waiting = null;
+    document.body.classList.remove("loading");
+    if (error) return fail(error);
+    use(data);
   }
   state = fromQuery(toQuery(next), known);
   if (push) history.pushState(null, "", toQuery(state) || location.pathname);
@@ -436,7 +444,6 @@ async function go(next, push = true) {
 
 try {
   state = fromQuery(location.search, {});
-  asked = state.who;
   use(await load(state.who));
   state = fromQuery(location.search, known);
   document.body.classList.remove("wait");

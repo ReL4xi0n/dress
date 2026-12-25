@@ -100,7 +100,8 @@ export function apply(products, s) {
     const colors = matches(product, s, words);
     if (colors.length) {
       const rows = colors.map((color) => ({ product, color }));
-      if (SORTS[s.sort]) rows.sort(SORTS[s.sort]);
+      if (product.replica) rows.sort(SORTS.artan); // kart en ucuz teklifi gösterir
+      else if (SORTS[s.sort]) rows.sort(SORTS[s.sort]);
       else if (s.sort === "indirim") rows.sort((a, b) => percent(b.color) - percent(a.color));
       items.push(rows[0]);
     }
