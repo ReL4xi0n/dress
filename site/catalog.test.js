@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BODY, EMPTY, PIECES, isDress, apply, choose, fold, fromQuery, gap, mix, offers, outfit, pieces, sizeGroups, suggest, toQuery, withCats, withView } from "./catalog.js";
+import { BODY, EMPTY, PIECES, isDress, apply, choose, fold, fromQuery, gap, mix, moveTo, offers, outfit, pieces, sizeGroups, suggest, toQuery, toggleView, withCats, withView } from "./catalog.js";
 
 const color = (group, sizes, extra = {}) => ({
   name: group, group, image: "", price: 100000, old_price: null,
@@ -274,4 +274,18 @@ test("ayakkabı bölümünde olmayan seçimler düşer, dönünce onunkiler dü�
   assert.deepEqual(s, { ...EMPTY, who: "ayakkabi", sizes: ["42 numara"], multi: true, sort: "fark", q: "samba" });
   assert.deepEqual(fromQuery(toQuery(s), {}), s);
   assert.deepEqual(fromQuery(toQuery({ ...s, who: "kadin" }), {}), { ...EMPTY, who: "kadin", sizes: ["42 numara"], q: "samba" });
+});
+
+test("açık bölüme ikinci basış kapatır, filtreler kalır", () => {
+  const open = toggleView({ ...EMPTY, brands: ["hafka"] }, "indirim");
+  assert.deepEqual([open.view, open.sort], ["indirim", "indirim"]);
+  assert.deepEqual(toggleView({ ...open, off: 50 }, "indirim"), { ...EMPTY, brands: ["hafka"] });
+  assert.equal(toggleView(open, "yeni").view, "yeni");
+});
+
+test("ayakkabıya girerken ve çıkarken yalnızca arama taşınır", () => {
+  const s = { ...EMPTY, who: "ayakkabi", sizes: ["42 numara"], colors: ["Siyah"], max: 3000, view: "yeni", multi: true, sort: "fark", q: "siyah" };
+  assert.deepEqual(moveTo(s, "kadin"), { ...EMPTY, who: "kadin", q: "siyah" });
+  assert.deepEqual(moveTo({ ...s, who: "erkek" }, "ayakkabi"), { ...EMPTY, who: "ayakkabi", q: "siyah" });
+  assert.deepEqual(moveTo({ ...s, who: "erkek" }, "kadin"), { ...s, who: "kadin" });
 });

@@ -166,7 +166,7 @@ select { height: 2.75rem; padding: 0 0.25rem; border: 0; background: transparent
 .price:has(s) strong, .tag { color: var(--red); font-weight: 800; }
 h3 { font-size: 0.9375rem; line-height: 1.3; font-weight: 400; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 li > a:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
-.loading main { opacity: 0.4; pointer-events: none; }
+.loading :is(#top, #fit, #stores, #shelves, .bar, #lead, #offs, #notes, #more, footer) { display: none !important; }
 .brand, .fits { color: var(--soft); font-size: 0.9375rem; }
 .fits { white-space: pre-wrap; }
 .fresh { position: absolute; inset: 0 auto auto 0; padding: 0.125rem 0.5rem; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 700; }
