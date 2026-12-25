@@ -57,7 +57,7 @@ def test_red_price_is_current_white_is_old():
 def test_reads_every_page():
     client = FakeClient([[variant(f"{n}{n}{n}{n}{n}{n}{n}001", "Mavi")] for n in (1, 2, 3)])
     assert len(hm.scrape(client, ["x.html"])) == 3
-    assert len(client.asked) == 3
+    assert [url.split("/")[4] for url in client.asked] == ["erkek"] * 3 + ["kadin"] * 3
 
 
 def test_zero_stock_size():

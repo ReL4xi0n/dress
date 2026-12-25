@@ -20,7 +20,7 @@ class FakeClient:
 
     def json(self, url, **kw):
         if "/categories?" in url:
-            return {"categories": [{"id": 0, "name": "KADIN", "sectionName": "WOMAN", "subcategories": [node(99)]},
+            return {"categories": [{"id": 0, "name": "KADIN", "sectionName": "WOMAN", "subcategories": [node(99, key="I2024-MUJER-X")]},
                                    {"id": 1, "name": "ERKEK", "sectionName": "MAN", "subcategories": self.tree}]}
         cat = int(url.split("/category/")[1].split("/")[0])
         self.asked.append(cat)
@@ -68,14 +68,25 @@ def test_uppercase_IN_STOCK_counts():
     assert zara.parse(raw).colors[0].in_stock is True
 
 
-def test_women_product_skipped():
-    assert zara.parse({**FIRST, "sectionName": "WOMAN"}) is None
+def test_section_gives_gender():
+    assert [zara.parse({**FIRST, "sectionName": s}).gender for s in ("MAN", "WOMAN")] == ["erkek", "kadin"]
+    assert zara.parse({**FIRST, "sectionName": "KID"}) is None
+
+
+def test_product_in_both_sections_is_unisex():
+    women = copy.deepcopy(RAW)
+    for group in women["productGroups"]:
+        for element in group["elements"]:
+            for c in element.get("commercialComponents") or []:
+                c["sectionName"] = "WOMAN"
+    assert {p.gender for p in zara.scrape(FakeClient([node(5)], {5: RAW, 99: women}))} == {"unisex"}
+    assert {p.gender for p in zara.scrape(FakeClient([node(5)], {5: RAW}))} == {"erkek"}
 
 
 def test_does_not_descend_when_parent_has_products():
     client = FakeClient([node(10, subs=[node(11)]), node(20, subs=[node(21)])], {10: RAW, 21: RAW})
     products = zara.scrape(client)
-    assert client.asked == [10, 20, 21]
+    assert client.asked == [99, 10, 20, 21]
     assert len(products) == 2
 
 
@@ -84,7 +95,7 @@ def test_follows_redirect_and_skips_other_departments():
                          node(50, key="I2024-HOMBRE-PERSONALIZED_SPACE-COLLECTION"),
                          node(40, layout="marketing-content-view", subs=[node(41)])], {77: RAW})
     zara.scrape(client)
-    assert client.asked == [77, 41]
+    assert client.asked == [99, 77, 41]
 
 
 def test_reply_without_product_groups_is_an_error():

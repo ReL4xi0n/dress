@@ -68,10 +68,12 @@ def test_bundle_skipped():
     assert ikas.parse("void", SHOP, MERCHANT, {**RAW, "type": "BUNDLE"}) is None
 
 
-@pytest.mark.parametrize("name,skipped", [
-    ("Velvet EDP Kadın Parfüm", True), ("Kadın Erkek Unisex Bere", False), ("Erkek Parfüm", False)])
-def test_women_only_product_skipped(name, skipped):
-    assert (ikas.parse("void", SHOP, MERCHANT, {**RAW, "name": name}) is None) is skipped
+@pytest.mark.parametrize("name,women,men,want", [
+    ("Velvet EDP Kadın Parfüm", False, True, "kadin"), ("Erkek Parfüm", True, True, "erkek"),
+    ("Basic Oversize Sweatshirt", True, True, "unisex"), ("Basic Oversize Sweatshirt", False, True, "erkek"),
+    ("Chest Logo Premium Cropped", True, True, "kadin"), ("Basic Oversize Sweatshirt", True, False, "kadin")])
+def test_gender(name, women, men, want):
+    assert ikas.parse("void", SHOP, MERCHANT, {**RAW, "name": name}, "", women, men).gender == want
 
 
 def test_product_without_color_option_uses_its_name():
@@ -104,17 +106,10 @@ def test_same_id_per_color_rows_become_one_product_and_all_pages_read():
     assert client.queries == [("triko", 1), ("triko", 2)]
 
 
-def test_women_category_is_never_read():
-    client = FakeClient({"pantolon-1": ["KADIN", "ALT GİYİM"]})
-    assert ikas.scrape("void", client, {**SHOP, "categories": ["pantolon-1"]}) == []
-    assert client.queries == []
-
-
-def test_config_has_no_women_slugs():
-    for shop in ikas.SHOPS.values():
-        assert shop["categories"]
-        for slug in shop["categories"]:
-            assert not fold(slug).startswith(("kadin", "etek", "crop"))
+def test_women_category_gives_gender():
+    client = FakeClient({"pantolon-1": ["KADIN", "ALT GİYİM"], "pantolon": []})
+    genders = lambda *slugs: [p.gender for p in ikas.scrape("void", client, {**SHOP, "categories": slugs})]
+    assert (genders("pantolon-1"), genders("pantolon", "pantolon-1")) == (["kadin"], ["unisex"])
 
 
 def test_new_list_only_flags_known_products():

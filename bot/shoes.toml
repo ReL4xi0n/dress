@@ -1,0 +1,107 @@
+# Replika ayakkabıcıların aynı ayakkabıya verdiği farklı adları bir araya getiren sözlük.
+# Desenler küçük harfe çevrilmiş, aksansız ve noktalamasız metinde aranır.
+
+# Model atlanan sözler
+drop = '''\b(nike|adidas|originals?|retro|og|se|sp|qs|prm|premium|wmns|womens?|mens?|unisex|kadin|erkek|bayan|w|gs|ps|td|
+the|and|ve|ile|sneakers?|ayakkabi(si)?|spor|gunluk|deri|yeni|new season|sezon|pre order|in|of|x|usa|
+07|lv8|ss2\d|fw2\d)\b'''
+
+# Model bulunduysa bir şey eklemeyen sözler ("Converse Chuck Taylor" ile "Chuck Taylor" aynıdır)
+extra = ["new", "balance", "ugg", "birkenstock", "converse", "vans", "puma", "asics", "hoka", "skechers", "on", "cloud", "terlik", "sandalet", "slipper", "bot", "boot", "boots"]
+
+# Önce uygulanan yazım birlikleri: soldaki desen sağdaki söze döner.
+[same]
+"jordan" = '\b(nike )?(air )?jordan\b'
+"jordan " = '\baj ?(?=\d)|(?<!jordan )\bretro (?=4\b)'
+"old skool" = '(?<=vans )old (skoll|school)\b'
+"boston" = '\bbaston\b'
+"vaporwaffle" = '\bvapor ?waf+le\b'
+"air force 1" = '\b(nike )?(air )?force (1|one)\b|\baf ?1\b|\b(nike )?air force\b(?! 1)'
+"new balance" = '\bnb\b'
+"p6000" = '\bp ?6000\b'
+"yeezy" = '\byeezy( boost)?\b'
+"golden goose" = '\bgolden (g|goose)\b|\bg ?goose\b|\bgolden(?= (super|ball|hi|mid|old|stardan))'
+"super star" = '\bsuper ?star\b'
+"uptempo" = '\b(air )?more uptempo\b'
+"air max plus" = '\bair max (tn plus|plus tn|tn)\b|\btn plus\b|\bair max plus\b'
+"handball spezial" = '\bspezial handball\b|\bhandball spezial\b|\bspezial\b'
+"chuck taylor" = '\bchuck taylor( all star)?\b'
+"off-white" = '\boff ?white\b'
+"travis scott" = '\btravis scot+\b|\bcactus jack\b'
+"wales bonner" = '\bwales bonner\b'
+"sea-foam" = '\bsea ?foam\b'
+"blackcat" = '\bblack cat\b'
+"black" = '\bsiyah\b|\bnoir\b'
+"white" = '\bbeyaz\b'
+"grey" = '\bgray\b|\bgri\b'
+"red" = '\bkirmizi\b'
+"blue" = '\bmavi\b'
+"navy" = '\blacivert\b|\bnavy blue\b'
+"green" = '\byesil\b'
+"brown" = '\bkahverengi\b|\bkahve\b'
+"beige" = '\bbej\b'
+"pink" = '\bpembe\b'
+"purple" = '\bmor\b'
+"yellow" = '\bsari\b'
+"orange" = '\bturuncu\b'
+"silver" = '\bgumus\b'
+"burgundy" = '\bbordo\b'
+"leopard" = '\bleopar\b'
+"metallic" = '\bmetalic\b'
+
+# Renk kelimeleri: sıraları önemlidir, "white black" ile "black white" ayrı ayakkabıdır.
+[order]
+words = ["black", "white", "off-white", "grey", "red", "blue", "navy", "green", "brown", "beige", "pink", "purple", "yellow",
+  "orange", "silver", "gold", "cream", "burgundy", "sail", "gum", "royal"]
+
+# Modeller: ilk uyan alınır, o yüzden ayrıntılı olan üstte. Değer: kategori.
+[models]
+'jordan 1 low' = "Sneaker"
+'jordan 1 mid' = "Sneaker"
+'jordan 1 (high|hi)' = "Sneaker"
+'jordan \d+( low| mid| high)?' = "Sneaker"
+'air force 1 (mid|high|shadow|react)' = "Sneaker"
+'air force 1( low)?' = "Sneaker"
+'(sb )?dunk (low|high|mid)( disrupt( 2)?| twist| pro)?' = "Sneaker"
+'dunk' = "Sneaker"
+'air max plus( 3| drift)?' = "Sneaker"
+'air max (terrascape( plus)?|\d+)( react| premium)?' = "Sneaker"
+'air vapormax( plus)?' = "Sneaker"
+'(air )?vapormax( plus)?' = "Sneaker"
+'uptempo' = "Sneaker"
+'p6000' = "Sneaker"
+'v2k( run)?' = "Sneaker"
+'shox( tl| r4| nz)?' = "Sneaker"
+'blazer (low|mid)( 77)?( jumbo)?' = "Sneaker"
+'cortez' = "Sneaker"
+'kyrie \d+' = "Sneaker"
+'kobe \d+' = "Sneaker"
+'(air )?zoom [a-z]+' = "Sneaker"
+'samba(rose|e)?( xlg| lt| lx)?' = "Sneaker"
+'gazelle( indoor| bold)?' = "Sneaker"
+'campus( 00s)?' = "Sneaker"
+'handball spezial' = "Sneaker"
+'forum (low|mid|high)' = "Sneaker"
+'golden goose super star' = "Sneaker"
+'golden goose ball star' = "Sneaker"
+'golden goose (hi star|mid star|old school|stardan)' = "Sneaker"
+'stan smith' = "Sneaker"
+'(super star|niteball|ozweego|ozwego|jellyfish|adizero)' = "Sneaker"
+'yeezy (\d{3}|foam( rnnr)?|slide)( v\d)?' = "Sneaker"
+'(new balance )?(1000|1906[a-z]?|2000|2002r?|204l|327|530|550|574|740|860|9060|990( ?v\d)?)' = "Sneaker"
+'chuck (taylor|70)' = "Sneaker"
+'run star (hike|motion|trainer)' = "Sneaker"
+'(knu skool|old skool|sk8 hi)' = "Sneaker"
+'cloud(monster|tilt|nova|surfer|stratus|vista|zone|horizon|tec phase|tech ?phase|tilt)?( \d)?' = "Sneaker"
+'gel [a-z]+( \d+)?' = "Sneaker"
+'speedcat' = "Sneaker"
+'court (vision|legacy|borough)( low| mid)?' = "Sneaker"
+'(legacy 312|d lites|hylane)' = "Sneaker"
+'(lebron|kd) \d+' = "Sneaker"
+'(vaporwaffle|mac attack|m2k tekno|scorpion|mick|campo|esplar)' = "Sneaker"
+'(mind \d+)' = "Terlik ve sandalet"
+'calm (slide|mule)' = "Terlik ve sandalet"
+'(tazz|tasman|disquette|funkette|scuff|coquette|tazelle|goldenstar)' = "Terlik ve sandalet"
+'(arizona|boston|naples|mayari|crocband|gizeh|madrid|bayaband|clog|slides?|terlik|sandalet|slipper)' = "Terlik ve sandalet"
+'(classic|ultra|mini|neumel|lowmel|funkarra|bailey)( (ultra|mini|short|clear|dipper|platform))*' = "Bot ve çizme"
+'(6 inch|bot|boots?|cizme|manoa)' = "Bot ve çizme"

@@ -1,6 +1,7 @@
 # ikas altyapısındaki mağazalar. categories: sitedeki kategori adresleri, genelden özele.
 # new: mağazanın kendi "yeni gelenler" kategorisi.
 # Ürünün türü, bulunduğu son kategoriden anlaşılır.
+# Yolunda "KADIN" geçen kategoriler kadın bölümüdür. Öteki kategorilerde de duran ürün unisex sayılır.
 [void]
 base = "https://voidtr.com"
 new = "yeni"
@@ -12,6 +13,8 @@ categories = [
   "pantolon", "void-denim", "sort", "bermuda", "esofman", "parasut-esofman",
   "ic-camasir", "boxer", "corap", "ayakkabi",
   "canta", "sapka", "bere", "kemer", "gozluk", "pantolon-zinciri", "parfum",
+  "kadin-yeni", "kadin-triko", "kadin-sweatshirt", "kadin-esofman", "kadin-pantolon", "kadin-tisort", "kadin-crop-body",
+  "kadin-sort", "etek",
 ]
 
 [thedad]
@@ -31,3 +34,28 @@ categories = [
   "ust-giyim", "alt-giyim", "dis-giyim", "basic-koleksiyonu", "son-eklenenler",
   "t-shirt", "sweatshirt", "ceket", "pantolon", "esofman", "aksesuar", "bere", "boxer",
 ]
+
+[lute]
+base = "https://luteurbanstore.com"
+new = "new-drop"
+scale = "inch"
+categories = [
+  "new-drop", "ust-giyim", "alt-giyim", "dis-giyim", "aksesuar", "t-shirt", "longsleeve", "atlet", "polo-yaka-t-shirt-1",
+  "gomlek", "sweatshirt", "triko", "ceket-1", "kaban", "mont", "yelek", "jeans", "pantolon", "esofman", "sort",
+  "corap", "kemer", "sapka",
+]
+
+[serline]
+base = "https://serlinetr.com"
+new = "yeni"
+scale = "inch"
+categories = [
+  "yeni", "tek-fiyat-399-tl", "t-shirt", "atlet", "gomlek", "sweatshirt", "kazak", "ceket", "yelek",
+  "pantolon", "esofman-alti", "sort---bermuda", "corap", "bere", "sapka",
+]
+
+# Replika ayakkabıcı, bkz. bot/shoes.py
+[sneakerlife]
+base = "https://sneakerlifetr.com"
+scale = "eu"
+categories = ["tum-snekar", "nike-bot", "nike-terlik", "adidas-terlik", "ugg", "birkenstock"]

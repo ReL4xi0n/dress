@@ -30,8 +30,16 @@ def test_parse():
     assert (black.in_stock, black.image) == (False, "https://cdn.shopify.com/b.jpg?v=1&width=600")
 
 
-def test_women_skipped():
-    assert shopify.parse("juniorcrime", BASE, raw(title="Siyah Uzun Kollu Kadın Fit Tshirt")) is None
+@pytest.mark.parametrize("title,tags,want", [
+    ("Siyah Uzun Kollu Kadın Fit Tshirt", [], "kadin"), ("Oversize Kazak", [], "erkek"),
+    ("Oversize Kazak", ["Kadın"], "kadin"), ("Oversize Kazak", ["Kadın", "Erkek"], "unisex")])
+def test_gender(title, tags, want):
+    assert shopify.parse("juniorcrime", BASE, raw(title=title, tags=tags)).gender == want
+
+
+def test_shoe_size_option_has_many_names():
+    shoe = raw(options=[{"name": "Ayak Numaraları "}], variants=[variant(1, "42", None, True)])
+    assert [s.name for s in shopify.parse("lntstep", BASE, shoe).colors[0].sizes] == ["42"]
 
 
 class FakeClient:

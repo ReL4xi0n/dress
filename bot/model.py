@@ -26,6 +26,7 @@ class Color:
     in_stock: bool
     sizes: list[Size] = field(default_factory=list)
     url: str = ""  # rengin kendi sayfası varsa
+    shop: str = ""  # ortak ayakkabıda bu teklifi veren mağaza
 
 
 @dataclass
@@ -38,3 +39,5 @@ class Product:
     source_category: str
     colors: list[Color]
     new: bool = False  # marka kendisi "yeni" diyor
+    gender: str = "erkek"  # "erkek", "kadin" ya da "unisex"
+    types: list[str] = field(default_factory=list)  # markanın kendi tür adları

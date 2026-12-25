@@ -1,11 +1,12 @@
 import re
 
-from ..classify import category, color_group, fold
+from ..classify import both, category, color_group, fold
 from ..model import Color, Product
 
 BASE = "https://www.zara.com/tr/tr"
-# Zara Home ve seyahat dallarının anahtarında HOMBRE geçmez. Kişiye özel liste girişsiz 500 döner.
-MEN = re.compile(r"HOMBRE(?!.*(GIFTCARD|PERSONALIZED))")
+SECTIONS = {"MAN": "erkek", "WOMAN": "kadin"}
+# Zara Home ve seyahat dallarının anahtarında HOMBRE ya da MUJER geçmez. Kişiye özel liste girişsiz 500 döner.
+OURS = re.compile(r"(HOMBRE|MUJER)(?!.*(GIFTCARD|PERSO(NALIZED)?$|PERSONALIZED))")
 NEW = re.compile(r"\byeni (urunler|gelenler)|\bthe new\b")
 
 
@@ -18,7 +19,7 @@ def components(listing):
 
 
 def parse(raw, source=""):
-    if raw.get("sectionName") != "MAN":
+    if raw.get("sectionName") not in SECTIONS:
         return None
     types = [t for t in (raw.get("familyName"), raw.get("subfamilyName")) if t]
     colors = []
@@ -36,7 +37,8 @@ def parse(raw, source=""):
     seo = raw["seo"]
     return Product(f"zara:{seo['seoProductId']}", "zara", raw["name"],
                    f"{BASE}/{seo['keyword']}-p{seo['seoProductId']}.html",
-                   category("zara", types, source, raw["name"]), source, colors)
+                   category("zara", types, source, raw["name"]), source, colors,
+                   gender=SECTIONS[raw["sectionName"]], types=types)
 
 
 def scrape(client):
@@ -44,7 +46,7 @@ def scrape(client):
     products, seen = {}, set()
 
     def visit(node):
-        if not MEN.search(node.get("key") or ""):
+        if not OURS.search(node.get("key") or ""):
             return
         cat_id = node.get("redirectCategoryId") or node["id"]
         raws = []
@@ -55,6 +57,7 @@ def scrape(client):
             p = parse(raw, node.get("name") or "")
             if p:
                 known = products.setdefault(p.id, p)
+                known.gender = both(known.gender, p.gender)
                 known.new = known.new or bool(NEW.search(fold(node.get("name") or "")))
                 have = {c.name for c in known.colors}
                 known.colors += [c for c in p.colors if c.name not in have]
@@ -63,7 +66,7 @@ def scrape(client):
                 visit(sub)
 
     for root in tree["categories"]:
-        if root.get("sectionName") == "MAN":
+        if root.get("sectionName") in SECTIONS:
             for sub in root.get("subcategories") or []:
                 visit(sub)
     return list(products.values())

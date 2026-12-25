@@ -81,8 +81,15 @@ def test_reads_every_page_and_marks_latest_as_new():
     assert {int(p.id.split(":")[1]) for p in products if p.new} == set(range(100, 130))
 
 
-def test_women_and_sold_out_skipped_before_opening_pages():
-    client = FakeClient([raw(productId=1, name="Kadın Crop"), raw(productId=2, inStock=False), raw(productId=3)])
+def test_women_list_gives_gender():
+    client = FakeClient([raw(productId=1, name="Kadın Crop"), raw(productId=2, name="Boxy Hoodie")])
+    client.json = lambda url: {"products": client.raws, "totalProductCount": 2}
+    genders = lambda **shop: [p.gender for p in ticimax.scrape("flawwear", client, {**SHOP, **shop})]
+    assert (genders(), genders(women=["kadin"])) == (["kadin", "erkek"], ["kadin", "unisex"])
+
+
+def test_sold_out_skipped_before_opening_pages():
+    client = FakeClient([raw(productId=2, inStock=False), raw(productId=3)])
     products = ticimax.scrape("mattwear", client, {**SHOP, "pages": True})
     assert [(p.id, p.colors[0].sizes[0].name) for p in products] == [("mattwear:3", "XL")]
     assert len(client.asked) == 3  # kategori, liste, tek ürün sayfası
