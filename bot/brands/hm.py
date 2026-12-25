@@ -1,7 +1,7 @@
 import json
 import re
 
-from ..classify import both, category, color_group, norm_size
+from ..classify import OTHER, both, category, color_group, norm_size
 from ..model import Color, Product, Size
 
 BASE = "https://www2.hm.com"
@@ -18,13 +18,16 @@ DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 
 def parse(raw, gender="erkek"):
     code, name = raw["articleCode"], raw["title"]
-    cat = category("hm", [raw.get("category") or ""], "", name)
+    kind = raw.get("category") or ""
+    # Köpek ve ev ürünleri de aynı listelerde: "Köpek Atkısı" atkı değildir
+    cat = OTHER if re.search(r"_dog|_pet|takecare", kind) else category("hm", [kind], "", name)
+    scale = "eu" if gender == "kadin" else "inch"  # kadında 32, 34'ün bir küçüğüdür
     prices = {p["priceType"]: round(p["price"] * 100) for p in raw["prices"]}
     white, red = prices.get("whitePrice"), prices.get("redPrice")
     price = red or white
     if not price:
         return None
-    sizes = [Size(s["name"], (s.get("stock") or 0) > 0, norm_size(s["name"], cat, "inch", gender)) for s in raw.get("sizes") or []]
+    sizes = [Size(s["name"], (s.get("stock") or 0) > 0, norm_size(s["name"], cat, scale, gender)) for s in raw.get("sizes") or []]
     color = raw["productColor"]["colorName"]
     image = raw.get("imageProductSrc") or raw.get("imageModelSrc")
     return Product(f"hm:{code[:7]}", "hm", name, BASE + raw["pdpUrl"], cat, raw.get("category") or "", [
