@@ -178,9 +178,30 @@ def test_list_saved_by_hand_shows_its_own_date():
     # yayındaki veri daha yeniyse elle alınan liste onu ezmez
     newer = {"brands": [{**row, "updated": "2026-12-22"}], "products": r["products"][:1]}
     assert brand_row(merge({}, newer, TODAY, saved=by_hand), "lodblan")["count"] == 1
+    # aynı gün düzeltilen liste de geçer, "yeni"ler iki hafta sonra eskir
+    again = {"lodblan": {"date": "2026-12-20", "products": [{**p, "new": True} for p in many("lodblan", 2)]}}
+    fixed = merge({}, r, TODAY, saved=again)
+    assert brand_row(fixed, "lodblan")["count"] == 2 and all(p["new"] for p in fixed["products"])
+    for saved in (again, None):
+        assert not any(p["new"] for p in merge({}, fixed, "2027-01-04", saved=saved)["products"])
     # elle alınan daha yeni liste küçülmüş olsa da geçer
     fewer = {"lodblan": {"date": "2026-12-23", "products": many("lodblan", 1)}}
     assert brand_row(merge({}, r, TODAY, saved=fewer), "lodblan")["count"] == 1
+
+
+def test_save_keeps_the_good_list_when_the_new_one_is_short(tmp_path, monkeypatch):
+    from bot.model import Color, Product
+    shoe = lambda n: Product(f"lodblan:{n}", "lodblan", "Dunk", "https://x", "Sneaker", "", [Color("x", "Siyah", "", 100, None, True)])
+    ask = lambda count, *extra: (monkeypatch.setitem(cli.BRANDS, "lodblan", lambda: [shoe(n) for n in range(count)]),
+                                 cli.main(["save", "lodblan", "--out", str(tmp_path), *extra]))
+    saved = lambda: len(json.loads((tmp_path / "lodblan.json").read_text("utf-8"))["products"])
+    ask(10)
+    for short in (0, 4):
+        with pytest.raises(SystemExit):
+            ask(short)
+        assert saved() == 10
+    ask(4, "--force")
+    assert saved() == 4 and [f.name for f in tmp_path.iterdir()] == ["lodblan.json"]
 
 
 def test_first_run_with_women_does_not_mark_everything_new():

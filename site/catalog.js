@@ -169,7 +169,7 @@ export function fromQuery(search, known) {
     ...s,
     who,
     view,
-    off: OFFS.find((n) => n === number("oran")) ?? null,
+    off: view === "indirim" ? OFFS.find((n) => n === number("oran")) ?? null : null,
     min: number("enaz"),
     max: number("encok"),
     sale: !shoes && q.get("indirim") === "1",

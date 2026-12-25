@@ -12,7 +12,7 @@
   --soft: #51565a;
   --red: #c2101b;
   --edge: clamp(1rem, 2.4vw, 2.25rem);
-  --bar: 7.25rem;
+  --bar: 6.75rem;
   --tall: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   accent-color: var(--ink);
@@ -278,6 +278,11 @@ details[open] summary::after { transform: rotate(225deg); }
   .row { grid-auto-columns: clamp(12rem, 21vw, 20rem); gap: 1rem; }
   #list { grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 2.75rem 1rem; }
   .shelf-head { flex-wrap: nowrap; }
+  #same { grid-template: auto 1fr / minmax(0, 1.5fr) minmax(15.5rem, 1fr); }
+  #same h1 { grid-column: 1 / -1; padding: 1.5rem 1.5rem 1rem; }
+  .stand { align-self: end; }
+  .stand img { aspect-ratio: 1; }
+  .say { justify-content: end; padding: 0 0.75rem 1.5rem; }
   [data-who="ayakkabi"] {
     & #list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     & .row { grid-auto-columns: clamp(12.5rem, 16vw, 16rem); }
@@ -319,11 +324,7 @@ details[open] summary::after { transform: rotate(225deg); }
     &.home #body > ul { grid-template-columns: auto; align-content: space-evenly; }
     &.home .zone { font-size: min(calc(var(--stage) / 5.2), 10.5vw); }
   }
-  #same { grid-template: auto 1fr / minmax(0, 1.5fr) minmax(15.5rem, 1fr); align-self: start; margin: 0.5rem var(--edge) 1.5rem; }
-  #same h1 { grid-column: 1 / -1; padding: 1.5rem 1.5rem 1rem; }
-  .stand { align-self: end; }
-  .stand img { aspect-ratio: 1; }
-  .say { justify-content: end; padding: 0 0.75rem 1.5rem; }
+  #same { align-self: start; margin: 0.5rem var(--edge) 1.5rem; }
 
   dialog { width: 27rem; height: 100dvh; max-height: none; margin: 0 0 0 auto; }
 }
@@ -372,5 +373,5 @@ details[open] summary::after { transform: rotate(225deg); }
 
 /* Farede yatay kaydırma yok: sığmayan mağazalar alt satıra geçer. */
 @media (hover: hover) and (min-width: 48rem) {
-  #brands, #body li ul { flex-wrap: wrap; row-gap: 0; }
+  #brands, #numbers, #body li ul { flex-wrap: wrap; row-gap: 0; }
 }

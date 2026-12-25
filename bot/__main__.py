@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .brands import BRANDS
 from .classify import OTHER
@@ -29,12 +30,21 @@ def scrape(brand, out):
     print(dict(counts.most_common()))
 
 
-def save(brand, folder):
-    """Günlük taramada alınamayan mağazanın listesini tarihiyle repoya yazar."""
-    scrape(brand, folder)
+def save(brand, folder, force=False):
+    """Günlük taramada alınamayan mağazanın listesini tarihiyle repoya yazar. Eksik gelen liste sağlam olanı ezmez."""
     f = folder / f"{brand}.json"
-    f.write_text(json.dumps({"date": datetime.now(TURKEY).date().isoformat(), "products": json.loads(f.read_text("utf-8"))},
-                            ensure_ascii=False, separators=(",", ":")), "utf-8")
+    with TemporaryDirectory() as temp:
+        scrape(brand, Path(temp))
+        products = json.loads((Path(temp) / f.name).read_text("utf-8"))
+    before = len(json.loads(f.read_text("utf-8"))["products"]) if f.exists() else 0
+    if len(products) * 2 < before and not force:
+        print(f"{brand}: {before} üründen {len(products)} ürüne düştü, eski liste kaldı. Doğruysa --force ile yaz.", file=sys.stderr)
+        sys.exit(1)
+    folder.mkdir(parents=True, exist_ok=True)
+    part = f.with_suffix(".part")
+    part.write_text(json.dumps({"date": datetime.now(TURKEY).date().isoformat(), "products": products},
+                               ensure_ascii=False, separators=(",", ":")), "utf-8")
+    part.replace(f)
 
 
 def publish(new, old_url, out, summary, accept, by_hand):
@@ -76,6 +86,7 @@ def main(argv=None):
     v = sub.add_parser("save", help="günlük taramada alınamayan mağazayı data/elle klasörüne yaz")
     v.add_argument("brand", choices=sorted(BY_HAND))
     v.add_argument("--out", type=Path, default=ELLE)
+    v.add_argument("--force", action="store_true", help="ürün sayısı yarıdan fazla düşse de yaz")
     m = sub.add_parser("merge", help="markaları birleştirip sitenin verisini yaz")
     m.add_argument("--new", type=Path, default=Path("out"))
     m.add_argument("--old-url", help="yayındaki products.json (tam kayıt)")
@@ -89,7 +100,7 @@ def main(argv=None):
     if args.command == "scrape":
         scrape(args.brand, args.out)
     elif args.command == "save":
-        save(args.brand, args.out)
+        save(args.brand, args.out, args.force)
     elif args.command == "check":
         check(args.summary)
     else:
