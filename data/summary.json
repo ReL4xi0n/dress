@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-25T13:31:56+03:00",
+ "generated": "2026-12-25T13:58:52+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1087,
+   "count": 1086,
    "since": "2026-12-25"
   },
   {
@@ -30,7 +30,7 @@
    "name": "H&M",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1404,
+   "count": 1405,
    "since": "2026-12-25"
   },
   {
