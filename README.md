@@ -63,7 +63,7 @@ Her mağaza ürünlerini başka adlarla ayırır: birinde "Dış Giyim", ötekin
 | Ayak | Sneaker; Bot ve çizme; Topuklu; Klasik, loafer ve babet; Terlik ve sandalet |
 | Yanına | Çanta; Cüzdan; Kemer; Takı; Atkı ve eldiven; Kravat; İç giyim; Çorap; Parfüm; Takım; Diğer |
 
-**Cinsiyet:** ürün hangi bölümün listesinde görüldüyse odur, iki listede de görüldüyse unisex. Adında "erkek", "kadın" ya da "unisex" yazıyorsa ad geçerlidir. Replika ayakkabılarda stoktaki numaralara bakılır: hepsi 40 ve altıysa kadın, 40 ve üstüyse erkek, değilse unisex.
+**Cinsiyet:** ürün hangi bölümün listesinde görüldüyse odur, iki listede de görüldüyse unisex. Adında "erkek", "kadın" ya da "unisex" yazıyorsa ad geçerlidir. Replika ayakkabılarda stoktaki numaralara bakılır: hepsi 40 ve altıysa kadın, 40 ve üstüyse erkek, değilse ya da yalnızca 40 kaldıysa unisex.
 
 ## Aynı ayakkabı nasıl tek ürün olur
 
@@ -74,11 +74,12 @@ Dört mağaza aynı ayakkabıya ayrı ad verir: "Air Jordan 4 Retro “Black Cat
 3. Modeli bulur (`jordan 4`), kalanı renk adı sayar (`black cat`).
 4. Renk kelimelerinin **sırası korunur**, çünkü "White Black" ile "Black White" ayrı ayakkabılardır. Öteki kelimelerin sırası önemsizdir: "Metallic Purple" ile "Purple Metallic" aynıdır.
 5. "Tech Grey (aka White Oreo)" gibi adlar iki anahtar verir ve iki yazımı da birbirine bağlar.
+6. Jordan 1 Low'un OG ve SE sürümleri aslında ayrı ayakkabılardır ama mağazalar bu sözü gelişigüzel yazar. Bir mağaza ikisini birden satıyorsa ayrılır, yoksa birleşir.
 
 Kural bilerek katıdır: **emin olunamayan ayakkabı birleştirilmez.** Rengi yazmayan "Birkenstock Arizona Terlik" ya da yılı farklı iki "Valentine's Day" ayrı kalır, çünkü yanlış birleştirme yanlış fiyat gösterir. Karşılığında bazı aynı ayakkabılar da ayrı kalabilir. Eksik bir model ya da yazım `bot/shoes.toml` dosyasına eklenir.
 
 - Bir mağaza aynı ayakkabıyı iki kez koymuşsa ucuz olanı kalır.
-- Bu mağazaların çanta, gözlük, parfüm ve giyim ürünleri alınmaz.
+- Bu mağazaların çanta, gözlük, parfüm ve giyim ürünleri alınmaz. LNT Step ve Sneaker Life'ta ayakkabı sayılmak için ayakkabı numarası gerekir.
 - Üstü çizili eski fiyatları gösterilmez: neredeyse bütün ürünleri her gün "indirimli" olduğu için İndirim bölümünü doldururlardı.
 
 ## Elle çalıştırma
