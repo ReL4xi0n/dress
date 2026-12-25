@@ -14,7 +14,7 @@
 # Ürün adı genel, mağazanın türü ya da listesi daha ayrıntılıysa mağaza haklıdır:
 # adı "Baggy pantolon", listesi "Denim" olan ürün Jean'dir.
 [refine]
-"Pantolon" = ["Jean", "Eşofman", "Tayt", "İç giyim"]
+"Pantolon" = ["Jean", "Eşofman", "İç giyim"]
 "Eşofman" = ["Şort", "Takım"]
 "Şort" = ["Mayo ve bikini", "İç giyim"]
 "Tişört" = ["Polo", "Atlet ve crop", "İç giyim"]
@@ -35,7 +35,7 @@
 "Polo" = '\bpolo\b( yaka)?( t[- ]?shirt| tisort| shirt)?'
 "Gömlek" = 'gomle[kg]|\bshirts?\b'
 "Bluz" = 'bluz|blouse|\btuni[kc]|\btops?\b'
-"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|esofman ustu|\bpelus\b(?!.*(yastik|oyuncak))|\bpolar\b'
+"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|esofman ustu|\bpelus\b|\bpolar\b'
 "Kazak ve hırka" = 'kaza[kg]|hirka|triko( tops?\b)?|\bknit(wear|ted)?\b( tops?\b)?|sweater|cardigan|jumper|pullover|suveter|crochet|\bpanco'
 "Elbise ve tulum" = 'elbise|\bdress(es)?\b|\btulum|jumpsuit|playsuit|dungaree|salopet|\boveralls?\b'
 
@@ -58,16 +58,19 @@
 "Klasik, loafer ve babet" = 'loafer|makosen|mokasen|moccasin|(klasik|smart|oxford|duz) ayakkab|derby( ayakkab)?|(flat|dressy) shoes?|shoes dressed|\bbabet|ballerina|balerin|mary jane'
 "Terlik ve sandalet" = 'terli[kg]|sandal(?!wood| agaci)|espadril|flip ?flop|\bmules?\b|slipper|\bsabo\b|\bslides?\b'
 
-"Çanta" = 'canta|backpack|rucksack|\bbags?\b|\btote\b|\bclutch\b|shopper'
+"Çanta" = 'canta|bilgisayar kilifi|backpack|rucksack|\bbags?\b|\btote\b|\bclutch\b|shopper'
 "Cüzdan" = 'cuzdan|wallet|kartli[kg]|card ?holder'
 "Kemer" = 'kemer|\bbelts?\b|pantolon aski|suspender'
-"Takı" = '\btaki\b|\btakilar|kolye|bilekli[kg]|yuzu[kg]|\bkupe|jewel|necklace|bracelet|\brings?\b|earring|pantolon zincir|\bsaat\b|\bsaati\b|\bwatch\b|\bbros\b|piercing|chain|grillz|\bcuff\b|yuz maskesi|burun aksesuari|anahtarli[kg]|\btoka\b|\btac(i|lar)?\b|sac (toka|aksesuar)|\btokasi\b|hair'
+"Takı" = '\btaki\b|\btakilar|kolye|bilekli[kg]|yuzu[kg]|\bkupe|jewel|necklace|bracelet|\brings?\b|earring|pantolon zincir|\bsaat\b|\bsaati\b|\bwatch\b|\bbros\b|piercing|chain|grillz|\bcuff\b|yuz maskesi|burun aksesuari|anahtarli[kg]|\btoka\b|\btac(i|lar)?\b|sac (toka|aksesuar)|\btokasi\b|\bhair ?(acc|clip|claw|band|tie|pin|slide)\w*|accessories hair\b'
 "Atkı ve eldiven" = '\batki|eldiven|scarf|scarves|glove|\bfular|\bsal\b|bandana|boyunluk|esarp|\bmitt?en'
 "Kravat" = 'kravat|\bties?\b|papyon|bow ?tie'
-"İç giyim" = 'boxer( sort)?|ic giyim|ic camasir|underwear|\bbriefs?\b|pijama|pyjama|\bnight(ie|gown|wear|dress|shirt)|gecelik|\btrunks|sutyen|\bbras?\b|bralet|\bkulot\b|\bslip\b|\btanga|lingerie|loungewear'
+"İç giyim" = 'boxer( sort)?|ic giyim|ic camasir|underwear|\bbriefs?\b|pijama( takimi?| seti?)?|pyjama|\bnight(ie|gown|wear|dress|shirt)|gecelik|\btrunks|sutyen|\bbras?\b|bralet|\bkulot\b|\bslip\b|\btanga|lingerie|loungewear'
 "Çorap" = 'cora[pb]|\bsocks?\b|stocking|\btights?\b'
 "Parfüm" = 'parfum|perfume|fragrance|\bedt\b|\bedp\b|eau de|kolonya|deodorant|vucut spreyi|body mist'
 "Takım" = 'takim elbise|\btakim(i|lar|lari)?\b|smokin|\bsuits?\b|tuxedo|track ?suit|alt ust set|\bmatch(ing)? set|\bco-?ord'
+
+# Giyim sözü geçse de giyim olmayanlar: "takım elbise kılıfı", "ayakkabı çekeceği"
+"Diğer" = 'kilif(i|lari)?\b|cekecegi|yastik|yastigi|oyuncak|\bcosmetics?\b|\bmake ?up\b|sac (sprey|bakim|sekillendirici)\w*|\bwax\b|\bsampuan'
 
 # Renk grupları: ilk eşleşen kazanır.
 [colors]
