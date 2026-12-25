@@ -70,6 +70,13 @@ from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lowe
     (("pullandbear", ["WALLETS"], "", "Çapraz askılı çanta"), "Çanta"),
     (("pullandbear", ["PLAJ", "BİKİNİ"], "", "Tie-dye bikini külot"), "Mayo ve bikini"),
     (("void", [], "PUFFER", "Puffer Ceket"), "Mont ve kaban"),
+    (("bershka", ["Parfümeri"], "Yeni", "Eau de parfum BERSHKA Smoke Sandalwood 75 ml"), "Parfüm"),
+    (("bershka", ["Parfümeri"], "Yeni", "Eau de Parfum Bershka LATE NIGHT AIR 100 ml"), "Parfüm"),
+    (("bershka", ["Mayo Ve Bikini"], "", "Bağcıklı brezilya modeli külot"), "Mayo ve bikini"),
+    (("zara", ["NIGHTIE/PYJAMAS"], "", "SATEN"), "İç giyim"),
+    (("aksesuarix", [], "", "Off White Maske PG1054SY"), "Şapka ve bere"),
+    (("aksesuarix", [], "", "Led Işıklı Peluş Kalp Yastık FT2507PM"), "Diğer"),
+    (("flawwear", [], "Ayakkabı Ve Aksesuar", "Iphone 15 Pro Uyumlu Silikon Düz Mor Kılıf"), "Diğer"),
     (("void", [], "Yeni", "Bilinmeyen şey"), "Diğer"),
 ])
 def test_category(args, want):
