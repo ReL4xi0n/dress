@@ -65,6 +65,10 @@ from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lowe
     (("hafka", [], "PANTOLON", "Gri Dokulu Soft Jogger Pantolon"), "Eşofman"),
     (("hafka", [], "PANTOLON", "Siyah Premium Basic Boxy Fit Takım Elbise"), "Takım"),
     (("void", [], "Kadın Crop & Body", "Basic Premium Body Suit"), "Atlet ve crop"),
+    (("pullandbear", ["GÖMLEK", "TOP GÖMLEK"], "", "Pullu kuşaklı top"), "Bluz"),
+    (("pullandbear", ["AYAKKABILAR", "SANDALET"], "", "Parçalı spor ayakkabı"), "Sneaker"),
+    (("pullandbear", ["WALLETS"], "", "Çapraz askılı çanta"), "Çanta"),
+    (("pullandbear", ["PLAJ", "BİKİNİ"], "", "Tie-dye bikini külot"), "Mayo ve bikini"),
     (("void", [], "PUFFER", "Puffer Ceket"), "Mont ve kaban"),
     (("void", [], "Yeni", "Bilinmeyen şey"), "Diğer"),
 ])

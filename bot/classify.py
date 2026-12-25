@@ -76,7 +76,8 @@ def category(brand, types, source, name):
     if by_name and by_type in CLOTHES and by_name not in CLOTHES | {"Çorap", "İç giyim", "Takım"}:
         by_name = by_type
     found = by_name or by_type or by_source or OTHER
-    finer = REFINE.get(found, ())
+    # "Ayakkabı" genel bir sözdür, "spor ayakkabı" değildir
+    finer = () if re.search(r"spor ayakkab|sneaker", fold(name)) else REFINE.get(found, ())
     # "T-shirt ve polo yaka t-shirt" gibi karma başlıklar düzeltmede kanıt sayılmaz
     listed = "" if re.search(r"[|,&/]| ve | - ", source) and not re.search(r"\| denim$", fold(source)) else source
     for said in [exact.get(t) or by_words(t) for t in types] + [by_words(listed)]:
