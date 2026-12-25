@@ -1,11 +1,12 @@
-"""Shopify altyapısındaki mağazalar: Junior Crime, LNT Step. Ürünlerin tamamı products.json içinde."""
+"""Shopify altyapısındaki mağazalar: Junior Crime, LNT Step, Oath İstanbul. Ürünlerin tamamı products.json içinde."""
 import re
 from datetime import datetime
 
 from ..classify import NO_COLOR, category, color_group, fold, listed_gender, norm_size
 from ..model import Color, Product, Size, is_recent
 
-SHOPS = {"juniorcrime": "https://juniorcrime.com", "lntstep": "https://lntstep.com"}
+SHOPS = {"juniorcrime": "https://juniorcrime.com", "lntstep": "https://lntstep.com",
+         "oath": "https://oathistanbul.com"}
 PAGE = 250
 
 
@@ -20,6 +21,7 @@ def parse(brand, base, raw):
     at = lambda v, kind: v[f"option{kinds.index(kind) + 1}"] if kind in kinds else None
     size_kind = next((k for k in kinds if re.search(r"beden|size|numara", k)), None)
     cat, group = category(brand, [raw.get("product_type") or ""], "", name), color_group(name)
+    women = "kadin" in tags or cat == "Etek" or "(w)" in fold(name)
     colors = {}
     for v in raw["variants"]:
         price, full = kurus(v["price"]), kurus(v.get("compare_at_price"))
@@ -41,7 +43,7 @@ def parse(brand, base, raw):
     return Product(f"{brand}:{raw['id']}", brand, name, f"{base}/products/{raw['handle']}", cat, "",
                    list(colors.values()),
                    new=is_recent(datetime.fromisoformat(raw["published_at"]).date()),
-                   gender=listed_gender(name, "kadin" in tags, "kadin" not in tags or "erkek" in tags),
+                   gender=listed_gender(name, women, not women or "erkek" in tags),
                    types=[raw.get("product_type") or ""])
 
 

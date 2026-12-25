@@ -1,4 +1,4 @@
-# Replika ayakkabıcıların aynı ayakkabıya verdiği farklı adları bir araya getiren sözlük.
+# Ayakkabıcıların aynı ayakkabıya verdiği farklı adları bir araya getiren sözlük.
 # Desenler küçük harfe çevrilmiş, aksansız ve noktalamasız metinde aranır.
 
 # Model atlanan sözler
@@ -108,3 +108,71 @@ words = ["black", "white", "off-white", "grey", "red", "blue", "navy", "green", 
 '(arizona|boston|naples|mayari|crocband|gizeh|madrid|bayaband|clog|slides?|terlik|sandalet|slipper)' = "Terlik ve sandalet"
 '(classic|ultra|mini|neumel|lowmel|funkarra|bailey)( (ultra|mini|short|clear|dipper|platform))*' = "Bot ve çizme"
 '(6 inch|bot|boots?|cizme|manoa)' = "Bot ve çizme"
+
+# Adı aynı, kendisi başka ayakkabılar (fotoğraflara bakılarak bulundu, 25 Aralık 2026).
+# Yazılan mağazanın ayakkabısı ötekilerle birleştirilmez.
+[apart]
+golden-goose-super-star-white-black = ["sneakerlife"]
+golden-goose-super-star-silver-black = ["sneakerlife"]
+air-force-1-dunk-low-undefeated-vs = ["sneakerlife"]
+super-star-black-core = ["bythreestars"]
+air-force-1-white-grey-wolf = ["bythreestars"]
+air-force-1-black-white = ["lodblan"]
+kyrie-5-spongebob-squarepants = ["lodblan"]
+p6000-white-black = ["lodblan"]
+blazer-mid-77-vintage = ["lodblan"]
+court-borough-low-white-black-recraft = ["lodblan"]
+
+# Sitedeki ağaç: marka altında modeller. Yukarıdan aşağı ilk uyan alınır, "Diğer" grubunda markalar durur.
+[families.Jordan]
+"Jordan 1 Low" = '(?=.*jordan\b.*\b(1|i)\b)(?=.*\blow?\b)'
+"Jordan 1 Mid" = '(?=.*jordan\b.*\b(1|i)\b)(?=.*\bmid\b)'
+"Jordan 1 High" = 'jordan\b.*\b(1|i)\b'
+"Jordan 3" = 'jordan (retro )?3\b'
+"Jordan 4" = 'jordan (retro )?4\b'
+"Diğer Jordan" = 'jordan|legacy 312'
+[families."New Balance"]
+"9060" = '\b9060\b'
+"530" = '\b530\b'
+"1906" = '\b1906[a-z]?\b'
+"2002R" = '\b2002r?\b'
+"550 ve 574" = '\b(550|574)\b'
+"Diğer New Balance" = 'new balance|\b(204l|327|740|860|1000|990)\b'
+[families.Adidas]
+"Samba" = '\bsamba'
+"Spezial" = 'spezial'
+"Gazelle" = 'gazelle'
+"Campus" = 'campus'
+"Superstar" = '^((?!golden goose).)*super star'
+"Yeezy" = 'yeezy'
+"Stan Smith" = 'stan smith'
+"Forum" = '\bforum'
+"Diğer Adidas" = 'adidas|jellyfish|niteball|ozwe+go|adizero|nite jogger'
+[families.Nike]
+"Dunk" = '\bdunk'
+"Air Force 1" = 'air force 1'
+"Air Max Plus" = 'air max plus'
+"Air Max" = 'air max'
+"P-6000" = 'p6000'
+"Shox" = '\bshox'
+"Uptempo" = 'uptempo'
+"Blazer" = '\bblazer'
+"V2K Run" = '\bv2k'
+"Vapormax" = 'vapormax'
+"Basketbol" = '\b(kobe|kyrie|lebron|kd|ja) \d|kybrid'
+"Diğer Nike" = '\b(nike|acg|cortez|court (vision|legacy|borough)|zoom|pegasus|vomero|m2k|vaporwaffle|mac attack|calm (slide|mule)|mind 00\d)\b'
+[families."Diğer"]
+"Golden Goose" = 'golden goose|golden'
+"Birkenstock" = 'birkenstock|\b(arizona|boston|mayari|gizeh|madrid)\b'
+"UGG" = '\bugg\b|\bu g g?\b|\b(tazz|tasman|lowmel|neumel|funkette|disquette|classic (ultra )?(mini|clear|short|dipper)|ultra mini)'
+"Converse" = 'converse|chuck|run star'
+"Alexander McQueen" = 'mcqueen'
+"Vans" = '\bvans\b|(old|knu) skool|sk8'
+"Asics" = 'asics|\bgel '
+"Premiata" = 'premiata'
+"Skechers" = 'skechers|d lites'
+"Crocs" = 'crocs|crocband|bayaband'
+"On" = '^on |\bon cloud|\bcloud(monster|tilt|nova|surfer|stratus|vista|zone)|\bon running'
+"Veja" = '\bveja\b'
+"Hermes" = 'hermes'
+"Öbür markalar" = ''

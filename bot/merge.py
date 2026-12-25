@@ -10,8 +10,10 @@ BRAND_NAMES = {"zara": "Zara", "bershka": "Bershka", "pullandbear": "Pull&Bear",
                "void": "VOID", "thedad": "The Dad", "hypetr": "Hypetr",
                "aksesuarix": "Aksesuarix", "mattwear": "Mattwear", "hafka": "Hafka", "flawwear": "Flawwear",
                "slatra": "Slatra", "juniorcrime": "Junior Crime", "soldoutclo": "Soldoutclo",
-               "lute": "Lute Urban", "serline": "Serline", "lntstep": "LNT Step", "lodblan": "Lod Blan",
+               "lute": "Lute Urban", "serline": "Serline", "oath": "Oath İstanbul", "lntstep": "LNT Step", "lodblan": "Lod Blan",
                "sneakerlife": "Sneaker Life", "bythreestars": "Three Stars"}
+# Shopier otomatik isteği reddediyor: bu mağazaların listesi elle alınıp data/elle klasörüne konur
+BY_HAND = {"lodblan", "bythreestars"}
 CATEGORIES = {c for cats in ZONES.values() for c in cats}
 NEW_DAYS = 14
 
@@ -42,26 +44,31 @@ def current(product):
         product["brand"], [product["category"]], product.get("source_category", ""), product["name"])}
 
 
-def merge(new, old, today, accept=()):
-    """accept: ürün sayısı yarıdan fazla düşse de yeni verisi alınacak markalar."""
+def merge(new, old, today, accept=(), saved=None):
+    """accept: ürün sayısı yarıdan fazla düşse de yeni verisi alınacak markalar.
+    saved: elle alınmış listeler, marka -> {"date", "products"}."""
+    saved = saved or {}
     old = old or {"brands": [], "products": []}
     old_rows = {b["id"]: b for b in old["brands"]}
     first_seen = {p["id"]: p["first_seen"] for p in old["products"]}
     brands, products = [], []
     for brand, name in BRAND_NAMES.items():
         before = [p for p in old["products"] if p["brand"] == brand]
-        now = [p for p in new.get(brand, []) if any(c["in_stock"] for c in p["colors"])]
-        fresh = bool(now) and (brand in accept or len(now) * 2 >= len(before))
-        since = (old_rows.get(brand) or {}).get("since") or min((p["first_seen"] for p in before), default=today if fresh else None)
+        listed, day, by_hand = new.get(brand, []), today, saved.get(brand)
+        if not listed and by_hand and by_hand["date"] > ((old_rows.get(brand) or {}).get("updated") or ""):
+            listed, day = by_hand["products"], by_hand["date"]
+        now = [p for p in listed if any(c["in_stock"] for c in p["colors"])]
+        fresh = bool(now) and (brand in accept or day < today or len(now) * 2 >= len(before))
+        since = (old_rows.get(brand) or {}).get("since") or min((p["first_seen"] for p in before), default=day if fresh else None)
         if fresh:
             # Kadın bölümü sonradan açıldı: o gün ilk kez görülen ürünler yeni çıkmış değil, yeni taranmıştır
-            unseen = since if before and not any("gender" in p for p in before) else today
+            unseen = since if before and not any("gender" in p for p in before) else day
             kept = [{**p, "first_seen": first_seen.get(p["id"], unseen)} for p in now]
             kept = [{**p, "new": is_new(p, since, today)} for p in kept]
         else:
             kept = [current(p) for p in before]
-        updated = today if fresh else (old_rows.get(brand) or {}).get("updated")
-        brands.append({"id": brand, "name": name, "updated": updated, "stale": not fresh, "count": len(kept),
+        updated = day if fresh else (old_rows.get(brand) or {}).get("updated")
+        brands.append({"id": brand, "name": name, "updated": updated, "stale": not fresh or day < today, "count": len(kept),
                        "since": since})
         products += kept
     return {"brands": brands, "products": products}
@@ -70,11 +77,25 @@ def merge(new, old, today, accept=()):
 HIDDEN = ("types", "source_category", "gender")  # sitenin kullanmadığı alanlar
 
 
+def visible(product):
+    return {k: v for k, v in product.items() if k not in HIDDEN}
+
+
+def store(row):
+    return {k: row[k] for k in ("id", "name", "updated", "stale")}
+
+
 def section(data, gender):
-    """Sitenin bir bölümü: o cinsiyetin ve iki cinsiyetin ürünleri, replika ayakkabılar tek ürüne indirilmiş."""
+    """Erkek ya da Kadın bölümü: o cinsiyetin ve iki cinsiyetin ürünleri. Ayakkabıcıların kendi bölümü var."""
     rows = [p for p in data["products"] if p["brand"] not in shoes.SHOPS]
-    rows += shoes.group([p for p in data["products"] if p["brand"] in shoes.SHOPS])
-    rows = [{k: v for k, v in p.items() if k not in HIDDEN} for p in rows if p.get("gender", "erkek") in (gender, "unisex")]
-    sold = {c.get("shop") or p["brand"] for p in rows for c in p["colors"]}
+    rows = [visible(p) for p in rows if p.get("gender", "erkek") in (gender, "unisex")]
+    sold = {p["brand"] for p in rows}
     return {**data, "products": rows, "brands": [
-        {k: b[k] for k in ("id", "name", "updated", "stale")} for b in data["brands"] if b["id"] in sold or not b["count"]]}
+        store(b) for b in data["brands"] if b["id"] not in shoes.SHOPS and (b["id"] in sold or not b["count"])]}
+
+
+def shoe_section(data):
+    """Ayakkabı bölümü: aynı ayakkabı tek ürün, kategoriler modeldir, zones markaların modellerini söyler."""
+    rows = [visible(p) for p in shoes.group([p for p in data["products"] if p["brand"] in shoes.SHOPS])]
+    return {**data, "products": rows, "zones": shoes.zones({p["category"] for p in rows}),
+            "brands": [store(b) for b in data["brands"] if b["id"] in shoes.SHOPS]}

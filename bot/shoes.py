@@ -1,9 +1,9 @@
-"""Replika ayakkabıcılar: yalnızca ayakkabıları alınır, dördünde de olan ayakkabı tek ürüne iner."""
+"""Ayakkabıcılar: yalnızca ayakkabıları alınır, dördünde de olan ayakkabı tek ürüne iner."""
 import re
 import tomllib
 from pathlib import Path
 
-from .classify import NO_COLOR, OTHER, SHOES, category, color_group, fold, gender_of, norm_size
+from .classify import NO_COLOR, OTHER, SHOES, category, color_group, fold, norm_size
 
 RULES = tomllib.loads((Path(__file__).parent / "shoes.toml").read_text("utf-8"))
 DROP = re.compile(RULES["drop"].replace("\n", ""))
@@ -12,6 +12,9 @@ MODELS = [(re.compile(rf"\b(?:{k})\b"), v) for k, v in RULES["models"].items()]
 ORDER = set(RULES["order"]["words"])
 EXTRA = set(RULES["extra"])
 GENERIC = set(RULES["generic"])
+APART = RULES["apart"]
+MAKERS = ("Nike", "Jordan", "Adidas", "New Balance", "Diğer")  # sitedeki sıra
+FAMILIES = [(maker, label, re.compile(rx)) for maker, rows in RULES["families"].items() for label, rx in rows.items()]
 SHOPS = ("lntstep", "lodblan", "sneakerlife", "bythreestars")
 ONLY_SHOES = {"lodblan", "bythreestars"}
 PREFIX = "ayakkabi:"
@@ -61,16 +64,15 @@ def color_of(name):
     return next((g for w in plain(name).split() if (g := color_group(w)) != NO_COLOR), NO_COLOR)
 
 
-def gender(name, cat, offers):
-    """Stoktaki numaralardan: 40 ve altı kadın, 40 ve üstü erkek, ikisi de varsa unisex. Numara yoksa addan."""
-    if cat == "Topuklu":
-        return "kadin"
-    sizes = [float(m[0]) for c in offers for s in c["sizes"] if s["stock"] and (m := re.match(r"\d+(\.\d)?", s["norm"]))]
-    if not sizes:
-        return gender_of(name) or "unisex"
-    if min(sizes) < 40 < max(sizes) or min(sizes) == max(sizes) == 40:
-        return "unisex"
-    return "kadin" if max(sizes) <= 40 else "erkek"
+def family(name):
+    """(marka, model): sitedeki ağaçta ayakkabının yeri."""
+    text = plain(name)
+    return next((maker, label) for maker, label, rx in FAMILIES if rx.search(text))
+
+
+def zones(labels):
+    """Marka -> o markanın listede bulunan modelleri."""
+    return {maker: [label for m, label, _ in FAMILIES if m == maker and label in labels] for maker in MAKERS}
 
 
 def only_shoes(products):
@@ -129,6 +131,7 @@ def group(products):
             a, b = sorted((top(found[0]), top(k)))
             root[b] = a
     rows = [(o, found and top(found[0])) for o, found in rows]
+    rows = [(o, None if key and o["brand"] in APART.get(key, ()) else key) for o, key in rows]
     # Mağazalar sürümü çoğu kez yazmaz. Ayrı ayakkabı olduğu ancak bir mağaza ikisini birden satıyorsa bellidir.
     sold = {}
     for o, key in rows:
@@ -149,7 +152,7 @@ def group(products):
         shown = next((c["group"] for c in colors if c["group"] != NO_COLOR), NO_COLOR)
         # BÜYÜK HARFLE yazılmamış ilk ad
         name = next((o["name"] for shop in SHOPS if (o := best.get(shop)) and not o["name"].isupper()), members[0]["name"])
-        result.append({"id": key, "brand": members[0]["brand"], "name": name, "url": colors[0]["url"], "category": members[0]["category"],
+        result.append({"id": key, "brand": members[0]["brand"], "name": name, "url": colors[0]["url"], "category": family(name)[1],
                        "colors": [{**c, "group": shown} for c in colors], "new": all(o["new"] for o in members),
-                       "gender": gender(name, members[0]["category"], colors), "first_seen": min(o["first_seen"] for o in members), "replica": True})
+                       "first_seen": min(o["first_seen"] for o in members)})
     return result

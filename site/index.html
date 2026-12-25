@@ -18,9 +18,10 @@
 <body class="wait">
 <header>
   <a class="name" href="./" data-view="" data-home>Baştan ayağa</a>
-  <nav id="who" aria-label="Erkek ya da kadın">
+  <nav id="who" aria-label="Erkek, kadın ya da ayakkabı">
     <a href="./" data-who="erkek">Erkek</a>
     <a href="?kim=kadin" data-who="kadin">Kadın</a>
+    <a href="?kim=ayakkabi" data-who="ayakkabi">Ayakkabı</a>
   </nav>
   <nav id="views" aria-label="Bölümler">
     <a href="?bolum=yeni" data-view="yeni">Yeni</a>
@@ -42,7 +43,12 @@
         <button id="shuffle" type="button">Başka kombin yap</button>
       </div>
     </section>
+    <section id="same" aria-labelledby="same-title" hidden></section>
   </div>
+  <section id="fit" aria-labelledby="fit-title">
+    <h2 id="fit-title">Numaran</h2>
+    <div id="numbers"></div>
+  </section>
   <nav id="stores" aria-labelledby="stores-title">
     <h2 id="stores-title">Mağazalar</h2>
     <div id="brands"></div>
@@ -52,18 +58,13 @@
     <div id="head">
       <h2 id="title">Ürünler yükleniyor</h2>
       <p id="lead"></p>
-      <div id="offs" role="group" aria-label="En az indirim"></div>
+      <div id="offs" role="group" aria-label="Listeyi daralt"></div>
     </div>
     <div class="bar">
       <button id="open" type="button" aria-haspopup="dialog">Filtrele</button>
       <div id="chosen"></div>
       <label class="sort">Sırala
-        <select id="sort">
-          <option value="yeni">Yeni gelenler</option>
-          <option value="artan">Artan fiyat</option>
-          <option value="azalan">Azalan fiyat</option>
-          <option value="indirim">İndirim oranı</option>
-        </select>
+        <select id="sort"></select>
       </label>
     </div>
     <div id="notes"></div>
@@ -105,13 +106,5 @@
   <button id="close" type="button">Göster</button>
 </dialog>
 
-<dialog id="offers" closedby="any" aria-labelledby="offers-title">
-  <div class="sheet-head">
-    <h2 id="offers-title"></h2>
-    <button id="offers-close" type="button">Kapat</button>
-  </div>
-  <p id="offers-note"></p>
-  <ul id="offers-list"></ul>
-</dialog>
 </body>
 </html>

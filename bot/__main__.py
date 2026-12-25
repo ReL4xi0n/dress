@@ -8,9 +8,10 @@ from pathlib import Path
 
 from .brands import BRANDS
 from .classify import OTHER
-from .merge import merge, read_old, section
+from .merge import BY_HAND, merge, read_old, section, shoe_section
 
 TURKEY = timezone(timedelta(hours=3))
+ELLE = Path("data/elle")
 
 
 def scrape(brand, out):
@@ -28,18 +29,27 @@ def scrape(brand, out):
     print(dict(counts.most_common()))
 
 
-def publish(new, old_url, out, summary, accept):
+def save(brand, folder):
+    """Günlük taramada alınamayan mağazanın listesini tarihiyle repoya yazar."""
+    scrape(brand, folder)
+    f = folder / f"{brand}.json"
+    f.write_text(json.dumps({"date": datetime.now(TURKEY).date().isoformat(), "products": json.loads(f.read_text("utf-8"))},
+                            ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
+def publish(new, old_url, out, summary, accept, by_hand):
     old = read_old(old_url) if old_url else None
     now = datetime.now(TURKEY)
     fresh = {f.stem: json.loads(f.read_text("utf-8")) for f in new.glob("*.json")}
-    result = merge(fresh, old, now.date().isoformat(), accept)
-    if all(b["stale"] for b in result["brands"]):
+    saved = {f.stem: json.loads(f.read_text("utf-8")) for f in by_hand.glob("*.json")}
+    result = merge(fresh, old, now.date().isoformat(), accept, saved)
+    if all(b["stale"] or b["id"] in BY_HAND for b in result["brands"]):
         print("Hiçbir marka alınamadı, yayındaki site olduğu gibi kalıyor.", file=sys.stderr)
         sys.exit(1)
     out.mkdir(parents=True, exist_ok=True)
     data = {"generated": now.isoformat(timespec="seconds"), **result}
     # products.json yarınki birleştirmenin okuduğu tam kayıt, site bölüm dosyalarını okur
-    files = {"products": data, "erkek": section(data, "erkek"), "kadin": section(data, "kadin")}
+    files = {"products": data, "erkek": section(data, "erkek"), "kadin": section(data, "kadin"), "ayakkabi": shoe_section(data)}
     for name, content in files.items():
         (out / f"{name}.json").write_text(json.dumps(content, ensure_ascii=False, separators=(",", ":")), "utf-8")
     other = [f"{p['brand']}: {p['name']}" for p in result["products"] if p["category"] == OTHER]
@@ -51,7 +61,7 @@ def publish(new, old_url, out, summary, accept):
 
 
 def check(summary):
-    stale = [b["name"] for b in json.loads(summary.read_text("utf-8"))["brands"] if b["stale"]]
+    stale = [b["name"] for b in json.loads(summary.read_text("utf-8"))["brands"] if b["stale"] and b["id"] not in BY_HAND]
     if stale:
         print(f"Bugün güncellenmeyen markalar: {', '.join(stale)}", file=sys.stderr)
         sys.exit(1)
@@ -63,21 +73,27 @@ def main(argv=None):
     s = sub.add_parser("scrape", help="tek bir markayı çek")
     s.add_argument("brand", choices=sorted(BRANDS))
     s.add_argument("--out", type=Path, default=Path("out"))
+    v = sub.add_parser("save", help="günlük taramada alınamayan mağazayı data/elle klasörüne yaz")
+    v.add_argument("brand", choices=sorted(BY_HAND))
+    v.add_argument("--out", type=Path, default=ELLE)
     m = sub.add_parser("merge", help="markaları birleştirip sitenin verisini yaz")
     m.add_argument("--new", type=Path, default=Path("out"))
     m.add_argument("--old-url", help="yayındaki products.json (tam kayıt)")
     m.add_argument("--out", type=Path, default=Path("site/data"))
     m.add_argument("--summary", type=Path, default=Path("data/summary.json"))
     m.add_argument("--accept", nargs="*", default=[], help="ürün sayısı yarıdan fazla düşse de kabul edilecek markalar")
+    m.add_argument("--by-hand", type=Path, default=ELLE)
     c = sub.add_parser("check", help="güncellenmeyen marka varsa hata ver")
     c.add_argument("summary", type=Path)
     args = parser.parse_args(argv)
     if args.command == "scrape":
         scrape(args.brand, args.out)
+    elif args.command == "save":
+        save(args.brand, args.out)
     elif args.command == "check":
         check(args.summary)
     else:
-        publish(args.new, args.old_url, args.out, args.summary, args.accept)
+        publish(args.new, args.old_url, args.out, args.summary, args.accept, args.by_hand)
 
 
 if __name__ == "__main__":

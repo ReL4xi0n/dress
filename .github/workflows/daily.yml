@@ -8,7 +8,7 @@ on:
         description: Ürün sayısı yarıdan fazla düşse de yeni listesi kabul edilecek marka
         type: choice
         default: ""
-        options: ["", zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix, mattwear, hafka, flawwear, slatra, juniorcrime, soldoutclo, lute, serline, lntstep, lodblan, sneakerlife, bythreestars]
+        options: ["", zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix, mattwear, hafka, flawwear, slatra, juniorcrime, soldoutclo, lute, serline, oath, lntstep, sneakerlife]
 permissions:
   contents: read
 concurrency: daily
@@ -18,8 +18,8 @@ jobs:
     timeout-minutes: 100 # Aksesuarix iki bölümde sayfa başına 30 saniye bekler
     strategy:
       fail-fast: false
-      matrix:
-        brand: [zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix, mattwear, hafka, flawwear, slatra, juniorcrime, soldoutclo, lute, serline, lntstep, lodblan, sneakerlife, bythreestars]
+      matrix: # lodblan ve bythreestars yok: Shopier otomatik isteği reddediyor, listeleri data/elle klasöründe
+        brand: [zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix, mattwear, hafka, flawwear, slatra, juniorcrime, soldoutclo, lute, serline, oath, lntstep, sneakerlife]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
