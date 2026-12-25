@@ -101,7 +101,8 @@ def best_source(names):
 
 def color_group(name):
     text = fold(name)
-    return next((group for group, rx in COLORS.items() if rx.search(text)), NO_COLOR)
+    # "Denim" kumaştır, mavi olduğu ancak başka renk yazmıyorsa anlaşılır
+    return next((group for t in (text.replace("denim", " "), text) for group, rx in COLORS.items() if rx.search(t)), NO_COLOR)
 
 
 def norm_size(name, category, scale, gender="erkek"):

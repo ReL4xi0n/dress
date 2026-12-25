@@ -32,7 +32,7 @@ def test_parse():
 
 @pytest.mark.parametrize("title,tags,want", [
     ("Siyah Uzun Kollu Kadın Fit Tshirt", [], "kadin"), ("Oversize Kazak", [], "erkek"),
-    ("Oversize Kazak", ["Kadın"], "kadin"), ("Oversize Kazak", ["Kadın", "Erkek"], "unisex")])
+    ("Oversize Kazak", ["Kadın"], "kadin"), ("Cropped Cable Knit (W) - Grey", [], "kadin"), ("Sheer Layered Skirt", [], "kadin"), ("Oversize Kazak", ["Kadın", "Erkek"], "unisex")])
 def test_gender(title, tags, want):
     assert shopify.parse("juniorcrime", BASE, raw(title=title, tags=tags)).gender == want
 

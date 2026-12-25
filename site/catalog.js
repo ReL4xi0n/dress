@@ -11,11 +11,12 @@ export const BODY = {
 };
 
 export const EMPTY = {
-  who: "erkek", // ya da "kadin"
-  brands: [], cats: [], sizes: [], colors: [], min: null, max: null, sale: false, nosize: false, q: "", sort: "yeni",
+  who: "erkek", // "kadin" ya da "ayakkabi"
+  brands: [], cats: [], sizes: [], colors: [], min: null, max: null, sale: false, multi: false, nosize: false, q: "", sort: "yeni",
   view: "", off: null, // view: "", "yeni" ya da "indirim". off: en az indirim yüzdesi
 };
 
+export const WHO = { erkek: "Erkek", kadin: "Kadın", ayakkabi: "Ayakkabı" };
 export const VIEWS = ["", "yeni", "indirim"];
 export const OFFS = [30, 50, 70];
 export const defaultSort = (view) => (view === "indirim" ? "indirim" : "yeni");
@@ -30,6 +31,7 @@ export function fold(s) {
 const SORTS = {
   artan: (a, b) => a.color.price - b.color.price,
   azalan: (a, b) => b.color.price - a.color.price,
+  fark: (a, b) => gap(b.product) - gap(a.product),
 };
 
 // Eşit sıradakiler tek markayla başlamasın diye markalara sırayla dağıtılır.
@@ -46,16 +48,24 @@ export const percent = (c) => (c.old_price ? Math.round((1 - c.price / c.old_pri
 
 const any = (list, value) => !list.length || list.includes(value);
 
-// Replika ayakkabıda her "renk" başka bir mağazanın teklifidir
+// Ayakkabı bölümünde her "renk" başka bir mağazanın teklifidir
 export const shopOf = (p, c) => c.shop || p.brand;
+
+// Ayakkabıyı şu an satan mağazalar, ucuzdan pahalıya
+export const offers = (p) => p.colors.filter((c) => c.shop && c.in_stock).sort((a, b) => a.price - b.price);
+export function gap(p) {
+  const list = offers(p);
+  return list.length ? list.at(-1).price - list[0].price : 0;
+}
 
 // Ürünün, seçimlerin hepsine birden uyan renkleri. skip: sayım için yok sayılan filtre.
 function matches(p, s, words, skip) {
   if (s.view === "yeni" && !p.new) return [];
+  if (s.multi && skip !== "multi" && offers(p).length < 2) return [];
   if (skip !== "cats" && !any(s.cats, p.category)) return [];
   if (words.length) {
     const brand = p.brand_name ?? "";
-    p.tokens ??= tokens([p.name, p.category, p.brand, brand, brand.replace("&", " "), ...p.colors.map((c) => c.name)].join(" "));
+    p.tokens ??= tokens([p.name, p.category, p.maker ?? "", p.brand, brand, brand.replace("&", " "), ...p.colors.map((c) => c.name)].join(" "));
     if (!words.every((w) => p.tokens.some((t) => t.startsWith(w)))) return [];
   }
   return p.colors.filter((c) =>
@@ -100,13 +110,15 @@ export function apply(products, s) {
     const colors = matches(product, s, words);
     if (colors.length) {
       const rows = colors.map((color) => ({ product, color }));
-      if (product.replica) rows.sort(SORTS.artan); // kart en ucuz teklifi gösterir
+      if (colors[0].shop) rows.sort(SORTS.artan); // kart en ucuz teklifi gösterir
       else if (SORTS[s.sort]) rows.sort(SORTS[s.sort]);
       else if (s.sort === "indirim") rows.sort((a, b) => percent(b.color) - percent(a.color));
       items.push(rows[0]);
     }
-    else if (s.sizes.length && matches(product, s, words, "sizes").some((c) => !c.sizes.length))
-      hiddenNoSize[product.brand] = (hiddenNoSize[product.brand] ?? 0) + 1;
+    else if (s.sizes.length) {
+      const unknown = matches(product, s, words, "sizes").find((c) => !c.sizes.length);
+      if (unknown) hiddenNoSize[shopOf(product, unknown)] = (hiddenNoSize[shopOf(product, unknown)] ?? 0) + 1;
+    }
   }
   items = SORTS[s.sort] ? items.sort(SORTS[s.sort]) : spread(items, RANKS[s.sort]);
   const count = (key, valuesOf) => tally(products, s, words, key, valuesOf);
@@ -117,6 +129,7 @@ export function apply(products, s) {
       brands: count("brands", (p, cs) => cs.map((c) => shopOf(p, c))),
       cats: count("cats", (p) => [p.category]),
       colors: count("colors", (p, cs) => cs.map((c) => c.group)),
+      multi: count("multi", (p) => (offers(p).length > 1 ? ["multi"] : [])).multi ?? 0,
       off: count("off", (p, cs) => OFFS.filter((n) => cs.some((c) => percent(c) >= n))),
       sizes: count("sizes", (p, cs) => cs.flatMap((c) => c.sizes.filter((z) => z.stock).map((z) => z.norm))),
     },
@@ -134,6 +147,7 @@ export function toQuery(s) {
   if (s.max != null) q.set("encok", s.max);
   if (s.sale) q.set("indirim", "1");
   if (s.off != null) q.set("oran", s.off);
+  if (s.multi) q.set("cok", "1");
   if (s.nosize) q.set("bedensiz", "1");
   if (s.q) q.set("ara", s.q);
   if (s.sort !== defaultSort(s.view)) q.set("sirala", s.sort);
@@ -144,20 +158,25 @@ export function fromQuery(search, known) {
   const q = new URLSearchParams(search);
   const number = (name) => (/^\d+$/.test(q.get(name) ?? "") ? Number(q.get(name)) : null);
   const s = { ...EMPTY };
-  const view = VIEWS.includes(q.get("bolum")) ? q.get("bolum") : "";
+  const who = Object.hasOwn(WHO, q.get("kim")) ? q.get("kim") : EMPTY.who;
+  const shoes = who === "ayakkabi"; // ayakkabıcılar eski fiyat göstermiyor, bu yüzden orada indirim yok
+  const view = VIEWS.includes(q.get("bolum")) && !(shoes && q.get("bolum") === "indirim") ? q.get("bolum") : "";
+  const sorts = ["yeni", "artan", "azalan", shoes ? "fark" : "indirim"];
   for (const [param, key] of Object.entries(LISTS))
     s[key] = q.getAll(param).filter((v) => !known[key] || known[key].includes(v));
+  if (shoes) s.sizes = s.sizes.filter((z) => z.endsWith(" numara"));
   return {
     ...s,
-    who: q.get("kim") === "kadin" ? "kadin" : EMPTY.who,
+    who,
     view,
     off: OFFS.find((n) => n === number("oran")) ?? null,
     min: number("enaz"),
     max: number("encok"),
-    sale: q.get("indirim") === "1",
+    sale: !shoes && q.get("indirim") === "1",
+    multi: shoes && q.get("cok") === "1",
     nosize: q.get("bedensiz") === "1",
     q: q.get("ara") ?? "",
-    sort: ["yeni", "artan", "azalan", "indirim"].includes(q.get("sirala")) ? q.get("sirala") : defaultSort(view),
+    sort: sorts.includes(q.get("sirala")) ? q.get("sirala") : defaultSort(view),
   };
 }
 
@@ -190,7 +209,7 @@ export function withCats(products, s, cats) {
 
 export function suggest(products, s) {
   let best = null;
-  for (const key of ["brands", "cats", "sizes", "colors", "price", "sale", "off", "q", "view"]) {
+  for (const key of ["brands", "cats", "sizes", "colors", "price", "sale", "multi", "off", "q", "view"]) {
     const count = apply(products, without(s, key)).items.length;
     if (count > (best?.count ?? 0)) best = { key, count };
   }

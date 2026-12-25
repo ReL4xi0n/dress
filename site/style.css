@@ -25,7 +25,7 @@
 body, h1, h2, h3, p, ul, fieldset, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
-[hidden], .wait :is(search, #who, #views, #top, #stores, .bar, footer) { display: none !important; }
+[hidden], .wait :is(search, #who, #views, #top, #fit, #stores, .bar, footer) { display: none !important; }
 
 body { background: var(--floor); color: var(--ink); font: 400 1rem/1.4 "Sofia Sans", Arial, sans-serif; }
 button, input, select { font: inherit; color: inherit; }
@@ -44,14 +44,14 @@ header {
   background: var(--floor);
 }
 .name { font: 900 1.875rem/1 var(--tall); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
-:is(#who, #views) { display: flex; gap: 1.25rem; }
-#who { grid-area: 2 / 1; }
-#views { grid-area: 1 / 2; justify-self: end; }
-:is(#who, #views) a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+:is(#who, #views) { display: flex; gap: clamp(0.5rem, 3vw, 1.25rem); }
+#who { grid-area: 2 / 1 / 3 / 3; }
+#views { grid-area: 2 / 2; justify-self: end; }
+:is(#who, #views) a { display: flex; align-items: center; min-height: 2.75rem; font-size: clamp(0.9375rem, 4.4vw, 1.0625rem); font-weight: 700; text-decoration: none; }
 #who a:not([aria-current]) { color: var(--soft); }
 #views [data-view="indirim"] { color: var(--red); }
 #views a:hover, #who a:hover, :is(#who, #views) [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
-search { grid-area: 2 / 2; position: relative; }
+search { grid-area: 1 / 2; position: relative; }
 search svg { position: absolute; inset: 0 auto 0 0; margin-block: auto; pointer-events: none; }
 #q { width: 100%; height: 2.75rem; padding: 0 0 0 2rem; border: 0; border-radius: 0; background: none; box-shadow: inset 0 -2px var(--ink); font-size: 1.0625rem; }
 #q::placeholder { color: var(--soft); opacity: 1; }
@@ -126,7 +126,7 @@ main { overflow-x: clip; }
 .row { display: grid; grid-auto-flow: column; grid-auto-columns: 58vw; gap: 0.75rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); margin-inline: calc(-1 * var(--edge)); padding: 0.25rem var(--edge); scrollbar-width: none; }
 :is(#list, .row) > li { position: relative; min-width: 0; } /* .sr buraya göre konumlanır, sayfayı genişletmez */
 .row > li { scroll-snap-align: start; }
-.row :is(.dots, .fits) { display: none; }
+.row > li > :is(.dots, .fits) { display: none; }
 .row:focus-visible { outline-offset: -3px; }
 .shelf.indirim, [data-view="indirim"] #head { background: var(--red); color: #fff; }
 .shelf.indirim :is(.brand, .price s, .tag, .price strong) { color: #fff; }
@@ -156,20 +156,15 @@ select { height: 2.75rem; padding: 0 0.25rem; border: 0; background: transparent
 
 #list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.75rem; padding: 0.5rem var(--edge) 0; }
 #list > li:nth-child(n + 13) { content-visibility: auto; contain-intrinsic-size: auto none auto 26rem; }
-:is(#list, .row) li > a { display: block; text-decoration: none; }
+:is(#list, .row) > li > a { display: block; text-decoration: none; }
 .photo { position: relative; aspect-ratio: 2 / 3; background: var(--floor); overflow: hidden; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
-.whole .photo img { object-fit: contain; object-position: bottom; } /* ayakkabı fotoğrafları kare */
-.whole .fresh { top: 33.34%; }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; padding-top: 0.5rem; font-size: 1.0625rem; line-height: 1.25; }
 .price strong { font-weight: 800; }
 .price s { color: var(--soft); font-size: 0.9375rem; }
 .price:has(s) strong, .tag { color: var(--red); font-weight: 800; }
 h3 { font-size: 0.9375rem; line-height: 1.3; font-weight: 400; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 li > a:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
-.compare { min-height: 1.75rem; font-size: 0.9375rem; font-weight: 700; text-align: start; text-decoration: underline; text-underline-offset: 0.25em; }
-.compare:hover { text-decoration-thickness: 2px; }
-.row .compare { display: none; }
 .loading main { opacity: 0.4; pointer-events: none; }
 .brand, .fits { color: var(--soft); font-size: 0.9375rem; }
 .fits { white-space: pre-wrap; }
@@ -217,31 +212,88 @@ details[open] summary::after { transform: rotate(225deg); }
 .check { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; cursor: pointer; font-weight: 600; }
 .check input { width: 1.25rem; height: 1.25rem; margin: 0; }
 
-/* Aynı replika ayakkabıyı satan mağazalar */
-#offers .sheet-head { align-items: start; gap: 1rem; }
-#offers h2 { font-size: 2.25rem; line-height: 0.95; overflow-wrap: anywhere; }
-#offers-close { min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
-#offers-note { padding: 0 1.25rem 0.75rem; color: var(--soft); }
-#offers-list { flex: 1; overflow-y: auto; padding: 0 0 max(1rem, env(safe-area-inset-bottom)); }
-#offers-list a { display: grid; grid-template: auto 1fr / 5rem 1fr auto; align-items: baseline; gap: 0 1rem; padding: 0.75rem 1.25rem; text-decoration: none; }
-#offers-list img { grid-row: 1 / 3; width: 5rem; height: 5rem; object-fit: cover; align-self: center; background: var(--floor); }
-#offers-list :is(.shop, strong) { font-size: 1.1875rem; font-weight: 800; }
-#offers-list li:first-child strong { color: var(--red); }
-#offers-list .fits { grid-column: 2 / 4; }
-#offers-list a:focus-visible { outline-offset: -3px; }
+/* Ayakkabı bölümü. Kart sayfası dört ya da altı sütun: iki sütunluk kartlar boşluk bırakmaz */
+[data-who="ayakkabi"] {
+  & :is(.photo, .ghost) { aspect-ratio: 1; }
+  & #body > ul { grid-template-columns: repeat(5, auto); }
+  & .zone { font-size: clamp(1.25rem, 6.9vw, 3.25rem); white-space: nowrap; }
+  & #views [data-view="indirim"] { display: none; }
+  & #list { grid-auto-flow: dense; }
+  & .row { grid-auto-columns: 43vw; }
+  & #offs button { box-shadow: inset 0 0 0 2px var(--ink); }
+  & #offs [aria-pressed="true"] { background: var(--ink); color: #fff; }
+}
+/* Birden çok mağazada satılan ayakkabı: beyaz, iki sütunluk, fiyatların hepsi üstünde */
+.pair { grid-column: span 2; container-type: inline-size; background: #fff; }
+.inside { display: grid; grid-template-columns: 42% 1fr; align-content: start; height: 100%; }
+.pair .photo { background: #fff; }
+.pair .inside > a { display: block; padding-bottom: 0.5rem; text-decoration: none; }
+.pair h3 { padding-inline: 0.75rem; }
+.gap { align-self: center; padding: 0.75rem 0.75rem 0.75rem 0.5rem; }
+.gap strong { display: block; color: var(--red); font: 900 2.75rem/0.9 var(--tall); letter-spacing: -0.015em; }
+.gap span { display: block; padding-top: 0.375rem; font-weight: 700; }
+.ladder { grid-column: 1 / -1; padding-bottom: 0.5rem; }
+.ladder a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 0.75rem; min-height: 2.75rem; padding: 0.4rem 0.75rem; text-decoration: none; }
+.ladder .shop { font-weight: 600; }
+.ladder strong { font-weight: 800; font-size: 1.125rem; white-space: nowrap; }
+.ladder .best strong { color: var(--red); }
+.ladder .fits { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.3; }
+.ladder .fits b, li > .fits b { color: #fff; background: var(--ink); padding-inline: 0.25rem; font-weight: 700; }
+.ladder .out :is(.shop, strong) { color: var(--soft); font-weight: 400; }
+.ladder a:focus-visible { outline-offset: -3px; }
+@container (min-width: 25rem) {
+  .inside { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+  .inside > a { grid-row: 1 / 3; }
+  .gap { align-self: start; padding: 0.875rem 0.75rem 0.5rem; }
+  .ladder { grid-column: 2; }
+}
+
+/* Açılış: tek ayakkabı ve onu satan mağazalar */
+#same:not([hidden]) { display: grid; container-type: inline-size; margin: 1rem var(--edge) 0; background: #fff; }
+.stand img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.say { display: flex; flex-direction: column; padding: 0 0 1.25rem; }
+.say > :not(.ladder) { margin-inline: 0.75rem; }
+#same h1 { padding: 1rem 0.75rem 0.75rem; font: 900 18.5cqi/0.88 var(--tall); letter-spacing: -0.02em; }
+#same h1 span { display: block; color: var(--red); }
+.say p { padding: 0.75rem 0 0.5rem; font-size: 1.0625rem; }
+.say button { align-self: start; min-height: 3.25rem; margin-top: 0.75rem; padding: 0 1.5rem; background: var(--ink); color: #fff; font-size: 1.0625rem; font-weight: 700; }
+
+/* Numaran: ana sayfada duvar yazısı, listede tek sıra */
+#fit { padding: 0.25rem var(--edge) 0; }
+#fit h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#numbers { display: flex; align-items: baseline; gap: 0.25rem; overflow-x: auto; margin-inline: calc(-1 * var(--edge) - 0.375rem); padding-inline: var(--edge); scrollbar-width: none; }
+#numbers button { flex: none; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.375rem; font: 900 1.75rem/1 var(--tall); }
+#numbers .half { font-size: 1.25rem; color: var(--soft); }
+#numbers [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.home #fit { padding-top: 5rem; }
+.home #fit h2 { position: static; width: auto; height: auto; clip-path: none; padding-bottom: 0.75rem; font-size: 1.0625rem; font-weight: 700; }
+.home #numbers { flex-wrap: wrap; overflow: visible; }
+.home #numbers button { font-size: clamp(3.5rem, 8.6vw, 7.75rem); line-height: 0.95; letter-spacing: -0.015em; }
+.home #numbers .half { font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
 
 @media (min-width: 40rem) {
-  :root { --bar: 3.75rem; }
-  header { grid-template-columns: auto auto 1fr minmax(0, 24rem); column-gap: 2.25rem; }
-  #who { grid-area: 1 / 2; }
-  #views { grid-area: 1 / 3; justify-self: start; }
-  search { grid-area: 1 / 4; }
   #outfit { --w: min(34vw, 18rem); }
   #pieces { justify-content: center; column-gap: 3rem; }
   .sort { font-size: 1rem; }
   .row { grid-auto-columns: clamp(12rem, 21vw, 20rem); gap: 1rem; }
   #list { grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 2.75rem 1rem; }
   .shelf-head { flex-wrap: nowrap; }
+  [data-who="ayakkabi"] {
+    & #list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    & .row { grid-auto-columns: clamp(12.5rem, 16vw, 16rem); }
+    & .zone { font-size: clamp(2.5rem, 6.9vw, 3.25rem); }
+  }
+}
+
+@media (min-width: 54rem) {
+  :root { --bar: 3.75rem; }
+  header { grid-template-columns: auto auto 1fr minmax(0, 24rem); column-gap: 2.25rem; }
+  #who { grid-area: 1 / 2; }
+  #views { grid-area: 1 / 3; justify-self: start; }
+  search { grid-area: 1 / 4; }
+}
+@media (min-width: 82rem) {
+  [data-who="ayakkabi"] #list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
 @media (min-width: 60rem) {
@@ -262,6 +314,16 @@ details[open] summary::after { transform: rotate(225deg); }
   .piece:is([data-zone="Baş"], [data-zone="Üst"], [data-zone="Alt"], [data-zone="Ayak"]) figcaption { position: absolute; inset: 0 auto 0 100%; flex-direction: column; align-items: start; gap: 0; }
   .piece:is([data-zone="Baş"], [data-zone="Üst"], [data-zone="Alt"], [data-zone="Ayak"]) button { margin: 0 0 0 -0.75rem; }
   .shelf-head h2 { flex: 1; }
+  [data-who="ayakkabi"] {
+    & #body > ul { grid-template-columns: repeat(5, auto) 1fr; }
+    &.home #body > ul { grid-template-columns: auto; align-content: space-evenly; }
+    &.home .zone { font-size: min(calc(var(--stage) / 5.2), 10.5vw); }
+  }
+  #same { grid-template: auto 1fr / minmax(0, 1.5fr) minmax(15.5rem, 1fr); align-self: start; margin: 0.5rem var(--edge) 1.5rem; }
+  #same h1 { grid-column: 1 / -1; padding: 1.5rem 1.5rem 1rem; }
+  .stand { align-self: end; }
+  .stand img { aspect-ratio: 1; }
+  .say { justify-content: end; padding: 0 0.75rem 1.5rem; }
 
   dialog { width: 27rem; height: 100dvh; max-height: none; margin: 0 0 0 auto; }
 }
@@ -276,8 +338,9 @@ details[open] summary::after { transform: rotate(225deg); }
 
 @media (hover: hover) {
   .zone:hover, #brands button:hover { color: var(--red); }
-  #offers-list a:hover { background: var(--floor); }
-  :is(#shuffle, #open, #close, #more):hover { background: #3a3f43; }
+  .ladder a:hover { background: var(--floor); }
+  #numbers button:not([aria-pressed="true"]):hover { color: var(--red); }
+  :is(#shuffle, .say button, #open, #close, #more):hover { background: #3a3f43; }
   .piece button:hover { background: var(--floor-2); }
   .grid button:not([aria-pressed="true"]):hover { background: var(--floor-2); }
   #offs button:not([aria-pressed="true"]):hover { background: rgb(255 255 255 / 0.18); }

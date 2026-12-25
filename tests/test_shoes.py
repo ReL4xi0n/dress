@@ -49,7 +49,7 @@ def test_offers_of_one_shoe_become_one_product_cheapest_first():
                        row("sneakerlife", "AİR JORDAN 4 BLACK CAT", 330000)])
     assert [(c["shop"], c["price"], c["url"]) for c in p["colors"]] == [
         ("lntstep", 310000, "https://lntstep/1"), ("sneakerlife", 330000, "https://sneakerlife/1"), ("lodblan", 340000, "https://lodblan/1")]
-    assert (p["brand"], p["name"], p["replica"]) == ("lntstep", "Nike Air Jordan 4 Retro Black Cat", True)
+    assert (p["brand"], p["name"], p["category"]) == ("lntstep", "Nike Air Jordan 4 Retro Black Cat", "Jordan 4")
     assert p["id"].startswith("ayakkabi:") and {c["group"] for c in p["colors"]} == {"Siyah"}
 
 
@@ -79,10 +79,10 @@ def test_id_does_not_depend_on_which_shops_answered():
     assert shoes.group([a, b])[0]["id"] == shoes.group([b])[0]["id"]
 
 
-def test_unnamed_shoe_stays_alone_but_is_still_replica():
+def test_unnamed_shoe_stays_alone():
     r = [row("bythreestars", "Hermes Paris “Men” Premium", n=n) for n in (1, 2)]
-    assert [(p["id"], p["replica"], p["colors"][0]["shop"]) for p in shoes.group(r)] == [
-        ("bythreestars:1", True, "bythreestars"), ("bythreestars:2", True, "bythreestars")]
+    assert [(p["id"], p["colors"][0]["shop"]) for p in shoes.group(r)] == [
+        ("bythreestars:1", "bythreestars"), ("bythreestars:2", "bythreestars")]
 
 
 def test_colors_of_one_product_are_separate_shoes():
@@ -96,15 +96,31 @@ def test_new_only_when_new_everywhere_and_first_day_is_the_oldest():
     assert (p["new"], p["first_seen"]) == (False, "2026-12-01")
 
 
-@pytest.mark.parametrize("sizes,want", [
-    (("36", "37", "40"), "kadin"), (("40", "44.5"), "erkek"), (("36", "45"), "unisex"), (("40",), "unisex"), ((), "unisex")])
-def test_gender_comes_from_sizes(sizes, want):
-    assert shoes.group([row("lodblan", "Dunk Low “Panda”", sizes=sizes)])[0]["gender"] == want
+@pytest.mark.parametrize("name,want", [
+    ("Nike Dunk Low Panda", ("Nike", "Dunk")), ("SB Dunk Low x Jordan 4", ("Jordan", "Jordan 4")),
+    ("Travis Scott x Air Jordan 1 Low OG Mocha", ("Jordan", "Jordan 1 Low")), ("Nike AJ4 Black Cat", ("Jordan", "Jordan 4")),
+    ("NB 9060 Sea Salt", ("New Balance", "9060")), ("Samba OG White", ("Adidas", "Samba")), ("Superstar Core Black", ("Adidas", "Superstar")),
+    ("G.Goose Superstar White", ("Diğer", "Golden Goose")), ("U.G Classic Clear Mini", ("Diğer", "UGG")), ("Camper Pelotas", ("Diğer", "Öbür markalar")),
+    ("Air Max Plus Black", ("Nike", "Air Max Plus")), ("Nike Pegasus 41", ("Nike", "Diğer Nike")),
+    ("Air Jordan 1 Smoke Grey Low", ("Jordan", "Jordan 1 Low")), ("Air Jordan I Low Travis Scott", ("Jordan", "Jordan 1 Low")),
+    ("Nike Air Jordan Retro 4 Navy", ("Jordan", "Jordan 4")), ("Air Jordan 11 Cool Grey", ("Jordan", "Diğer Jordan"))])
+def test_family(name, want):
+    assert shoes.family(name) == want
 
 
-def test_gender_without_sizes_comes_from_the_name():
-    assert [shoes.group([row("bythreestars", n, sizes=())])[0]["gender"] for n in ("Hermes Paris “Men” Premium", "Mcqueen “Woman” White")] == ["erkek", "kadin"]
-    assert shoes.group([row("bythreestars", "YSL Topuklu", sizes=(), category="Topuklu")])[0]["gender"] == "kadin"
+def test_zones_list_only_what_is_there():
+    assert shoes.zones({"Dunk", "UGG", "Air Force 1"}) == {
+        "Nike": ["Dunk", "Air Force 1"], "Jordan": [], "Adidas": [], "New Balance": [], "Diğer": ["UGG"]}
+
+
+def test_model_names_are_unique():
+    labels = [label for _, label, _ in shoes.FAMILIES]
+    assert len(labels) == len(set(labels))
+
+
+def test_same_name_but_another_shoe_stays_apart():
+    rows = [row("lntstep", "Nike Blazer Mid 77 Vintage"), row("lodblan", "Nike Blazer Mid 77 Vintage"), row("bythreestars", "Blazer Mid 77 Vintage")]
+    assert sorted(len(p["colors"]) for p in shoes.group(rows)) == [1, 2]
 
 
 def test_only_shoes_are_kept():

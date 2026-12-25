@@ -54,7 +54,7 @@ categories = [
   "pantolon", "esofman-alti", "sort---bermuda", "corap", "bere", "sapka",
 ]
 
-# Replika ayakkabıcı, bkz. bot/shoes.py
+# Ayakkabıcı, bkz. bot/shoes.py
 [sneakerlife]
 base = "https://sneakerlifetr.com"
 scale = "eu"

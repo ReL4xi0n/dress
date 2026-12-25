@@ -1,17 +1,18 @@
 # Baştan ayağa
 
-Yirmi mağazanın erkek ve kadın ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
+Yirmi bir mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
 
 **Site:** https://rel4xi0n.github.io/dress/
 
-Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline.
+Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul.
 
-Replika ayakkabıcılar: LNT Step, Lod Blan, Sneaker Life, Three Stars. Ayakkabıları sitede "replika" diye işaretlidir.
+Ayakkabıcılar: LNT Step, Lod Blan, Sneaker Life, Three Stars.
 
 ## Neler yapar
 
 - **Erkek ve kadın:** iki ayrı bölüm, site erkekle açılır. İki bölümde de satılan ürün ikisinde de görünür. Bölüm değişince öteki bölümde de geçerli olan filtreler kalır.
-- **Fiyat karşılaştırma:** aynı replika ayakkabı kaç mağazada olursa olsun tek karttır. Kartta en ucuz fiyat, açılan panelde bütün mağazaların fiyatı, stoktaki numaraları ve bağlantısı durur.
+- **Ayakkabı:** yalnızca dört ayakkabıcının olduğu üçüncü bölüm. Marka ve modele göre gezilir (Nike → Dunk), numaralar sayfanın üstünde durur. Giyim mağazalarının ayakkabıları Erkek ve Kadın bölümünde kalır.
+- **Fiyat karşılaştırma:** aynı ayakkabı kaç mağazada olursa olsun tek karttır. Birden çok mağazada olanın kartı beyaz ve iki kat geniştir: aradaki fark kırmızıyla yazar, altında her mağazanın fiyatı ve numaraları ucuzdan pahalıya dizilir. Satıra tıklayınca o mağaza açılır. "Birden çok mağazada" düğmesi yalnızca bunları gösterir, "Fiyat farkı" sıralaması en büyük farkı üste alır.
 - **Kombin:** ana sayfa her açılışta gerçek ürünlerden tepeden tırnağa bir kombin serer ve toplamını yazar. Parçalar tek tek ya da topluca değişir, kadın kombininde elbise üstün ve altın yerini tutabilir. Yalnızca düz beyaz fonda çekilmiş fotoğrafları olan Zara, Bershka ve Pull&Bear parçaları kullanılır.
 - **Baştan ayağa gezinme:** Baş, Üst, Dış, Alt, Ayak, Yanına. Her mağazanın kendi kategorileri bu düzene çevrilir.
 - **Yeni:** mağazanın yeni diye sunduğu ürünler ve listeye son iki haftada eklenenler.
@@ -29,9 +30,12 @@ flowchart LR
   B --> C[bot/classify.py<br>kategori, cinsiyet, renk, beden]
   C --> D[bot/merge.py<br>dünkü kayıtla birleştirme]
   D --> G[products.json<br>tam kayıt, yarın yeniden okunur]
+  D --> E[erkek.json ve kadin.json]
   D --> H[bot/shoes.py<br>aynı ayakkabıları birleştirme]
-  H --> E[erkek.json ve kadin.json]
+  H --> I[ayakkabi.json]
+  L[data/elle<br>elle alınan listeler] --> D
   E --> F[GitHub Pages]
+  I --> F
 ```
 
 GitHub Actions her gün 06.17'de (Türkiye) mağazaları ayrı işlerde okur, birleştirir ve yayınlar. Bir mağaza okunamazsa diğerleri yine yayınlanır, okunamayanın son sağlam listesi tarihiyle kalır.
@@ -40,7 +44,8 @@ GitHub Actions her gün 06.17'de (Türkiye) mağazaları ayrı işlerde okur, bi
 |---|---|
 | `bot/` | Okuyucular, sınıflandırma, birleştirme (Python) |
 | `bot/categories.toml` | Kategori ve renk kuralları, elle düzenlenir |
-| `bot/shoes.toml` | Ayakkabı modelleri ve yazım birlikleri, elle düzenlenir |
+| `bot/shoes.toml` | Ayakkabı modelleri, sitedeki model ağacı ve yazım birlikleri, elle düzenlenir |
+| `data/elle/` | Günlük taramada alınamayan mağazaların tarihli listeleri |
 | `site/` | Sayfanın kendisi: düz HTML, CSS ve JavaScript, derleme adımı yok |
 | `tests/`, `site/*.test.js` | Kaydedilmiş küçük örneklerle testler |
 | `docs/superpowers/` | Tasarım kararları ve plan |
@@ -63,7 +68,7 @@ Her mağaza ürünlerini başka adlarla ayırır: birinde "Dış Giyim", ötekin
 | Ayak | Sneaker; Bot ve çizme; Topuklu; Klasik, loafer ve babet; Terlik ve sandalet |
 | Yanına | Çanta; Cüzdan; Kemer; Takı; Atkı ve eldiven; Kravat; İç giyim; Çorap; Parfüm; Takım; Diğer |
 
-**Cinsiyet:** ürün hangi bölümün listesinde görüldüyse odur, iki listede de görüldüyse unisex. Adında "erkek", "kadın" ya da "unisex" yazıyorsa ad geçerlidir. Replika ayakkabılarda stoktaki numaralara bakılır: hepsi 40 ve altıysa kadın, 40 ve üstüyse erkek, değilse ya da yalnızca 40 kaldıysa unisex.
+**Cinsiyet:** ürün hangi bölümün listesinde görüldüyse odur, iki listede de görüldüyse unisex. Adında "erkek", "kadın" ya da "unisex" yazıyorsa ad geçerlidir. Ayakkabı bölümünde cinsiyet ayrımı yoktur, numara seçilir.
 
 ## Aynı ayakkabı nasıl tek ürün olur
 
@@ -78,6 +83,7 @@ Dört mağaza aynı ayakkabıya ayrı ad verir: "Air Jordan 4 Retro “Black Cat
 
 Kural bilerek katıdır: **emin olunamayan ayakkabı birleştirilmez.** Rengi yazmayan "Birkenstock Arizona Terlik" ya da yılı farklı iki "Valentine's Day" ayrı kalır, çünkü yanlış birleştirme yanlış fiyat gösterir. Karşılığında bazı aynı ayakkabılar da ayrı kalabilir. Eksik bir model ya da yazım `bot/shoes.toml` dosyasına eklenir.
 
+- Adı aynı olduğu halde kendisi başka olan ayakkabılar `[apart]` listesinde ayrı tutulur. Bunlar 25 Aralık 2026'da eşleşen 444 ayakkabının fotoğraflarına tek tek bakılarak bulundu.
 - Bir mağaza aynı ayakkabıyı iki kez koymuşsa ucuz olanı kalır.
 - Bu mağazaların çanta, gözlük, parfüm ve giyim ürünleri alınmaz. LNT Step ve Sneaker Life'ta ayakkabı sayılmak için ayakkabı numarası gerekir.
 - Üstü çizili eski fiyatları gösterilmez: neredeyse bütün ürünleri her gün "indirimli" olduğu için İndirim bölümünü doldururlardı.
@@ -88,7 +94,8 @@ Kural bilerek katıdır: **emin olunamayan ayakkabı birleştirilmez.** Rengi ya
 
 ```
 uv run python -m bot scrape zara --out out      # tek mağaza, out/zara.json yazar
-uv run python -m bot merge --new out            # site/data içine üç dosya yazar
+uv run python -m bot save lodblan               # Shopier mağazasının listesini data/elle içine yazar
+uv run python -m bot merge --new out            # site/data içine dört dosya yazar
 python -m http.server -d site 8000              # http://localhost:8000
 ```
 
@@ -112,13 +119,14 @@ node --test "site/*.test.js"
 | Aksesuarix | `aksesuarix.py` | Ürün kartındaki "Yeni" işareti | Beden bilgisi yok, tarama iki bölümle bir saate yaklaşır |
 | Hafka | `ticimax.py` | Mağazanın en son eklediği 30 ürün | |
 | Mattwear, Flawwear, Slatra | `ticimax.py` | Mağazanın en son eklediği 30 ürün | Bedenler için her ürünün sayfası açılır, Slatra yaklaşık yarım saat sürer |
-| Junior Crime, LNT Step | `shopify.py` | Yayın tarihi, son 30 gün | |
+| Junior Crime, LNT Step, Oath İstanbul | `shopify.py` | Yayın tarihi, son 30 gün | |
 | Soldoutclo | `tsoft.py` | Mağazanın en son eklediği 30 ürün | Hazır kombinler listeye girmez |
-| Lod Blan, Three Stars | `shopier.py` | Ürünün "yeni" etiketi | Shopier sık istekte 403 verir, bot 6 saniyede bir sorar ve 403 gelirse zorlamaz |
+| Lod Blan, Three Stars | `shopier.py` | Ürünün "yeni" etiketi | Shopier otomatik isteği reddediyor (403), bot zorlamaz. Listeleri `data/elle/` klasöründen gelir, numaraları bilinmez |
 
 - Aksesuarix'in `robots.txt` dosyası istekler arasında 30 saniye istiyor, bot buna uyar. Bedenler yalnızca tek tek ürün sayfalarında olduğu için alınmaz. Hazır kombinler ve ev eşyaları listeye girmez.
-- Bazı mağazalar yurt dışından gelene fiyatı döviz gösterir, GitHub'ın sunucuları da yurt dışındadır. Aksesuarix, Junior Crime, Soldoutclo ve Ticimax okuyucuları para biriminin TL olduğunu doğrular, değilse durur.
+- Bazı mağazalar yurt dışından gelene fiyatı döviz gösterir, GitHub'ın sunucuları da yurt dışındadır. Aksesuarix, Shopify, Soldoutclo ve Ticimax okuyucuları para biriminin TL olduğunu doğrular, değilse durur.
 - Beden filtresi seçiliyken bedeni bilinmeyen ürünler gizlenir, sayfa bunu yazar ve geri getirme düğmesi koyar.
+- Lod Blan ve Three Stars günlük taramada yoktur. Sayfa listelerinin tarihini yazar. Yenilemek için `uv run python -m bot save lodblan` (ve `bythreestars`) çalıştırılıp `data/elle/` gönderilir; Shopier o sırada da reddederse eski liste kalır.
 - Fiyat ve stok günde bir kez okunur. Satın almadan önce mağazanın sayfasına bak.
 
 ## Bir şey ters giderse
@@ -131,6 +139,7 @@ node --test "site/*.test.js"
 
 - **ikas altyapılı mağaza:** `bot/brands/ikas.toml` dosyasına adresini, beden ölçeğini, erkek ve kadın kategorilerini ve varsa yeni gelenler kategorisini ekle.
 - **Ticimax altyapılı mağaza:** `bot/brands/ticimax.toml` dosyasına adresini, erkek ve varsa kadın (`women`) kategorilerini ekle. Listede beden gelmiyorsa `pages = true` yaz.
+- **Shopify altyapılı mağaza:** `bot/brands/shopify.py` içindeki `SHOPS` listesine adresini ekle.
 - **Başka altyapı:** `bot/brands/` içine `scrape(client)` fonksiyonu olan bir dosya yaz. Önce sitenin `robots.txt` dosyasına bak, bekleme süresi istiyorsa `Client(delay=...)` ile ver.
 - Hepsinde mağazayı `bot/brands/__init__.py` ve `bot/merge.py` içindeki listelere, `daily.yml` içindeki matrise ve `accept` seçeneklerine ekle.
 
@@ -140,12 +149,13 @@ Bu proje Claude Code ile yazıldı. Skill, yapay zekâya bir işin nasıl yapıl
 
 | Skill | Nerede kullanıldı |
 |---|---|
-| `superpowers:brainstorming` | Kadın bölümünün, kategorilerin ve ayakkabı eşleştirmenin tasarımı: seçenekler, kararlar, hedef olmayanlar. Sonuç `docs/superpowers/specs/` içinde |
+| `superpowers:brainstorming` | Kadın ve Ayakkabı bölümlerinin, kategorilerin ve ayakkabı eşleştirmenin tasarımı: seçenekler, kararlar, hedef olmayanlar. Sonuç `docs/superpowers/specs/` içinde |
 | `superpowers:writing-plans` | Tasarımın sırayla yapılacak işlere bölünmesi. Sonuç `docs/superpowers/plans/` içinde |
-| `frontend-design`, `design-taste-frontend` | Sitenin görsel yönü: gri stüdyo zemini, dar ve iri yazı, ana sayfada serilen kombin |
+| `superpowers:test-driven-development`, `superpowers:requesting-code-review` | Kuralların önce testle yazılması, biten işin ayrı bir gözle incelenmesi |
+| `frontend-design`, `taste-skill` (design-taste-frontend) | Sitenin görsel yönü: gri stüdyo zemini, dar ve iri yazı, ana sayfada serilen kombin, beyaz karşılaştırma kartı |
 | `impeccable` | Arayüzün gözden geçirilmesi: hiyerarşi, boşluklar, telefon düzeni |
 | `ui-ux-pro-max` | Kullanım kuralları: klavye, dokunma alanı, yapışkan başlık |
-| `modern-web-guidance` | Tarayıcı özellikleri: seçili bölümün `aria-current` ile gösterilmesi, panellerin yerleşik `<dialog>` ile kurulması ve dışarı tıklayınca kapanması |
+| `modern-web-guidance` | Tarayıcı özellikleri: seçili bölümün `aria-current` ile gösterilmesi, panellerin yerleşik `<dialog>` ile kurulması ve dışarı tıklayınca kapanması, karşılaştırma kartının ekrana değil kendi genişliğine göre dizilmesi |
 
 ## Kullanılan projeler
 

@@ -5,7 +5,7 @@ import urllib.error
 import pytest
 
 from bot import __main__ as cli
-from bot.merge import merge, read_old, section
+from bot.merge import merge, read_old, section, shoe_section
 
 TODAY = "2026-12-25"
 
@@ -87,7 +87,7 @@ def test_merge_command_writes_files(tmp_path):
     new = tmp_path / "new"
     new.mkdir()
     (new / "zara.json").write_text(json.dumps([product("zara", 1), product("zara", 2, category="Diğer")]), "utf-8")
-    cli.main(["merge", "--new", str(new), "--out", str(tmp_path / "data"), "--summary", str(tmp_path / "s.json")])
+    cli.main(["merge", "--new", str(new), "--out", str(tmp_path / "data"), "--summary", str(tmp_path / "s.json"), "--by-hand", str(tmp_path / "yok")])
     data = json.loads((tmp_path / "data/products.json").read_text("utf-8"))
     summary = json.loads((tmp_path / "s.json").read_text("utf-8"))
     assert len(data["products"]) == 2 and data["generated"].startswith("20")
@@ -158,13 +158,29 @@ def test_section_lists_its_own_stores_and_the_ones_that_never_arrived():
     assert "void" in women and "thedad" not in women and "zara" in women
 
 
-def test_same_shoe_is_one_product_in_section_but_raw_in_record():
+def test_shoe_shops_have_their_own_section():
     shoe = lambda shop, name: {**product(shop, 1, category="Sneaker"), "name": name, "gender": "unisex"}
     data = merge({"lodblan": [shoe("lodblan", "Air Jordan 4 Black Cat")], "lntstep": [shoe("lntstep", "Nike Air Jordan 4 Retro Black Cat")]}, None, TODAY)
     assert len(data["products"]) == 2
-    [p] = section(data, "erkek")["products"]
+    [p] = shoe_section(data)["products"]
     assert {c["shop"] for c in p["colors"]} == {"lodblan", "lntstep"}
-    assert {"lodblan", "lntstep"} <= {b["id"] for b in section(data, "erkek")["brands"]}
+    assert shoe_section(data)["zones"]["Jordan"] == ["Jordan 4"]
+    assert {b["id"] for b in shoe_section(data)["brands"]} == {"lntstep", "lodblan", "sneakerlife", "bythreestars"}
+    for who in ("erkek", "kadin"):
+        assert section(data, who)["products"] == [] and "lodblan" not in {b["id"] for b in section(data, who)["brands"]}
+
+
+def test_list_saved_by_hand_shows_its_own_date():
+    by_hand = {"lodblan": {"date": "2026-12-20", "products": many("lodblan", 3)}}
+    r = merge({}, None, TODAY, saved=by_hand)
+    row = brand_row(r, "lodblan")
+    assert (row["count"], row["updated"], row["stale"]) == (3, "2026-12-20", True) and not any(p["new"] for p in r["products"])
+    # yayındaki veri daha yeniyse elle alınan liste onu ezmez
+    newer = {"brands": [{**row, "updated": "2026-12-22"}], "products": r["products"][:1]}
+    assert brand_row(merge({}, newer, TODAY, saved=by_hand), "lodblan")["count"] == 1
+    # elle alınan daha yeni liste küçülmüş olsa da geçer
+    fewer = {"lodblan": {"date": "2026-12-23", "products": many("lodblan", 1)}}
+    assert brand_row(merge({}, r, TODAY, saved=fewer), "lodblan")["count"] == 1
 
 
 def test_first_run_with_women_does_not_mark_everything_new():
