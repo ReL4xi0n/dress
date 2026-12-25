@@ -5,7 +5,8 @@ import urllib.request
 
 BRAND_NAMES = {"zara": "Zara", "bershka": "Bershka", "pullandbear": "Pull&Bear", "hm": "H&M",
                "void": "VOID", "thedad": "The Dad", "hypetr": "Hypetr",
-               "aksesuarix": "Aksesuarix"}
+               "aksesuarix": "Aksesuarix", "mattwear": "Mattwear", "hafka": "Hafka", "flawwear": "Flawwear",
+               "slatra": "Slatra", "juniorcrime": "Junior Crime", "soldoutclo": "Soldoutclo"}
 NEW_DAYS = 14
 
 
