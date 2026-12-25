@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-25T13:00:42+03:00",
+ "generated": "2026-12-25T13:31:56+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1088,
+   "count": 1087,
    "since": "2026-12-25"
   },
   {
@@ -22,7 +22,7 @@
    "name": "Pull&Bear",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1292,
+   "count": 1293,
    "since": "2026-12-25"
   },
   {
@@ -30,7 +30,7 @@
    "name": "H&M",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1409,
+   "count": 1404,
    "since": "2026-12-25"
   },
   {
@@ -63,6 +63,54 @@
    "updated": "2026-12-25",
    "stale": false,
    "count": 1559,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "mattwear",
+   "name": "Mattwear",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 161,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "hafka",
+   "name": "Hafka",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 1702,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "flawwear",
+   "name": "Flawwear",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 613,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "slatra",
+   "name": "Slatra",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 388,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "juniorcrime",
+   "name": "Junior Crime",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 220,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "soldoutclo",
+   "name": "Soldoutclo",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 252,
    "since": "2026-12-25"
   }
  ],
@@ -115,6 +163,10 @@
   "aksesuarix: Off Street Style Maske FT1481SY",
   "aksesuarix: Lil Peep Maske PG1119SY",
   "aksesuarix: Lee Sin Silikon Anahtarlık FT2452KS",
-  "aksesuarix: Eru X Aksesuarix"
+  "aksesuarix: Eru X Aksesuarix",
+  "flawwear: Keten Karışımlı Yazlık Haki Takım",
+  "flawwear: Keten Karışımlı Yazlık Koyu Haki Takım",
+  "flawwear: Keten Karışımlı Yazlık Lacivert Takım",
+  "flawwear: Basic Bebek Mavisi Keten Takım"
  ]
 }
