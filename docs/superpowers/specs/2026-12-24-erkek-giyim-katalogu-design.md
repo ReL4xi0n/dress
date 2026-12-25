@@ -6,7 +6,7 @@ Tarih: 24 Aralık 2026. "(Benim kararım)" yazan yerler kullanıcının söyleme
 
 Kullanıcı, seçtiği markaların erkek ürünlerini tek yerde görüp filtrelemek istiyor. Sistem kendisi için. Beğendiği ürüne tıklayıp markanın sitesine gidecek.
 
-> **25 Aralık 2026 eki:** Sekizinci marka Aksesuarix (`bot/brands/aksesuarix.py`), Yeni ve İndirim bölümleri eklendi. Güncel davranış README'de.
+> **25 Aralık 2026 eki:** Aksesuarix ve altı yeni mağaza (Ticimax, Shopify ve T-Soft okuyucuları), Yeni ve İndirim bölümleri, kombinli ana sayfa ve yeni görünüm eklendi. Güncel davranış README'de.
 
 ## Hedefler
 

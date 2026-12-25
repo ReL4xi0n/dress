@@ -188,3 +188,40 @@ export function suggest(products, s) {
   }
   return best;
 }
+
+// Ana sayfadaki kombin: gövdenin her bölgesinden bir parça.
+export const PIECES = {
+  "Baş": ["Şapka ve bere"],
+  "Üst": ["Tişört", "Polo", "Gömlek", "Sweatshirt", "Kazak ve hırka"],
+  "Dış": ["Ceket ve mont"],
+  "Alt": ["Pantolon", "Jean"],
+  "Ayak": ["Sneaker", "Bot", "Klasik ve loafer"],
+  "Yanına": ["Çanta"],
+};
+// Bu markaların bu adla biten fotoğrafları düz beyaz fonda ve aynı ölçekte: sayfanın zemininde fon görünmez.
+const PLAIN = { zara: /-[ef]1\.jpg/, bershka: /-s\.jpg/, pullandbear: /-C\.jpg/ };
+const SMALL = /cuzdan|kartlik|neseser|makyaj/; // "Çanta" sayılıyor ama kombinde çanta yerine geçmez
+const CALM = new Set(["Siyah", "Beyaz", "Gri", "Bej", "Kahverengi", "Lacivert", "Haki"]);
+
+export function pieces(products) {
+  const out = {};
+  for (const [zone, cats] of Object.entries(PIECES)) out[zone] = products.flatMap((product) =>
+    !cats.includes(product.category) || !PLAIN[product.brand] || SMALL.test(fold(product.name)) ? [] :
+      product.colors.filter((c) => c.in_stock && PLAIN[product.brand].test(c.image)).map((color) => ({ product, color })));
+  return out;
+}
+
+const calm = ({ product, color }) => CALM.has(color.group) || product.category === "Jean";
+
+// Bir kombinde en çok bir parça canlı renkte olur, gerisi birbirine uyar.
+export function choose(pool, worn, zone, random = Math.random) {
+  const others = Object.entries(worn).filter(([z, piece]) => z !== zone && piece).map(([, piece]) => piece);
+  const fits = (pool[zone] ?? []).filter((r) => r.product !== worn[zone]?.product && (others.every(calm) || calm(r)));
+  return fits[Math.floor(random() * fits.length)] ?? worn[zone] ?? null;
+}
+
+export function outfit(pool, random = Math.random) {
+  const worn = {};
+  for (const zone of Object.keys(PIECES)) worn[zone] = choose(pool, worn, zone, random);
+  return worn;
+}

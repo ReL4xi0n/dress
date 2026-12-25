@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BODY, EMPTY, apply, fold, fromQuery, mix, toQuery, sizeGroups, suggest, withCats, withView } from "./catalog.js";
+import { BODY, EMPTY, PIECES, apply, choose, fold, fromQuery, mix, outfit, pieces, sizeGroups, suggest, toQuery, withCats, withView } from "./catalog.js";
 
 const color = (group, sizes, extra = {}) => ({
   name: group, group, image: "", price: 100000, old_price: null,
@@ -183,4 +183,34 @@ test("raflarda markalar sırayla gelir", () => {
   const row = (brand, n) => ({ product: { brand, n } });
   const mixed = mix([row("a", 1), row("a", 2), row("b", 3), row("a", 4), row("b", 5)]);
   assert.deepEqual(mixed.map((r) => r.product.n), [1, 3, 2, 5, 4]);
+});
+
+const garment = (id, category, group, more = {}) => ({
+  id, brand: "zara", name: id, category, colors: [{ group, in_stock: true, price: 100, image: `https://x/${id}-f1.jpg?w=5` }], ...more,
+});
+const wardrobe = Object.values(PIECES).flatMap(([cat], i) => [garment(`a${i}`, cat, "Siyah"), garment(`b${i}`, cat, "Kırmızı")]);
+
+test("kombin: yalnızca düz fonlu, stoktaki parçalar", () => {
+  const bag = (id, more) => garment(id, "Çanta", "Siyah", more);
+  const pool = pieces([
+    bag("tamam"), bag("Deri cüzdan"), bag("model", { colors: [{ group: "Siyah", in_stock: true, image: "https://x/1-p.jpg" }] }),
+    bag("yok", { colors: [{ group: "Siyah", in_stock: false, image: "https://x/1-f1.jpg" }] }), bag("baska", { brand: "hm" }),
+  ]);
+  assert.deepEqual(pool["Yanına"].map((r) => r.product.id), ["tamam"]);
+});
+
+test("kombin: her bölgeden bir parça, en çok biri canlı renkte", () => {
+  const pool = pieces(wardrobe);
+  for (let i = 0; i < 50; i++) {
+    const worn = Object.values(outfit(pool));
+    assert.equal(worn.filter(Boolean).length, 6);
+    assert.ok(worn.filter((r) => r.color.group === "Kırmızı").length <= 1);
+  }
+});
+
+test("kombin: parça değişince aynısı gelmez, başka seçenek yoksa kalır", () => {
+  const pool = pieces(wardrobe), worn = outfit(pool, () => 0);
+  assert.notEqual(choose(pool, worn, "Alt", () => 0).product, worn["Alt"].product);
+  const only = { "Alt": [worn["Alt"]] };
+  assert.equal(choose(only, worn, "Alt"), worn["Alt"]);
 });
