@@ -11,7 +11,15 @@ export const BODY = {
 
 export const EMPTY = {
   brands: [], cats: [], sizes: [], colors: [], min: null, max: null, sale: false, nosize: false, q: "", sort: "yeni",
+  view: "", off: null, // view: "", "yeni" ya da "indirim". off: en az indirim yüzdesi
 };
+
+export const VIEWS = ["", "yeni", "indirim"];
+export const OFFS = [30, 50, 70];
+export const defaultSort = (view) => (view === "indirim" ? "indirim" : "yeni");
+
+// Bölüm değişince filtreler kalır, sıralama o bölümün kendi sıralamasına döner.
+export const withView = (s, view) => ({ ...s, view, off: null, sort: defaultSort(view) });
 
 export function fold(s) {
   return s.toLocaleLowerCase("tr").replaceAll("ı", "i").normalize("NFD").replace(/\p{M}/gu, "");
@@ -20,19 +28,25 @@ export function fold(s) {
 const SORTS = {
   artan: (a, b) => a.color.price - b.color.price,
   azalan: (a, b) => b.color.price - a.color.price,
-  indirim: (a, b) => discount(b.color) - discount(a.color),
+};
+
+// Eşit sıradakiler tek markayla başlamasın diye markalara sırayla dağıtılır.
+const RANKS = {
+  yeni: ({ product: p }) => `${p.first_seen}${p.new ? 1 : 0}`,
+  indirim: ({ color }) => percent(color),
 };
 
 // Arama kelimeleri. "&" silinir (h&m → hm), "t-shirt" tişört sayılır.
 const tokens = (text) =>
   fold(text).replaceAll("&", "").replace(/\bt[- ]?shirt/g, "tisort").split(/[^a-z0-9]+/).filter(Boolean);
 
-export const discount = (c) => (c.old_price ? 1 - c.price / c.old_price : 0);
+export const percent = (c) => (c.old_price ? Math.round((1 - c.price / c.old_price) * 100) : 0);
 
 const any = (list, value) => !list.length || list.includes(value);
 
 // Ürünün, seçimlerin hepsine birden uyan renkleri. skip: sayım için yok sayılan filtre.
 function matches(p, s, words, skip) {
+  if (s.view === "yeni" && !p.new) return [];
   if (skip !== "brands" && !any(s.brands, p.brand)) return [];
   if (skip !== "cats" && !any(s.cats, p.category)) return [];
   if (words.length) {
@@ -45,7 +59,8 @@ function matches(p, s, words, skip) {
     (skip === "colors" || any(s.colors, c.group)) &&
     (s.min == null || c.price >= s.min * 100) &&
     (s.max == null || c.price <= s.max * 100) &&
-    (!s.sale || c.old_price) &&
+    (!s.sale && s.view !== "indirim" || c.old_price) &&
+    (skip === "off" || s.off == null || percent(c) >= s.off) &&
     (skip === "sizes" || !s.sizes.length || (s.nosize && !c.sizes.length) ||
       c.sizes.some((z) => z.stock && s.sizes.includes(z.norm))));
 }
@@ -59,17 +74,18 @@ function tally(products, s, words, key, valuesOf) {
   return out;
 }
 
-// Aynı gün gelenler tek markayla başlamasın: her markadan sırayla bir ürün.
-function newest(items) {
+function spread(items, rankOf) {
   const turn = {};
   const keyed = items.map((r, i) => {
-    const k = `${r.product.first_seen}|${r.product.brand}`;
-    return { r, i, turn: (turn[k] = (turn[k] ?? 0) + 1) };
+    const rank = rankOf(r), k = `${rank}|${r.product.brand}`;
+    return { r, i, rank, turn: (turn[k] = (turn[k] ?? 0) + 1) };
   });
-  keyed.sort((a, b) =>
-    b.r.product.first_seen.localeCompare(a.r.product.first_seen) || a.turn - b.turn || a.i - b.i);
+  keyed.sort((a, b) => (a.rank < b.rank ? 1 : a.rank > b.rank ? -1 : a.turn - b.turn || a.i - b.i));
   return keyed.map((k) => k.r);
 }
+
+// Raflar için: her markadan sırayla bir ürün, marka içindeki sıra korunur.
+export const mix = (items) => spread(items, () => 0);
 
 export function apply(products, s) {
   const words = tokens(s.q);
@@ -79,12 +95,14 @@ export function apply(products, s) {
     const colors = matches(product, s, words);
     if (colors.length) {
       const rows = colors.map((color) => ({ product, color }));
-      items.push(SORTS[s.sort] ? rows.sort(SORTS[s.sort])[0] : rows[0]);
+      if (SORTS[s.sort]) rows.sort(SORTS[s.sort]);
+      else if (s.sort === "indirim") rows.sort((a, b) => percent(b.color) - percent(a.color));
+      items.push(rows[0]);
     }
     else if (s.sizes.length && matches(product, s, words, "sizes").some((c) => !c.sizes.length))
       hiddenNoSize[product.brand] = (hiddenNoSize[product.brand] ?? 0) + 1;
   }
-  items = SORTS[s.sort] ? items.sort(SORTS[s.sort]) : newest(items);
+  items = SORTS[s.sort] ? items.sort(SORTS[s.sort]) : spread(items, RANKS[s.sort]);
   const count = (key, valuesOf) => tally(products, s, words, key, valuesOf);
   return {
     items,
@@ -93,6 +111,7 @@ export function apply(products, s) {
       brands: count("brands", (p) => [p.brand]),
       cats: count("cats", (p) => [p.category]),
       colors: count("colors", (p, cs) => cs.map((c) => c.group)),
+      off: count("off", (p, cs) => OFFS.filter((n) => cs.some((c) => percent(c) >= n))),
       sizes: count("sizes", (p, cs) => cs.flatMap((c) => c.sizes.filter((z) => z.stock).map((z) => z.norm))),
     },
   };
@@ -102,13 +121,15 @@ const LISTS = { marka: "brands", kategori: "cats", beden: "sizes", renk: "colors
 
 export function toQuery(s) {
   const q = new URLSearchParams();
+  if (s.view) q.set("bolum", s.view);
   for (const [param, key] of Object.entries(LISTS)) for (const v of s[key]) q.append(param, v);
   if (s.min != null) q.set("enaz", s.min);
   if (s.max != null) q.set("encok", s.max);
   if (s.sale) q.set("indirim", "1");
+  if (s.off != null) q.set("oran", s.off);
   if (s.nosize) q.set("bedensiz", "1");
   if (s.q) q.set("ara", s.q);
-  if (s.sort !== EMPTY.sort) q.set("sirala", s.sort);
+  if (s.sort !== defaultSort(s.view)) q.set("sirala", s.sort);
   return q.size ? `?${q}` : "";
 }
 
@@ -116,16 +137,19 @@ export function fromQuery(search, known) {
   const q = new URLSearchParams(search);
   const number = (name) => (/^\d+$/.test(q.get(name) ?? "") ? Number(q.get(name)) : null);
   const s = { ...EMPTY };
+  const view = VIEWS.includes(q.get("bolum")) ? q.get("bolum") : "";
   for (const [param, key] of Object.entries(LISTS))
     s[key] = q.getAll(param).filter((v) => !known[key] || known[key].includes(v));
   return {
     ...s,
+    view,
+    off: OFFS.find((n) => n === number("oran")) ?? null,
     min: number("enaz"),
     max: number("encok"),
     sale: q.get("indirim") === "1",
     nosize: q.get("bedensiz") === "1",
     q: q.get("ara") ?? "",
-    sort: Object.hasOwn(SORTS, q.get("sirala") ?? "") ? q.get("sirala") : EMPTY.sort,
+    sort: ["yeni", "artan", "azalan", "indirim"].includes(q.get("sirala")) ? q.get("sirala") : defaultSort(view),
   };
 }
 
@@ -147,7 +171,7 @@ export function sizeGroups(counts) {
 
 // "price" iki alanı birden kapsar.
 export const without = (s, key) =>
-  key === "price" ? { ...s, min: null, max: null } : { ...s, [key]: EMPTY[key] };
+  key === "view" ? withView(s, "") : key === "price" ? { ...s, min: null, max: null } : { ...s, [key]: EMPTY[key] };
 
 // Kategori değişince beden seçimi, yeni kategoride de varsa kalır.
 export function withCats(products, s, cats) {
@@ -158,7 +182,7 @@ export function withCats(products, s, cats) {
 
 export function suggest(products, s) {
   let best = null;
-  for (const key of ["brands", "cats", "sizes", "colors", "price", "sale", "q"]) {
+  for (const key of ["brands", "cats", "sizes", "colors", "price", "sale", "off", "q", "view"]) {
     const count = apply(products, without(s, key)).items.length;
     if (count > (best?.count ?? 0)) best = { key, count };
   }

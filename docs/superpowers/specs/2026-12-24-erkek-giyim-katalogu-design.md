@@ -6,6 +6,8 @@ Tarih: 24 Aralık 2026. "(Benim kararım)" yazan yerler kullanıcının söyleme
 
 Kullanıcı, seçtiği markaların erkek ürünlerini tek yerde görüp filtrelemek istiyor. Sistem kendisi için. Beğendiği ürüne tıklayıp markanın sitesine gidecek.
 
+> **25 Aralık 2026 eki:** Sekizinci marka Aksesuarix (`bot/brands/aksesuarix.py`), Yeni ve İndirim bölümleri eklendi. Güncel davranış README'de.
+
 ## Hedefler
 
 - Yedi marka: Zara, Bershka, Pull&Bear, H&M (Türkiye siteleri), VOID (voidtr.com), The Dad (thedad.com.tr), Hypetr (hypetr.com).

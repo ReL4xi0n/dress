@@ -34,7 +34,8 @@ def ids(result):
 
 def test_first_run_without_old():
     r = merge({"zara": many("zara", 3)}, None, TODAY)
-    assert brand_row(r, "zara") == {"id": "zara", "name": "Zara", "updated": TODAY, "stale": False, "count": 3}
+    assert brand_row(r, "zara") == {"id": "zara", "name": "Zara", "updated": TODAY, "stale": False, "count": 3,
+                                     "since": TODAY}
     assert {p["first_seen"] for p in r["products"]} == {TODAY}
 
 
@@ -114,3 +115,28 @@ def test_nothing_is_written_when_no_brand_arrived(tmp_path):
     with pytest.raises(SystemExit) as e:
         cli.main(["merge", "--new", str(tmp_path / "yok"), "--out", str(tmp_path / "data"), "--summary", str(tmp_path / "s.json")])
     assert e.value.code == 1 and not list(tmp_path.iterdir())
+
+
+def test_new_is_brand_flag_or_seen_after_brand_joined():
+    start = merge({"zara": [{**product("zara", 1), "new": True}, product("zara", 2)]}, None, "2026-12-01")
+    assert [p["new"] for p in start["products"]] == [True, False]  # ilk günkü ürünlerin hepsi yeni sayılmaz
+    now = {"zara": many("zara", 4)}
+    later = merge(now, start, "2026-12-10")
+    assert [p["new"] for p in later["products"]] == [True, False, False, True]  # 0 ve 3 sonradan geldi
+    assert brand_row(later, "zara")["since"] == "2026-12-01"
+    assert not any(p["new"] for p in merge(now, later, "2026-12-25")["products"])
+
+
+def test_since_is_derived_from_data_without_it():
+    before = old("zara", 3)
+    for b in before["brands"]:
+        del b["since"]
+    r = merge({"zara": many("zara", 4)}, before, TODAY)
+    assert [p["new"] for p in r["products"]] == [False] * 3 + [True]
+
+
+def test_brand_that_failed_on_its_first_day_is_not_all_new():
+    failed = merge({"hm": many("hm", 1)}, None, "2026-12-24")
+    assert brand_row(failed, "zara")["since"] is None
+    r = merge({"zara": many("zara", 3)}, failed, TODAY)
+    assert not any(p["new"] for p in r["products"] if p["brand"] == "zara")

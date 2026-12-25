@@ -115,3 +115,12 @@ def test_config_has_no_women_slugs():
         assert shop["categories"]
         for slug in shop["categories"]:
             assert not fold(slug).startswith(("kadin", "etek", "crop"))
+
+
+def test_new_list_only_flags_known_products():
+    client = FakeClient({"triko": [], "yeni": []})
+    shop = {**SHOP, "categories": ["triko"]}
+    assert [p.new for p in ikas.scrape("thedad", client, shop)] == [False]
+    assert [p.new for p in ikas.scrape("thedad", client, {**shop, "new": "yeni"})] == [True]
+    assert client.queries[-1] == ("yeni", 1)  # tek sayfa yeter
+    assert ikas.scrape("thedad", client, {**shop, "categories": [], "new": "yeni"}) == []

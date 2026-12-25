@@ -1,9 +1,12 @@
 import json
+from datetime import date
 import urllib.error
 import urllib.request
 
 BRAND_NAMES = {"zara": "Zara", "bershka": "Bershka", "pullandbear": "Pull&Bear", "hm": "H&M",
-               "void": "VOID", "thedad": "The Dad", "hypetr": "Hypetr"}
+               "void": "VOID", "thedad": "The Dad", "hypetr": "Hypetr",
+               "aksesuarix": "Aksesuarix"}
+NEW_DAYS = 14
 
 
 def read_old(url, opener=urllib.request.urlopen):
@@ -17,6 +20,13 @@ def read_old(url, opener=urllib.request.urlopen):
         raise
 
 
+def is_new(product, since, today):
+    """Marka "yeni" diyorsa ya da biz son iki haftada ilk kez gördüysek. since: markanın siteye eklendiği gün."""
+    seen = product["first_seen"]
+    return bool(product.get("new")) or (
+        seen > since and (date.fromisoformat(today) - date.fromisoformat(seen)).days <= NEW_DAYS)
+
+
 def merge(new, old, today, accept=()):
     """accept: ürün sayısı yarıdan fazla düşse de yeni verisi alınacak markalar."""
     old = old or {"brands": [], "products": []}
@@ -28,7 +38,11 @@ def merge(new, old, today, accept=()):
         now = [p for p in new.get(brand, []) if any(c["in_stock"] for c in p["colors"])]
         fresh = bool(now) and (brand in accept or len(now) * 2 >= len(before))
         kept = [{**p, "first_seen": first_seen.get(p["id"], today)} for p in now] if fresh else before
+        since = (old_rows.get(brand) or {}).get("since") or min((p["first_seen"] for p in before), default=today if fresh else None)
+        if fresh:
+            kept = [{**p, "new": is_new(p, since, today)} for p in kept]
         updated = today if fresh else (old_rows.get(brand) or {}).get("updated")
-        brands.append({"id": brand, "name": name, "updated": updated, "stale": not fresh, "count": len(kept)})
+        brands.append({"id": brand, "name": name, "updated": updated, "stale": not fresh, "count": len(kept),
+                       "since": since})
         products += kept
     return {"brands": brands, "products": products}

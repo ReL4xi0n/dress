@@ -1,5 +1,5 @@
 from ..fetch import Client
-from . import hm, ikas, inditex, zara
+from . import aksesuarix, hm, ikas, inditex, zara
 
 BRANDS = {
     "zara": lambda: zara.scrape(Client()),
@@ -9,4 +9,5 @@ BRANDS = {
     "void": lambda: ikas.scrape("void", Client()),
     "thedad": lambda: ikas.scrape("thedad", Client()),
     "hypetr": lambda: ikas.scrape("hypetr", Client()),
+    "aksesuarix": lambda: aksesuarix.scrape(Client(delay=aksesuarix.DELAY)),
 }

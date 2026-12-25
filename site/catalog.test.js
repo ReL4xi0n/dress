@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BODY, EMPTY, apply, fold, fromQuery, toQuery, sizeGroups, suggest, withCats } from "./catalog.js";
+import { BODY, EMPTY, apply, fold, fromQuery, mix, toQuery, sizeGroups, suggest, withCats, withView } from "./catalog.js";
 
 const color = (group, sizes, extra = {}) => ({
   name: group, group, image: "", price: 100000, old_price: null,
@@ -150,4 +150,37 @@ test("kategori değişince o kategoride de olan beden kalır", () => {
   const s = { ...EMPTY, cats: ["Tişört"], sizes: ["L"] };
   assert.deepEqual(withCats(list, s, ["Tişört", "Gömlek"]), { ...s, cats: ["Tişört", "Gömlek"] });
   assert.deepEqual(withCats(list, s, ["Jean"]).sizes, []);
+});
+
+test("Yeni bölümü yalnızca yeni ürünleri, İndirim yalnızca indirimlileri gösterir", () => {
+  const color = (price, old_price) => ({ name: "Siyah", group: "Siyah", price, old_price, in_stock: true, sizes: [] });
+  const item = (id, brand, extra, c) => ({ id, brand, name: id, category: "Jean", first_seen: "2026-12-24", colors: [c], ...extra });
+  const list = [
+    item("a", "zara", { new: true }, color(100, null)),
+    item("b", "zara", {}, color(70, 100)),
+    item("c", "zara", {}, color(70, 100)),
+    item("d", "hm", {}, color(70, 100)),
+    item("e", "hm", {}, color(40, 100)),
+  ];
+  const ids = (s) => apply(list, s).items.map((i) => i.product.id);
+  assert.deepEqual(ids(withView(EMPTY, "yeni")), ["a"]);
+  const sale = withView(EMPTY, "indirim");
+  assert.deepEqual(ids(sale), ["e", "b", "d", "c"]); // eşit indirimde markalar sırayla
+  assert.deepEqual(ids({ ...sale, off: 50 }), ["e"]);
+  assert.deepEqual(apply(list, { ...sale, off: 50 }).counts.off, { 30: 4, 50: 1 });
+});
+
+test("bölüm adreste durur, filtreleri korur, sıralamayı kendine çeker", () => {
+  const s = withView({ ...EMPTY, brands: ["hm"], sort: "artan" }, "indirim");
+  assert.deepEqual([s.brands, s.sort], [["hm"], "indirim"]);
+  assert.equal(toQuery(s), "?bolum=indirim&marka=hm");
+  assert.deepEqual(fromQuery(toQuery({ ...s, off: 50 }), {}), { ...s, off: 50 });
+  assert.equal(fromQuery("?bolum=yok&oran=13", {}).view, "");
+  assert.equal(fromQuery("?oran=13", {}).off, null);
+});
+
+test("raflarda markalar sırayla gelir", () => {
+  const row = (brand, n) => ({ product: { brand, n } });
+  const mixed = mix([row("a", 1), row("a", 2), row("b", 3), row("a", 4), row("b", 5)]);
+  assert.deepEqual(mixed.map((r) => r.product.n), [1, 3, 2, 5, 4]);
 });

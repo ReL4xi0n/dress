@@ -1,5 +1,6 @@
 import copy
 import json
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -134,3 +135,9 @@ def test_scrape_writes_products(tmp_path, monkeypatch):
     cli.main(["scrape", "pullandbear", "--out", str(tmp_path)])
     data = json.loads((tmp_path / "pullandbear.json").read_text("utf-8"))
     assert data[0]["colors"][0]["sizes"][0] == {"name": "XS", "stock": True, "norm": "XS"}
+
+
+@pytest.mark.parametrize("days,new", [(0, True), (30, True), (31, False), (-3, False)])
+def test_new_comes_from_availability_date(days, new):
+    day = date.today() - timedelta(days=days)
+    assert inditex.parse("pullandbear", {**PUFFER, "availabilityDate": f"{day} 00:00:00"}).new is new

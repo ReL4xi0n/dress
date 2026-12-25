@@ -1,11 +1,12 @@
 import re
 
-from ..classify import category, color_group
+from ..classify import category, color_group, fold
 from ..model import Color, Product
 
 BASE = "https://www.zara.com/tr/tr"
 # Zara Home ve seyahat dallarının anahtarında HOMBRE geçmez. Kişiye özel liste girişsiz 500 döner.
 MEN = re.compile(r"HOMBRE(?!.*(GIFTCARD|PERSONALIZED))")
+NEW = re.compile(r"\byeni (urunler|gelenler)|\bthe new\b")
 
 
 def components(listing):
@@ -54,6 +55,7 @@ def scrape(client):
             p = parse(raw, node.get("name") or "")
             if p:
                 known = products.setdefault(p.id, p)
+                known.new = known.new or bool(NEW.search(fold(node.get("name") or "")))
                 have = {c.name for c in known.colors}
                 known.colors += [c for c in p.colors if c.name not in have]
         if not raws:

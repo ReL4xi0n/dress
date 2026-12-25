@@ -2,6 +2,7 @@
 import json
 import re
 import tomllib
+from itertools import islice
 from pathlib import Path
 
 from ..classify import best_source, category, color_group, fold, norm_size
@@ -12,6 +13,7 @@ SHOPS = tomllib.loads((HERE / "ikas.toml").read_text("utf-8"))
 QUERY = (HERE / "ikas.graphql").read_text("utf-8")
 API = "https://api.myikas.com/api/sf/graphql?op=searchProducts"
 PAGE = 100
+NEW_COUNT = 30
 
 
 def page_config(html):
@@ -72,12 +74,12 @@ def parse(brand, shop, merchant, raw, source=""):
                    cat, source, list(colors.values()))
 
 
-def rows(client, base, config):
+def rows(client, base, config, order=("MANUAL_SORT", "ASC")):
     page = 1
     while True:
         query = {"locale": "tr", "page": page, "perPage": PAGE, "filterList": [], "facetList": [],
                  "categoryIdList": [config["categoryId"]], "salesChannelId": config["salesChannelId"], "query": "",
-                 "order": [{"direction": "ASC", "type": "MANUAL_SORT"}], "showStockOption": "SHOW_OUT_OF_STOCK_AT_END"}
+                 "order": [{"direction": order[1], "type": order[0]}], "showStockOption": "SHOW_OUT_OF_STOCK_AT_END"}
         reply = client.json(API, json={"query": QUERY, "variables": {"input": query}},
                             headers={"x-api-key": config["apiKey"], "x-sfid": config["storefrontId"], "Origin": base})
         found = (reply.get("data") or {}).get("searchProducts")
@@ -101,5 +103,16 @@ def scrape(brand, client, shop=None):
             seen = names.setdefault(raw["id"], [])
             if config["name"] not in seen:
                 seen.append(config["name"])
-    products = (parse(brand, shop, merchant, raw, best_source(names[pid])) for pid, (merchant, raw) in raws.items())
-    return [p for p in products if p]
+    # Mağazalar neredeyse her şeyi "yeni" listesinde tutuyor (VOID'de 400 ürünün 393'ü) ve createdAt boş geliyor,
+    # o yüzden en son eklenenler alınır. Liste yalnızca işaretler, ürün eklemez: içinde kadın ürünleri de var.
+    new = set()
+    if slug := shop.get("new"):
+        config = page_config(client.text(f"{shop['base']}/{slug}", must_contain='"apiKey"'))
+        latest = islice(rows(client, shop["base"], config, ("CREATED_AT", "DESC")), PAGE)
+        new = set(list(dict.fromkeys(raw["id"] for raw in latest))[:NEW_COUNT])
+    products = []
+    for pid, (merchant, raw) in raws.items():
+        if p := parse(brand, shop, merchant, raw, best_source(names[pid])):
+            p.new = pid in new
+            products.append(p)
+    return products

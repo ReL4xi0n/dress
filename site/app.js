@@ -1,6 +1,7 @@
-import { BODY, EMPTY, apply, discount, fromQuery, sizeGroups, suggest, toQuery, withCats, without } from "./catalog.js";
+import { BODY, EMPTY, OFFS, apply, defaultSort, fromQuery, mix, percent, sizeGroups, suggest, toQuery, withCats, withView, without } from "./catalog.js";
 
 const STEP = 60;
+const SHELF = 16;
 const SWATCH = {
   "Siyah": "#15171c", "Beyaz": "#ffffff", "Gri": "#9aa0a8", "Bej": "#d9c7a7", "Kahverengi": "#6d4a33",
   "Lacivert": "#1d2b4f", "Mavi": "#4a7ab8", "Yeşil": "#3f7d53", "Haki": "#6f7048", "Kırmızı": "#c5282f",
@@ -72,7 +73,10 @@ function renderFilters(counts) {
       h("summary", { "data-key": `group:${group}` }, group), buttons);
   }));
 
+  $("sizes").hidden = !Object.keys(sizes).length;
+
   const groups = known.colors.filter((c) => counts.colors[c] || state.colors.includes(c));
+  $("colors").hidden = !groups.length;
   $("colors").querySelector(".options").replaceChildren(...groups.map((c) => {
     const dot = h("i", { class: SWATCH[c] ? "dot" : c === "Çok renkli" ? "dot many" : "dot none" });
     if (SWATCH[c]) dot.style.background = SWATCH[c];
@@ -81,13 +85,14 @@ function renderFilters(counts) {
   }));
 
   for (const key of ["min", "max"]) if (document.activeElement !== $(key)) $(key).value = state[key] ?? "";
+  $("only-sale").hidden = state.view === "indirim";
   $("sale").checked = state.sale;
   $("sort").value = state.sort;
   if (document.activeElement !== $("q")) $("q").value = state.q;
 }
 const openGroups = new Set(["Harf"]);
 
-const LABEL = { brands: "Marka", cats: "Kategori", sizes: "Beden", colors: "Renk", price: "Fiyat", sale: "İndirim", q: "Arama" };
+const LABEL = { brands: "Marka", cats: "Kategori", sizes: "Beden", colors: "Renk", price: "Fiyat", sale: "İndirim", off: "İndirim oranı", q: "Arama", view: "Bölüm" };
 
 function renderChosen() {
   const chip = (label, next) => h("button", { type: "button", "data-key": `chip:${label}`, "aria-label": `${label}, kaldır`, onclick: () => change(next) },
@@ -102,9 +107,9 @@ function renderChosen() {
     state.sale && chip("İndirimdekiler", without(state, "sale")),
     state.q.trim() && chip(`“${state.q.trim()}”`, without(state, "q")),
   ].filter(Boolean);
-  const any = chips.length || state.brands.length || state.cats.length;
+  const any = chips.length || state.off != null || state.brands.length || state.cats.length;
   $("chosen").replaceChildren(...chips,
-    ...(any ? [h("button", { type: "button", class: "clear", "data-key": "clear", onclick: () => change({ ...EMPTY, sort: state.sort }) }, "Hepsini temizle")] : []));
+    ...(any ? [h("button", { type: "button", class: "clear", "data-key": "clear", onclick: () => change({ ...EMPTY, view: state.view, sort: state.sort }) }, "Hepsini temizle")] : []));
   const n = state.sizes.length + state.colors.length + (range ? 1 : 0) + (state.sale ? 1 : 0);
   $("open").textContent = n ? `Filtrele (${n})` : "Filtrele";
 }
@@ -128,17 +133,67 @@ function renderNotes(hidden) {
   $("notes").replaceChildren(...notes);
 }
 
+const HEAD = {
+  "": ["Bütün ürünler", ""],
+  yeni: ["Yeni gelenler", "Markaların yeni diye sunduğu ve listeye yeni eklenen ürünler."],
+  indirim: ["İndirim", "En çok ucuzlayan en üstte."],
+};
+
+function renderHead(counts, total) {
+  for (const a of $("views").children) {
+    if (a.dataset.view === state.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  const [title, lead] = HEAD[state.view];
+  document.title = state.view ? `${title}, Baştan ayağa` : "Baştan ayağa";
+  $("head").className = state.view;
+  $("title").textContent = title;
+  $("lead").textContent = lead;
+  $("offs").replaceChildren(...(state.view === "indirim" ? OFFS.map((n) =>
+    pick(`off:${n}`, state.off === n, `%${n} ve üstü`, counts[n] ?? 0, () => change({ ...state, off: state.off === n ? null : n }))) : []));
+  const noun = state.cats.length === 1 ? state.cats[0].toLocaleLowerCase("tr") : "ürün";
+  $("count").textContent = `${number.format(total)} ${noun}`;
+}
+
+// Ana sayfanın rafları. Bir filtre seçilince yerlerini sonuçlara bırakır.
+let shelves;
+function renderShelves() {
+  $("shelves").hidden = toQuery({ ...state, sort: defaultSort(state.view) }) !== "";
+  if ($("shelves").hidden || shelves) return;
+  shelves = ["yeni", "indirim"].map((view) => {
+    const { items } = apply(products, withView(EMPTY, view));
+    if (!items.length) return null;
+    const row = h("ul", { class: "row", tabindex: "0", "aria-label": HEAD[view][0] }, ...mix(items).slice(0, SHELF).map((r) => card(r, STEP)));
+    const go = (way) => () => row.scrollBy({ left: way * row.clientWidth * 0.8, behavior: calm.matches ? "auto" : "smooth" });
+    const back = h("button", { type: "button", class: "step back", "aria-label": "Geri kaydır", onclick: go(-1) });
+    const next = h("button", { type: "button", class: "step", "aria-label": "İleri kaydır", onclick: go(1) });
+    const ends = () => {
+      back.disabled = row.scrollLeft < 2;
+      next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 2;
+    };
+    row.addEventListener("scroll", ends, { passive: true });
+    new ResizeObserver(ends).observe(row);
+    return h("section", { class: `shelf ${view}` },
+      h("div", { class: "shelf-head" }, h("h2", {}, HEAD[view][0]),
+        h("a", { href: `?bolum=${view}`, "data-view": view }, `Hepsini gör (${number.format(items.length)})`), back, next), row);
+  }).filter(Boolean);
+  $("shelves").replaceChildren(...shelves);
+}
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
 function card({ product: p, color: first }, index) {
   const img = h("img", { alt: "", width: 2, height: 3, decoding: "async", loading: index < 6 ? null : "lazy", fetchpriority: index === 0 ? "high" : null,
     onerror: () => { img.hidden = true; }, onload: () => { img.hidden = false; } });
+  const tag = h("span", { class: "tag" });
   const price = h("p", { class: "price" }), sizes = h("p", { class: "fits" });
   const show = (c) => {
     const url = c.url || p.url;
     if (url.startsWith("https://")) link.href = url;
     if (c.image.startsWith("https://")) img.src = c.image; else img.hidden = true;
     price.replaceChildren(...(c.old_price
-      ? [h("strong", { class: "cut" }, money(c.price)), " ", h("s", {}, money(c.old_price)), " ", h("span", {}, `%${Math.round(discount(c) * 100)}`)]
+      ? [h("strong", {}, money(c.price)), " ", h("s", {}, money(c.old_price))]
       : [h("strong", {}, money(c.price))]));
+    tag.hidden = !percent(c);
+    tag.replaceChildren(h("span", { class: "sr" }, "İndirim "), `%${percent(c)}`);
     sizes.textContent = c.sizes.filter((z) => z.stock).map((z) => z.name).join("  ");
   };
   const colors = p.colors.filter((c) => c.in_stock);
@@ -150,7 +205,7 @@ function card({ product: p, color: first }, index) {
     if (SWATCH[c.group]) dot.firstChild.style.background = SWATCH[c.group];
     return dot;
   }));
-  const link = h("a", { target: "_blank", rel: "noopener" }, h("div", { class: "photo" }, img), h("h2", {}, p.name));
+  const link = h("a", { target: "_blank", rel: "noopener" }, h("div", { class: "photo" }, img, tag, p.new && h("span", { class: "fresh" }, "Yeni")), h("h3", {}, p.name));
   show(first);
   return h("li", {}, link,
     h("p", { class: "brand" }, p.brand_name), price, dots, sizes);
@@ -168,12 +223,12 @@ function render() {
   const { items, counts, hiddenNoSize } = apply(products, state);
   results = items;
   shown = 0;
+  renderHead(counts.off, items.length);
+  renderShelves();
   renderBody(counts.cats);
   renderFilters(counts);
   renderChosen();
   renderNotes(hiddenNoSize);
-  const noun = state.cats.length === 1 ? state.cats[0].toLocaleLowerCase("tr") : "ürün";
-  $("title").textContent = `${number.format(items.length)} ${noun}`;
   $("close").textContent = `${number.format(items.length)} ürünü göster`;
   $("list").replaceChildren();
   more();
@@ -193,6 +248,15 @@ function wire() {
   $("sort").addEventListener("change", () => change({ ...state, sort: $("sort").value }));
   $("more").addEventListener("click", more);
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !$("more").hidden) more(); }, { rootMargin: "1200px" }).observe($("more"));
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-view]");
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // yeni sekmede açma çalışsın
+    e.preventDefault();
+    clearTimeout(timer);
+    change(withView({ ...state, q: $("q").value }, link.dataset.view));
+    scrollTo({ top: 0 });
+  });
 
   const sheet = $("sheet");
   $("open").addEventListener("click", () => sheet.showModal());
@@ -235,5 +299,6 @@ try {
 } catch (error) {
   console.error(error);
   $("title").textContent = "Ürün listesi yüklenemedi";
+  $("list").replaceChildren();
   $("notes").replaceChildren(h("p", {}, "Bağlantını kontrol edip sayfayı yenile."));
 }

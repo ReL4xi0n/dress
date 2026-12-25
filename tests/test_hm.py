@@ -2,6 +2,8 @@ import copy
 import json
 from pathlib import Path
 
+import pytest
+
 from bot.brands import hm
 
 DATA = json.loads((Path(__file__).parent / "fixtures/hm_listing.json").read_text("utf-8"))
@@ -72,3 +74,18 @@ def test_each_color_links_to_its_own_page():
     [p] = hm.scrape(FakeClient([[HIT, raw]]), lists=["x.html"])
     assert [c.url for c in p.colors] == ["https://www2.hm.com/tr_tr/productpage.1341400003.html",
                                          "https://www2.hm.com/tr_tr/productpage.1341400007.html"]
+
+
+def test_products_in_new_list_are_new():
+    products = hm.scrape(FakeClient([[HIT]]), lists=["x.html", hm.NEW[0]])
+    assert [p.new for p in products] == [True]
+    assert not hm.scrape(FakeClient([[HIT]]), lists=["x.html"])[0].new
+
+
+def test_repeated_first_page_is_an_error():
+    class Stuck(FakeClient):
+        def text(self, url, must_contain, **kw):
+            return page([HIT], 1, 2)
+
+    with pytest.raises(RuntimeError):
+        hm.scrape(Stuck([]), lists=["x.html"])

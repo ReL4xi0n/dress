@@ -90,3 +90,9 @@ def test_follows_redirect_and_skips_other_departments():
 def test_reply_without_product_groups_is_an_error():
     with pytest.raises(KeyError):
         zara.scrape(FakeClient([node(10)], {10: {"message": "verify"}}))
+
+
+def test_new_category_marks_products_new():
+    tree = [node(5, "PANTOLON"), node(6, "YENi GELENLER")]
+    assert not any(p.new for p in zara.scrape(FakeClient(tree[:1], {5: RAW})))
+    assert all(p.new for p in zara.scrape(FakeClient(tree, {5: RAW, 6: RAW})))

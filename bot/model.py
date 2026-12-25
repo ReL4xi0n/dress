@@ -1,4 +1,12 @@
 from dataclasses import dataclass, field
+from datetime import date
+
+NEW_DAYS = 30
+
+
+def is_recent(day, today=None):
+    """Markanın verdiği tarih son bir ay içinde mi?"""
+    return 0 <= ((today or date.today()) - day).days <= NEW_DAYS
 
 
 @dataclass
@@ -29,3 +37,4 @@ class Product:
     category: str
     source_category: str
     colors: list[Color]
+    new: bool = False  # marka kendisi "yeni" diyor

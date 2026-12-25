@@ -8,7 +8,7 @@ on:
         description: Ürün sayısı yarıdan fazla düşse de yeni listesi kabul edilecek marka
         type: choice
         default: ""
-        options: ["", zara, bershka, pullandbear, hm, void, thedad, hypetr]
+        options: ["", zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix]
 permissions:
   contents: read
 concurrency: daily
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        brand: [zara, bershka, pullandbear, hm, void, thedad, hypetr]
+        brand: [zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

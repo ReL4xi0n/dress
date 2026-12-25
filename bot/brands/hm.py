@@ -12,6 +12,7 @@ LISTS = [
     "spor/hepsini-incele.html",
     "indirim/hepsini-incele.html",
 ]
+NEW = ["yeni-urunler/view-all.html", "spor/yeni.html"]
 DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 
 
@@ -36,18 +37,22 @@ def listing(html):
     return props["plpProps"]["productListingSectionProps"]["productListingData"]
 
 
-def scrape(client, lists=LISTS):
+def scrape(client, lists=(*LISTS, *NEW)):
     products = {}
     for path in lists:
         url, page, total = f"{BASE}/tr_tr/erkek/{path}", 1, 1
         while page <= total:
             data = listing(client.text(url if page == 1 else f"{url}?page={page}", must_contain="__NEXT_DATA__"))
+            if data["pagination"]["currentPage"] != page:  # bazı adresler ?page= değerini yok sayıp ilk sayfayı yolluyor
+                raise RuntimeError(f"{path}: {page}. sayfa yerine başka sayfa geldi")
             total = data["pagination"]["totalPages"]
             for raw in data["hits"]:
                 p = parse(raw)
                 if not p:
                     continue
-                known = products.setdefault(p.id, p)  # ilk 7 hane aynıysa aynı ürünün başka rengi
+                known = products.setdefault(p.id, p)
+                known.new = known.new or path in NEW
+                # İlk 7 hane aynıysa aynı ürünün başka rengi
                 if p.colors[0].name not in {c.name for c in known.colors}:
                     known.colors += p.colors
             page += 1

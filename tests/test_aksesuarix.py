@@ -1,0 +1,81 @@
+from pathlib import Path
+
+import pytest
+
+from bot.brands import aksesuarix
+
+CARD = (Path(__file__).parent / "fixtures/aksesuarix_card.html").read_text("utf-8")
+NAME = "Air Ash Washed Super Baggy Erkek Kargo Pantolon"
+
+
+def test_parse_basics():
+    p = aksesuarix.parse(CARD)
+    assert (p.id, p.name, p.category, p.new) == ("aksesuarix:23541", NAME, "Pantolon", True)
+    assert p.url == "https://www.aksesuarix.com/u/89734/air-ash-washed-super-baggy-erkek-kargo-pantolon"
+    c = p.colors[0]
+    assert (c.price, c.old_price, c.in_stock, c.sizes) == (185500, 265000, True, [])
+    assert c.image == ("https://cdn.aksesuarix.com/Fotograflar/575/"
+                       "110143-air-ash-washed-super-baggy-erkek-kargo-pantolon-antrasit-01.jpg")
+
+
+def test_color_falls_back_to_photo_name():
+    assert aksesuarix.parse(CARD).colors[0].group == "Gri"
+    assert aksesuarix.parse(CARD.replace(NAME, "Siyah Erkek Pantolon")).colors[0].group == "Siyah"
+
+
+def test_full_price_and_not_new():
+    card = CARD.replace("discounted-price", "last-price").replace('class="old-price"', 'class="x"')
+    p = aksesuarix.parse(card.replace('class="new" data-value="1"', 'class="new" data-value="0"'))
+    assert (p.colors[0].price, p.colors[0].old_price, p.new) == (185500, None, False)
+
+
+@pytest.mark.parametrize("name,skipped", [
+    ("Silent Disorder Fit KM1391", True), ("Crupt Studio Bayrak 80x150cm", True), ("Crupt Red Kupa", True),
+    ("Gümüş Kadın Küpe", True), ("Unisex Kadın Erkek Bere", False), ("Royal Erkek Kolye", False)])
+def test_outfits_home_and_women_skipped(name, skipped):
+    assert (aksesuarix.parse(CARD.replace(NAME, name)) is None) is skipped
+
+
+def test_last_card_ignores_rest_of_page():
+    p = aksesuarix.parse(CARD + '<div class="old-price">9.999,00</div>')
+    assert p.colors[0].old_price == 265000
+
+
+class FakeClient:
+    def __init__(self, total, empty=()):
+        self.total, self.empty, self.asked = total, empty, []
+
+    def text(self, url, must_contain):
+        self.asked.append(url)
+        n = len(self.asked)
+        return f"var toplam = {self.total};" + ("" if n in self.empty else CARD.replace("23541", str(n)))
+
+
+def test_reads_every_page():
+    client = FakeClient(97)
+    assert len(aksesuarix.scrape(client)) == 3
+    assert client.asked == ["https://www.aksesuarix.com/erkek", "https://www.aksesuarix.com/erkek?sayfa=2",
+                            "https://www.aksesuarix.com/erkek?sayfa=3"]
+
+
+def test_page_without_products_fails():
+    with pytest.raises(RuntimeError):
+        aksesuarix.scrape(FakeClient(97, empty={2}))
+
+
+SOLD_OUT = CARD.replace("1.855,00", '<span class="soldout">SOLD OUT</span>')
+
+
+def test_sold_out_card_skipped():
+    assert aksesuarix.parse(SOLD_OUT) is None
+
+
+def test_stops_at_first_page_with_only_sold_out():
+    class Client(FakeClient):
+        def text(self, url, must_contain):
+            return super().text(url, must_contain) if not self.asked else (
+                self.asked.append(url) or f"var toplam = {self.total};{SOLD_OUT}")
+
+    client = Client(480)
+    assert len(aksesuarix.scrape(client)) == 1
+    assert len(client.asked) == 2

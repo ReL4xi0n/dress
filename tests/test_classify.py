@@ -15,6 +15,8 @@ from bot.classify import category, color_group, norm_size, tr_lower
     (("void", [], "Polo Yaka Tişört", "X"), "Polo"),
     (("void", [], "Çok satanlar", "KEMER SİYAH"), "Kemer"),
     (("hypetr", [], "T Shirt", "X"), "Tişört"),
+    (("aksesuarix", [], "", "Clover Drip Iced Out Yonca Grillz"), "Takı"),
+    (("aksesuarix", [], "", "Kahve Signature Super Baggy Erkek Sweatpant Eşofmanaltı"), "Eşofman"),
     (("zara", ["POLO SHIRT"], "", "CROPPED FIT POLO T-SHIRT"), "Polo"),
     (("void", [], "DIŞ GİYİM", "Premium Zip Oversize Hoodie"), "Sweatshirt"),
     (("void", [], "DIŞ GİYİM", "Bilinmeyen şey"), "Ceket ve mont"),

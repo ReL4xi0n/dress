@@ -33,7 +33,7 @@
 "Şapka ve bere" = 'sapka|\bbere(si|ler)?\b|kar maskesi|balaklava|\bcaps?\b|\bhats?\b|beanie|kasket|bucket'
 "Kemer" = 'kemer|\bbelts?\b|pantolon aski|suspender'
 "Gözlük" = 'gozlu[kg]|sunglass|eyewear'
-"Takı" = '\btaki\b|\btakilar|kolye|bilekli[kg]|yuzu[kg]|\bkupe|jewel|necklace|bracelet|\brings?\b|earring|pantolon zinciri|\bsaat\b|\bwatch\b|\bbros\b|piercing|chain'
+"Takı" = '\btaki\b|\btakilar|kolye|bilekli[kg]|yuzu[kg]|\bkupe|jewel|necklace|bracelet|\brings?\b|earring|pantolon zinciri|\bsaat\b|\bwatch\b|\bbros\b|piercing|chain|grillz|\bcuff\b|yuz maskesi|burun aksesuari'
 "Atkı ve eldiven" = '\batki|eldiven|scarf|scarves|glove|\bfular|\bsal\b|bandana|boyunluk'
 "Kravat" = 'kravat|\bties?\b|papyon|bow ?tie'
 "Parfüm" = 'parfum|perfume|fragrance|\bedt\b|\bedp\b|kolonya|deodorant'

@@ -1,7 +1,9 @@
 # ikas altyapısındaki mağazalar. categories: sitedeki kategori adresleri, genelden özele.
+# new: mağazanın kendi "yeni gelenler" kategorisi.
 # Ürünün türü, bulunduğu son kategoriden anlaşılır.
 [void]
 base = "https://voidtr.com"
+new = "yeni"
 scale = "inch"
 categories = [
   "ust-giyim", "alt-giyim", "aksesuar", "plaj-giyim", "takim", "deri",
@@ -14,6 +16,7 @@ categories = [
 
 [thedad]
 base = "https://thedad.com.tr"
+new = "yeni-gelenler"
 scale = "inch"
 categories = [
   "tum-urunler", "oversize-tisort", "atlet", "gomlek", "triko", "sweatshirt", "hoodie", "zip-hoodie",
@@ -22,6 +25,7 @@ categories = [
 
 [hypetr]
 base = "https://hypetr.com"
+new = "son-eklenenler"
 scale = "inch"
 categories = [
   "ust-giyim", "alt-giyim", "dis-giyim", "basic-koleksiyonu", "son-eklenenler",

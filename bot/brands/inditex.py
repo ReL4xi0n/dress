@@ -1,8 +1,9 @@
 """Bershka ve Pull&Bear: ikisi de aynı Inditex servisini kullanıyor."""
 import re
+from datetime import date
 
 from ..classify import best_source, category, color_group, norm_size
-from ..model import Color, Product, Size
+from ..model import Color, Product, Size, is_recent
 
 SHOPS = {
     "bershka": ("https://www.bershka.com", "44109521", "40259537"),
@@ -69,7 +70,9 @@ def parse(brand, raw, source=""):
     if not colors:
         return None
     url = f"{SHOPS[brand][0]}/tr/{raw.get('productUrl') or item['productUrl']}"
-    return Product(f"{brand}:{code[1]}", brand, name, url, cat, source, colors)
+    added = (raw.get("availabilityDate") or item.get("availabilityDate") or "")[:10]
+    return Product(f"{brand}:{code[1]}", brand, name, url, cat, source, colors,
+                   new=bool(added) and is_recent(date.fromisoformat(added)))
 
 
 def scrape(brand, client):
@@ -96,4 +99,5 @@ def scrape(brand, client):
             known = products.setdefault(p.id, p)
             have = {c.name for c in known.colors}
             known.colors += [c for c in p.colors if c.name not in have]
+            known.new = known.new or p.new
     return list(products.values())
