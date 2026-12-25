@@ -78,6 +78,13 @@ from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lowe
     (("aksesuarix", [], "", "Led Işıklı Peluş Kalp Yastık FT2507PM"), "Diğer"),
     (("flawwear", [], "Ayakkabı Ve Aksesuar", "Iphone 15 Pro Uyumlu Silikon Düz Mor Kılıf"), "Diğer"),
     (("pullandbear", ["SWEATSHIRT"], "", "Nakışlı panelli eşofman üstü"), "Sweatshirt"),
+    (("zara", ["TROUSERS", "C-LEGGING"], "", "BARREL PANTOLON"), "Pantolon"),
+    (("zara", ["LEGGINGS"], "", "SUNİ SÜET KEMERLİ TAYT"), "Tayt"),
+    (("zara", ["ACCESSORIES"], "", "DERİ AYAKKABI ÇEKECEĞİ"), "Diğer"),
+    (("zara", ["ACCESSORIES"], "", "NAYLON TAKIM ELBİSE KILIFI"), "Diğer"),
+    (("zara", ["HAIR COSMETICS", "CARE HAIR"], "", "ZARA SAÇ SPREYİ DENİZ SUYU ETKİLİ 150ML"), "Diğer"),
+    (("zara", ["HAIR COSMETICS", "CARE HAIR"], "", "SOLAR MANGO SAÇ PARFÜMÜ 75 ML"), "Parfüm"),
+    (("zara", ["NIGHTIE/PYJAMAS"], "", "KARELİ PİJAMA TAKIMI"), "İç giyim"),
     (("void", [], "Yeni", "Bilinmeyen şey"), "Diğer"),
 ])
 def test_category(args, want):

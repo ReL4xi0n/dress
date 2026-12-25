@@ -74,7 +74,7 @@ def category(brand, types, source, name):
     # "Ayakkabı ve aksesuar" listesinde telefon kılıfı da durur, tek başına kanıt değildir
     by_source = None if "aksesuar" in fold(source) else by_words(source)
     # Adında "zincir", "yüzük" geçen gömlek yine gömlektir
-    if by_name and by_type in CLOTHES and by_name not in CLOTHES | {"Çorap", "İç giyim", "Takım"}:
+    if by_name and by_type in CLOTHES and by_name not in CLOTHES | {"Çorap", "İç giyim", "Takım", OTHER}:
         by_name = by_type
     found = by_name or by_type or by_source or OTHER
     # "Ayakkabı" genel bir sözdür, "spor ayakkabı" değildir
