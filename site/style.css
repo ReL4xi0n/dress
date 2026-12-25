@@ -90,6 +90,13 @@ main { overflow-x: clip; }
 .piece[data-zone="Dış"] { grid-area: 1 / 1 / 3 / 2; align-self: end; --ratio: 1 / 1.15; --from: 57%; }
 .piece.long[data-zone="Üst"] { grid-area: 2 / 2 / 4 / 3; --ratio: 1 / 1.5; --from: 50%; }
 .piece[data-zone="Yanına"] { grid-area: 3 / 1 / 5 / 2; --size: calc(var(--w) * 0.86); --ratio: 1 / 1.11; --from: 27%; }
+/* Kadın kabanları daha uzun, Zara da kadın parçalarını karenin biraz daha altına yerleştiriyor */
+[data-who="kadin"] .piece[data-zone="Dış"] { --ratio: 1 / 1.28; --from: 50%; }
+[data-who="kadin"] .piece[data-from="zara"] {
+  &[data-zone="Baş"] { --from: 57%; }
+  &[data-zone="Ayak"] { --size: calc(var(--w) * 0.54); --ratio: 1 / 0.765; --from: 73%; }
+  &[data-zone="Yanına"] { --from: 63%; }
+}
 #sum-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; padding-top: 1.25rem; }
 #sum { font: 900 clamp(2.75rem, 13vw, 4rem)/0.88 var(--tall); letter-spacing: -0.015em; }
 #sum span { display: block; }
@@ -153,6 +160,7 @@ select { height: 2.75rem; padding: 0 0.25rem; border: 0; background: transparent
 .photo { position: relative; aspect-ratio: 2 / 3; background: var(--floor); overflow: hidden; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 .whole .photo img { object-fit: contain; object-position: bottom; } /* ayakkabı fotoğrafları kare */
+.whole .fresh { top: 33.34%; }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; padding-top: 0.5rem; font-size: 1.0625rem; line-height: 1.25; }
 .price strong { font-weight: 800; }
 .price s { color: var(--soft); font-size: 0.9375rem; }

@@ -18,11 +18,10 @@
 "Eşofman" = ["Şort", "Takım"]
 "Şort" = ["Mayo ve bikini", "İç giyim"]
 "Tişört" = ["Polo", "Atlet ve crop", "İç giyim"]
-"Bluz" = ["Atlet ve crop", "Kazak ve hırka", "Gömlek"]
+"Bluz" = ["Atlet ve crop", "Kazak ve hırka"]
 "Gömlek" = ["Bluz", "Ceket"]
 "Ceket" = ["Blazer"]
 "Sneaker" = ["Bot ve çizme", "Topuklu", "Klasik, loafer ve babet", "Terlik ve sandalet"]
-"Çanta" = ["Cüzdan"]
 
 # Kelime kuralları: küçük harfe çevrilmiş, aksansız, alt çizgisi boşluk olmuş metinde aranır.
 # Birden çok kelime geçerse sondaki kazanır ("kemerli pantolon" -> Pantolon), aynı yerde bitiyorsa uzun olan.
@@ -50,7 +49,7 @@
 "Tayt" = '\btayt|legging'
 "Şort" = '\bsort|\bshorts?\b|bermuda|\bjorts?\b'
 "Eşofman" = 'esofman|jogger|sweat ?pants?|track ?(suit )?pants?|jogging'
-"Mayo ve bikini" = '\bmayo|bikini|deniz sort|swim ?(wear|suit|shorts?|trunks)?|plaj giyim|\bbeach|\bpareo'
+"Mayo ve bikini" = '\bmayo|bikini( kulot)?|deniz sort|swim ?(wear|suit|shorts?|trunks)?|plaj giyim|\bbeach|\bpareo'
 
 "Sneaker" = 'sneaker|spor ayakkab|(running|sport) shoes?|trainers|ayakkab|\bshoes?\b'
 "Bot ve çizme" = '\bbot\b|\bbotlar|\bbotu\b|\bboots?\b|\bbooties\b|chelsea|cizme'
@@ -61,8 +60,8 @@
 "Çanta" = 'canta|backpack|rucksack|\bbags?\b|\btote\b|\bclutch\b|shopper'
 "Cüzdan" = 'cuzdan|wallet|kartli[kg]|card ?holder'
 "Kemer" = 'kemer|\bbelts?\b|pantolon aski|suspender'
-"Takı" = '\btaki\b|\btakilar|kolye|bilekli[kg]|yuzu[kg]|\bkupe|jewel|necklace|bracelet|\brings?\b|earring|pantolon zincir|\bsaat\b|\bsaati\b|\bwatch\b|\bbros\b|piercing|chain|grillz|\bcuff\b|yuz maskesi|burun aksesuari|anahtarli[kg]|sac (toka|aksesuar)|\btokasi\b|hair'
-"Atkı ve eldiven" = '\batki|eldiven|scarf|scarves|glove|\bfular|\bsal\b|bandana|boyunluk'
+"Takı" = '\btaki\b|\btakilar|kolye|bilekli[kg]|yuzu[kg]|\bkupe|jewel|necklace|bracelet|\brings?\b|earring|pantolon zincir|\bsaat\b|\bsaati\b|\bwatch\b|\bbros\b|piercing|chain|grillz|\bcuff\b|yuz maskesi|burun aksesuari|anahtarli[kg]|\btoka\b|\btac(i|lar)?\b|sac (toka|aksesuar)|\btokasi\b|hair'
+"Atkı ve eldiven" = '\batki|eldiven|scarf|scarves|glove|\bfular|\bsal\b|bandana|boyunluk|esarp|\bmitt?en'
 "Kravat" = 'kravat|\bties?\b|papyon|bow ?tie'
 "İç giyim" = 'boxer( sort)?|ic giyim|ic camasir|underwear|\bbriefs?\b|pijama|pyjama|\bnight|gecelik|\btrunks|sutyen|\bbras?\b|bralet|\bkulot\b|\bslip\b|\btanga|lingerie|loungewear'
 "Çorap" = 'cora[pb]|\bsocks?\b|stocking|\btights?\b'

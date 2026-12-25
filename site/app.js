@@ -170,6 +170,7 @@ function renderHead(counts, total) {
   const section = state.who === "kadin" ? "Kadın" : "Erkek";
   document.title = title === HEAD[""][0] ? `${section}, Baştan ayağa` : `${title}, ${section}, Baştan ayağa`;
   document.body.dataset.view = state.view;
+  document.body.dataset.who = state.who;
   $("title").replaceChildren(title, " ", h("small", { role: "status" }, h("span", { class: "sr" }, "Ürün sayısı "), number.format(total)));
   $("lead").textContent = title === HEAD[state.view][0] ? HEAD[state.view][1] : state.view ? HEAD[state.view][0] : "";
   $("offs").replaceChildren(...(state.view === "indirim" ? OFFS.map((n) =>
@@ -360,7 +361,7 @@ function wire() {
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     clearTimeout(timer);
-    if (link.dataset.who !== state.who) go({ ...state, q: $("q").value, who: link.dataset.who });
+    if (link.dataset.who !== asked) go({ ...state, q: $("q").value, who: link.dataset.who });
   });
 
   const sheet = $("sheet");
@@ -411,19 +412,20 @@ function fail(error) {
 }
 
 // Bölüm değiştirebilen geçiş. Öteki bölümde olmayan marka ve kategoriler düşer, gerisi kalır.
-let asked;
+let asked; // en son istenen bölüm, verisi henüz inmemiş olabilir
 async function go(next, push = true) {
   asked = next.who;
+  document.body.classList.toggle("loading", next.who !== state.who);
   if (next.who !== state.who) {
-    document.body.classList.add("loading");
     try {
       const data = await load(next.who);
       if (asked !== next.who) return; // beklerken başka bölüme geçildi
       use(data);
     } catch (error) {
+      asked = state.who;
       return fail(error);
     } finally {
-      if (asked === next.who) document.body.classList.remove("loading");
+      if (asked === next.who || asked === state.who) document.body.classList.remove("loading");
     }
   }
   state = fromQuery(toQuery(next), known);
@@ -434,6 +436,7 @@ async function go(next, push = true) {
 
 try {
   state = fromQuery(location.search, {});
+  asked = state.who;
   use(await load(state.who));
   state = fromQuery(location.search, known);
   document.body.classList.remove("wait");
