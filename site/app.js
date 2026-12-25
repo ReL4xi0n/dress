@@ -59,7 +59,8 @@ function renderBody(counts) {
     return h("li", { class: open && "open" },
       h("button", { type: "button", class: "zone", "data-key": `zone:${zone}`, "aria-pressed": String(whole), "aria-expanded": String(open),
         onpointerenter: () => light(zone), onpointerleave: () => light(null), onfocus: () => light(zone), onblur: () => light(null),
-        onclick: () => change(withCats(products, state, whole ? [] : all)) }, zone),
+        // Ayakkabıda marka adı her zaman o markanın hepsini açar, Yeni bölümü arkada açık kalmaz
+        onclick: () => change(withCats(products, shoes() && state.view ? withView(state, "") : state, whole && !(shoes() && state.view) ? [] : all)) }, zone),
       open && h("ul", {}, ...all.map((c) => h("li", {},
         pick(`cat:${c}`, !whole && state.cats.includes(c), c, counts[c] ?? 0,
           () => change(withCats(products, state, whole && all.length > 1 ? [c] : toggle(state.cats, c))))))));
@@ -196,10 +197,15 @@ function renderHead(counts, multi, total) {
   document.body.dataset.view = state.view;
   document.body.dataset.who = state.who;
   $("title").replaceChildren(title, " ", h("small", { role: "status" }, h("span", { class: "sr" }, "Ürün sayısı "), number.format(total)));
-  $("lead").textContent = title === HEAD[state.view][0] ? HEAD[state.view][1] : state.view ? HEAD[state.view][0] : "";
+  // Yeni ya da İndirim içinde kategori seçiliyken listenin eksik olduğu ve hepsinin nerede olduğu yazar
+  const inside = state.view && title !== HEAD[state.view][0];
+  $("lead").replaceChildren(...(inside
+    ? [state.view === "yeni" ? "Yalnızca yeni gelenler. " : "Yalnızca indirimdekiler. ",
+      h("button", { type: "button", "data-key": "all", onclick: () => change(withView(state, "")) }, `${number.format(apply(products, withView(state, "")).items.length)} ürünün hepsini göster`)]
+    : [HEAD[state.view][1]]));
   $("offs").replaceChildren(...(state.view === "indirim" ? OFFS.map((n) =>
     pick(`off:${n}`, state.off === n, `%${n} ve üstü`, counts[n] ?? 0, () => change({ ...state, off: state.off === n ? null : n })))
-    : shoes() ? [pick("multi", state.multi, "Birden çok mağazada", multi, () => change({ ...state, multi: !state.multi, sort: state.multi && state.sort === "fark" ? defaultSort(state.view) : state.sort }))] : []));
+    : shoes() && (multi || state.multi) ? [pick("multi", state.multi, "Birden çok mağazada", multi, () => change({ ...state, multi: !state.multi, sort: state.multi && state.sort === "fark" ? defaultSort(state.view) : state.sort }))] : []));
 }
 
 // Ana sayfadaki kombin. Her parça kendi başına değiştirilebilir.
