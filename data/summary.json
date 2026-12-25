@@ -1,54 +1,69 @@
 {
- "generated": "2026-12-25T00:06:40+03:00",
+ "generated": "2026-12-25T12:18:23+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1083
+   "count": 1086,
+   "since": "2026-12-25"
   },
   {
    "id": "bershka",
    "name": "Bershka",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 853
+   "count": 843,
+   "since": "2026-12-25"
   },
   {
    "id": "pullandbear",
    "name": "Pull&Bear",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1290
+   "count": 1293,
+   "since": "2026-12-25"
   },
   {
    "id": "hm",
    "name": "H&M",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1402
+   "count": 1409,
+   "since": "2026-12-25"
   },
   {
    "id": "void",
    "name": "VOID",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 400
+   "count": 400,
+   "since": "2026-12-25"
   },
   {
    "id": "thedad",
    "name": "The Dad",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 102
+   "count": 102,
+   "since": "2026-12-25"
   },
   {
    "id": "hypetr",
    "name": "Hypetr",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 149
+   "count": 149,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "aksesuarix",
+   "name": "Aksesuarix",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 1559,
+   "since": "2026-12-25"
   }
  ],
  "other": [
@@ -67,6 +82,39 @@
   "hm: Onarım Amaçlı Jarse Yama",
   "hm: Anahtarlık",
   "hm: Metal Zincir Anahtarlık",
-  "hypetr: 48'li Sticker Set"
+  "hypetr: 48'li Sticker Set",
+  "aksesuarix: Crupt Starfall Kırmızı Açacaklı Anahtarlık",
+  "aksesuarix: Starcore Crupt Anahtarlık",
+  "aksesuarix: Crupt Starfall Pembe Açacaklı Anahtarlık",
+  "aksesuarix: Crupt Studio Anahtarlık",
+  "aksesuarix: Crupt Starfall Sarı Açacaklı Anahtarlık",
+  "aksesuarix: Crupt Starfall Siyah Açacaklı Anahtarlık",
+  "aksesuarix: Harry Potter Silikon Anahtarlık FT2467KZ",
+  "aksesuarix: Off White Maske PG1054SY",
+  "aksesuarix: Donatello Silikon Anahtarlık FT2443YSMR",
+  "aksesuarix: Jerry Silikon Anahtarlık FT2473KH",
+  "aksesuarix: Draco Malfoy Silikon Anahtarlık FT2469SR",
+  "aksesuarix: Super Mario Silikon Anahtarlık FT2477YS",
+  "aksesuarix: Super Mario Silikon Anahtarlık FT2478MV",
+  "aksesuarix: Super Mario Silikon Anahtarlık FT2478YS",
+  "aksesuarix: Homer Silikon Anahtarlık FT2479KS",
+  "aksesuarix: Marge Silikon Anahtarlık FT2480KS",
+  "aksesuarix: Bart Silikon Anahtarlık FT2481KS",
+  "aksesuarix: Lisa Silikon Anahtarlık FT2482KS",
+  "aksesuarix: Sonic Silikon Anahtarlık FT2444SR",
+  "aksesuarix: Fuxk Off Maske PG1079SY",
+  "aksesuarix: Naruto Sasuke Silikon Anahtarlık FT2485MV",
+  "aksesuarix: Demon Slayer Silikon Anahtarlık FT2488KS",
+  "aksesuarix: Snaker Silikon Anahtarlık FT2490KZ",
+  "aksesuarix: Snaker Silikon Anahtarlık FT2490MV",
+  "aksesuarix: Snaker Silikon Anahtarlık FT2490BY",
+  "aksesuarix: Night King Silikon Anahtarlık FT2457GR",
+  "aksesuarix: White Walkers Silikon Anahtarlık FT2458KS",
+  "aksesuarix: Viserion Silikon Anahtarlık FT2462BJ",
+  "aksesuarix: Rhaegar Silikon Anahtarlık FT2463YS",
+  "aksesuarix: Off Street Style Maske FT1481SY",
+  "aksesuarix: Lil Peep Maske PG1119SY",
+  "aksesuarix: Lee Sin Silikon Anahtarlık FT2452KS",
+  "aksesuarix: Eru X Aksesuarix"
  ]
 }
