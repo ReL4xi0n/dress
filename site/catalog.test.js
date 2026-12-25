@@ -235,6 +235,7 @@ test("replika ayakkabı: mağaza filtresi teklife bakar, sayım her mağazayı s
   assert.equal(run(list, { sizes: ["43 numara"] }).items[0].color.shop, "lntstep");
   assert.equal(run(list, { brands: ["lodblan"], sizes: ["43 numara"] }).items.length, 0);
   assert.equal(run([shoe], {}).items[0].color.price, 299900);
+  assert.equal(run([shoe], { sort: "azalan" }).items[0].color.price, 299900); // kart hep en ucuz teklifi gösterir
 });
 
 test("bölüm (erkek, kadın) adreste durur, varsayılan erkektir", () => {

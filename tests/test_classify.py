@@ -77,6 +77,7 @@ from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lowe
     (("aksesuarix", [], "", "Off White Maske PG1054SY"), "Şapka ve bere"),
     (("aksesuarix", [], "", "Led Işıklı Peluş Kalp Yastık FT2507PM"), "Diğer"),
     (("flawwear", [], "Ayakkabı Ve Aksesuar", "Iphone 15 Pro Uyumlu Silikon Düz Mor Kılıf"), "Diğer"),
+    (("pullandbear", ["SWEATSHIRT"], "", "Nakışlı panelli eşofman üstü"), "Sweatshirt"),
     (("void", [], "Yeni", "Bilinmeyen şey"), "Diğer"),
 ])
 def test_category(args, want):

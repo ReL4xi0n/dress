@@ -29,6 +29,9 @@ def test_same_shoe(a, b):
     ("New Balance 530 White Silver", "New Balance 550 White Silver"),
     ("Birkenstock Arizona Terlik", "Birkenstock Arizona Terlik"),  # rengi yok, aynısı mı bilinmez
     ("Hermes Paris “Men” Premium", "Hermes Paris “Men” Premium"),
+    ("G.Goose Ball Star Woman Premium", "G.Goose Ball Star Woman Premium"),
+    ("Gucci Boots Woman Premium", "Guccı Boots Women's Premium"),
+    ("Birkenstock Loafer Terlik", "Birkenstock Loafer Terlik"),
 ])
 def test_different_shoes(a, b):
     assert not shoes.keys(a) & shoes.keys(b)
@@ -53,6 +56,17 @@ def test_offers_of_one_shoe_become_one_product_cheapest_first():
 def test_same_shop_twice_keeps_the_cheaper():
     [p] = shoes.group([row("lodblan", "Air Jordan 4 “Black Cat”", 340000), row("lodblan", "Air Jordan 4 “Black Cat”", 320000, n=2)])
     assert [c["price"] for c in p["colors"]] == [320000]
+
+
+def test_editions_are_separate_only_where_one_shop_sells_both():
+    def cards(*names):
+        return sorted(sorted(c["name"] for c in p["colors"]) for p in shoes.group([row(s, x, n=n) for n, (s, x) in enumerate(names)]))
+
+    # Mağazalar "OG" ve "SE" sözünü kimi zaman yazar kimi zaman yazmaz
+    assert len(cards(("lodblan", "Air Jordan 1 Low OG Mystic Navy"), ("lntstep", "Air Jordan 1 Low Mystic Navy"))) == 1
+    assert cards(("lodblan", "Air Jordan 1 Low True Blue"), ("bythreestars", "Air Jordan 1 Low SE True Blue"), ("bythreestars", "Air Jordan 1 Low True Blue")) == [
+        ["Air Jordan 1 Low SE True Blue"], ["Air Jordan 1 Low True Blue", "Air Jordan 1 Low True Blue"]]
+    assert len(cards(("lodblan", "Travis Scott x Air Jordan 1 Low OG SP Black Phantom"), ("lodblan", "Travis Scott x Air Jordan 1 Low Black Phantom"))) == 1
 
 
 def test_aka_connects_two_names():
@@ -83,7 +97,7 @@ def test_new_only_when_new_everywhere_and_first_day_is_the_oldest():
 
 
 @pytest.mark.parametrize("sizes,want", [
-    (("36", "37", "40"), "kadin"), (("40", "44.5"), "erkek"), (("36", "45"), "unisex"), ((), "unisex")])
+    (("36", "37", "40"), "kadin"), (("40", "44.5"), "erkek"), (("36", "45"), "unisex"), (("40",), "unisex"), ((), "unisex")])
 def test_gender_comes_from_sizes(sizes, want):
     assert shoes.group([row("lodblan", "Dunk Low “Panda”", sizes=sizes)])[0]["gender"] == want
 
@@ -102,9 +116,16 @@ def test_only_shoes_are_kept():
 
     kept = shoes.only_shoes([product("Nike Dunk Low Panda", ["41"]), product("Longchamp Le Pliage", []), product("Alo Yoga Şort", ["S"]),
                              product("Miu Miu Hırka", ["38"], "Kazak ve hırka"), product("UGG Tazz Slipper", ["38"]),
-                             product("Nike Blazer Mid 77 Vintage", ["42"], "Blazer"), product("Nike Dunk Low Denim Turquoise", [], "Jean"),
+                             product("Nike Blazer Mid 77 Vintage", ["42"], "Blazer"), product("Nike Dunk Low Denim Turquoise", ["42"], "Jean"),
                              product("Nike Ayakkabı Çantası", ["41"], "Çanta")])
     assert [(p.name, p.category) for p in kept] == [
         ("Nike Dunk Low Panda", "Sneaker"), ("UGG Tazz Slipper", "Terlik ve sandalet"), ("Nike Blazer Mid 77 Vintage", "Sneaker"),
         ("Nike Dunk Low Denim Turquoise", "Sneaker")]
     assert kept[0].colors[0].sizes[0].norm == "41 numara"
+
+    # Renk ve ad sözleri giyim sözüne benzeyebilir
+    named = ["Air Force 1 Low Color of the Month", "Jordan 1 Low Diamond Shorts", "Chuck 70 High Top Black", "Adidas Nite Jogger Crystal White",
+             "Nike Blazer 77 Jumbo University Blue", "NB 9060 Nightwatch", "Golden Goose True-Star Silver Heel Tab"]
+    assert [(p.name, p.category) for p in shoes.only_shoes([product(n, ["41"]) for n in named])] == [(n, "Sneaker") for n in named]
+    # Çanta ve termos ayakkabı numarası taşımaz
+    assert shoes.only_shoes([product(n, []) for n in ("Fendi Baguette Mini", "Stanley Quencher Pipetli Termos Bardak")]) == []

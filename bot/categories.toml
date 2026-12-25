@@ -35,12 +35,12 @@
 "Polo" = '\bpolo\b( yaka)?( t[- ]?shirt| tisort| shirt)?'
 "Gömlek" = 'gomle[kg]|\bshirts?\b'
 "Bluz" = 'bluz|blouse|\btuni[kc]|\btops?\b'
-"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|\bpelus\b(?!.*(yastik|oyuncak))|\bpolar\b'
+"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|esofman ustu|\bpelus\b(?!.*(yastik|oyuncak))|\bpolar\b'
 "Kazak ve hırka" = 'kaza[kg]|hirka|triko( tops?\b)?|\bknit(wear|ted)?\b( tops?\b)?|sweater|cardigan|jumper|pullover|suveter|crochet|\bpanco'
 "Elbise ve tulum" = 'elbise|\bdress(es)?\b|\btulum|jumpsuit|playsuit|dungaree|salopet|\boveralls?\b'
 
 "Ceket" = 'ceket|jacket|bomber|ruzgarlik|overshirt|shirt ?jackets?|gomlek ceket|\bdis giyim|outerwear'
-"Mont ve kaban" = '\bmont|kaban|trenc|parka|palto|coats?\b|puffer( ceket| jacket)?|sisme ceket|yagmurluk|anorak|softshell|suni kurk'
+"Mont ve kaban" = '\bmont(u|lar|lari)?\b|kaban|trenc|parka|palto|coats?\b|puffer( ceket| jacket)?|sisme ceket|yagmurluk|anorak|softshell|suni kurk'
 "Yelek" = 'yele[kg]|waistcoat|\bvest\b|gilet|sleeveless pad\. jacket'
 "Blazer" = 'blazer|(takim elbise|smokin) ceket'
 
@@ -54,7 +54,7 @@
 
 "Sneaker" = 'sneaker|spor ayakkab|(running|sport) shoes?|trainers|ayakkab|\bshoes?\b'
 "Bot ve çizme" = '\bbot\b|\bbotlar|\bbotu\b|\bboots?\b|\bbooties\b|chelsea|cizme'
-"Topuklu" = 'topuklu( \w+){0,3} (sandalet|terlik|ayakkab\w*)|\btopuklu(lar)?\b|stiletto|\bheel(s|ed)?( shoes?| sandals?| mules?)?\b|\bpumps\b'
+"Topuklu" = 'topuklu( \w+){0,3} (sandalet|terlik|ayakkab\w*)|\btopuklu(lar)?\b|stiletto|\bheel(s|ed)?(?! tab)( shoes?| sandals?| mules?)?\b|\bpumps\b'
 "Klasik, loafer ve babet" = 'loafer|makosen|mokasen|moccasin|(klasik|smart|oxford|duz) ayakkab|derby( ayakkab)?|(flat|dressy) shoes?|shoes dressed|\bbabet|ballerina|balerin|mary jane'
 "Terlik ve sandalet" = 'terli[kg]|sandal(?!wood| agaci)|espadril|flip ?flop|\bmules?\b|slipper|\bsabo\b|\bslides?\b'
 

@@ -2,12 +2,15 @@
 # Desenler küçük harfe çevrilmiş, aksansız ve noktalamasız metinde aranır.
 
 # Model atlanan sözler
-drop = '''\b(nike|adidas|originals?|retro|og|se|sp|qs|prm|premium|wmns|womens?|mens?|unisex|kadin|erkek|bayan|w|gs|ps|td|
+drop = '''\b(nike|adidas|originals?|retro|og|se|sp|qs|prm|premium|wmns|(wom[ae]n|m[ae]n)( ?s)?|unisex|kadin|erkek|bayan|w|gs|ps|td|
 the|and|ve|ile|sneakers?|ayakkabi(si)?|spor|gunluk|deri|yeni|new season|sezon|pre order|in|of|x|usa|
 07|lv8|ss2\d|fw2\d)\b'''
 
 # Model bulunduysa bir şey eklemeyen sözler ("Converse Chuck Taylor" ile "Chuck Taylor" aynıdır)
-extra = ["new", "balance", "ugg", "birkenstock", "converse", "vans", "puma", "asics", "hoka", "skechers", "on", "cloud", "terlik", "sandalet", "slipper", "bot", "boot", "boots"]
+extra = ["new", "balance", "ugg", "birkenstock", "converse", "vans", "puma", "asics", "hoka", "skechers", "on", "cloud", "terlik", "sandalet", "slipper", "loafer", "bot", "boot", "boots"]
+
+# Tür adı olan "modeller": yanında renk ya da en az iki söz yoksa ("Gucci Boots") hangi ayakkabı olduğu belli değildir
+generic = ["bot", "boot", "boots", "cizme", "terlik", "sandalet", "slipper", "slide", "slides", "clog"]
 
 # Önce uygulanan yazım birlikleri: soldaki desen sağdaki söze döner.
 [same]
@@ -72,7 +75,7 @@ words = ["black", "white", "off-white", "grey", "red", "blue", "navy", "green", 
 'p6000' = "Sneaker"
 'v2k( run)?' = "Sneaker"
 'shox( tl| r4| nz)?' = "Sneaker"
-'blazer (low|mid)( 77)?( jumbo)?' = "Sneaker"
+'blazer (low|mid|77)( 77)?( jumbo)?' = "Sneaker"
 'cortez' = "Sneaker"
 'kyrie \d+' = "Sneaker"
 'kobe \d+' = "Sneaker"
@@ -84,14 +87,14 @@ words = ["black", "white", "off-white", "grey", "red", "blue", "navy", "green", 
 'forum (low|mid|high)' = "Sneaker"
 'golden goose super star' = "Sneaker"
 'golden goose ball star' = "Sneaker"
-'golden goose (hi star|mid star|old school|stardan)' = "Sneaker"
+'golden goose (true star|hi star|mid star|old school|stardan)' = "Sneaker"
 'stan smith' = "Sneaker"
 '(super star|niteball|ozweego|ozwego|jellyfish|adizero)' = "Sneaker"
 'yeezy (\d{3}|foam( rnnr)?|slide)( v\d)?' = "Sneaker"
 '(new balance )?(1000|1906[a-z]?|2000|2002r?|204l|327|530|550|574|740|860|9060|990( ?v\d)?)' = "Sneaker"
 'chuck (taylor|70)' = "Sneaker"
 'run star (hike|motion|trainer)' = "Sneaker"
-'(knu skool|old skool|sk8 hi)' = "Sneaker"
+'(knu skool|old skool|sk8 hi|nite jogger)' = "Sneaker"
 'cloud(monster|tilt|nova|surfer|stratus|vista|zone|horizon|tec phase|tech ?phase|tilt)?( \d)?' = "Sneaker"
 'gel [a-z]+( \d+)?' = "Sneaker"
 'speedcat' = "Sneaker"
