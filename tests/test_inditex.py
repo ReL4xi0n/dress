@@ -20,7 +20,7 @@ def sizes(product, color):
 
 def test_parse_basics():
     p = inditex.parse("pullandbear", PUFFER)
-    assert (p.id, p.name, p.category) == ("pullandbear:07720509", "Dik yaka şişme mont", "Ceket ve mont")
+    assert (p.id, p.name, p.category) == ("pullandbear:07720509", "Dik yaka şişme mont", "Mont ve kaban")
     assert p.url == "https://www.pullandbear.com/tr/dik-yaka-sisme-mont-l07720509"
     assert [(c.name, c.group) for c in p.colors] == [("Siyah", "Siyah"), ("Haki", "Haki")]
 
@@ -49,10 +49,12 @@ def test_no_discount_means_no_old_price():
     assert inditex.parse("pullandbear", raw).colors[0].old_price is None
 
 
-def test_women_product_returns_none():
+@pytest.mark.parametrize("section,want", [("1", "kadin"), ("2", "erkek"), ("3", None)])
+def test_section_gives_gender(section, want):
     raw = copy.deepcopy(PUFFER)
-    raw["section"] = raw["bundleProductSummaries"][0]["section"] = "1"
-    assert inditex.parse("pullandbear", raw) is None
+    raw["section"] = raw["bundleProductSummaries"][0]["section"] = section
+    p = inditex.parse("pullandbear", raw)
+    assert (p and p.gender) == want
 
 
 def test_image_skips_color_swatch():

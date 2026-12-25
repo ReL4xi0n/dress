@@ -2,7 +2,7 @@
 import re
 from datetime import date
 
-from ..classify import best_source, category, color_group, norm_size
+from ..classify import best_source, both, category, color_group, norm_size
 from ..model import Color, Product, Size, is_recent
 
 SHOPS = {
@@ -10,13 +10,14 @@ SHOPS = {
     "pullandbear": ("https://www.pullandbear.com", "25009521", "20309459"),
 }
 Q = "languageId=-43&appId=1"
-MEN = "2"
+SECTIONS = {"1": "kadin", "2": "erkek"}
+ROOTS = ("MEN", "MAN", "WOMEN", "WOMAN")
 SKIP = re.compile(r"footer|hediye kart|fitting|newsletter|yard[iı]m|mmbrs", re.I)
 BATCH = 20
 
 
-def men_categories(tree):
-    """Erkek bölümünün bütün alt kategorileri: (istek numarası, ad)."""
+def adult_categories(tree):
+    """Erkek ve kadın bölümlerinin bütün alt kategorileri: (istek numarası, ad)."""
     found = {}
 
     def walk(node):
@@ -27,7 +28,7 @@ def men_categories(tree):
             walk(sub)
 
     for root in tree["categories"]:
-        if (root.get("nameEn") or "").upper() in ("MEN", "MAN"):
+        if (root.get("nameEn") or "").upper() in ROOTS:
             for sub in root.get("subcategories") or []:
                 walk(sub)
     return found
@@ -48,7 +49,8 @@ def image(xmedia, color_id):
 def parse(brand, raw, source=""):
     item = (raw.get("bundleProductSummaries") or [raw])[0]
     code = re.search(r"-l(\d+)$", raw.get("productUrl") or item.get("productUrl") or "")
-    if (raw.get("section") or item.get("section")) != MEN or not code:
+    gender = SECTIONS.get(raw.get("section") or item.get("section"))
+    if not gender or not code:
         return None
     types = [t.strip() for t in (item.get("familyName"), item.get("subFamilyName")) if t and t.strip()]
     name = raw.get("name") or item.get("name") or types[0]
@@ -64,7 +66,7 @@ def parse(brand, raw, source=""):
         stock = {}  # aynı beden farklı kalıplarla iki kez gelebiliyor
         for s in priced:
             stock[s["name"]] = stock.get(s["name"], False) or s.get("visibilityValue") in ("SHOW", "RUNNING_OUT")
-        sizes = [Size(size, there, norm_size(size, cat, "eu")) for size, there in stock.items()]
+        sizes = [Size(size, there, norm_size(size, cat, "eu", gender)) for size, there in stock.items()]
         colors.append(Color(c["name"], color_group(c["name"]), image(item["detail"]["xmedia"], c["id"]),
                             price, old if old > price else None, any(s.stock for s in sizes), sizes))
     if not colors:
@@ -72,7 +74,8 @@ def parse(brand, raw, source=""):
     url = f"{SHOPS[brand][0]}/tr/{raw.get('productUrl') or item['productUrl']}"
     added = (raw.get("availabilityDate") or item.get("availabilityDate") or "")[:10]
     return Product(f"{brand}:{code[1]}", brand, name, url, cat, source, colors,
-                   new=bool(added) and is_recent(date.fromisoformat(added)))
+                   new=bool(added) and is_recent(date.fromisoformat(added)),
+                   gender=gender, types=types)
 
 
 def scrape(brand, client):
@@ -80,7 +83,7 @@ def scrape(brand, client):
     api = f"{base}/itxrest/{{}}/catalog/store/{store}/{catalog}"
     tree = client.json(f"{api.format(2)}/category?{Q}&typeCatalog=1")
     names = {}
-    for cat_id, name in men_categories(tree).items():
+    for cat_id, name in adult_categories(tree).items():
         listing = client.json(f"{api.format(3)}/category/{cat_id}/product?{Q}&showProducts=false")
         for pid in listing["productIds"]:
             names.setdefault(pid, []).append(name)
@@ -100,4 +103,5 @@ def scrape(brand, client):
             have = {c.name for c in known.colors}
             known.colors += [c for c in p.colors if c.name not in have]
             known.new = known.new or p.new
+            known.gender = both(known.gender, p.gender)
     return list(products.values())

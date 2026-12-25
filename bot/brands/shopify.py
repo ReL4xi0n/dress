@@ -1,11 +1,11 @@
-"""Shopify altyapısındaki mağazalar: Junior Crime. Ürünlerin tamamı products.json içinde."""
+"""Shopify altyapısındaki mağazalar: Junior Crime, LNT Step. Ürünlerin tamamı products.json içinde."""
 import re
 from datetime import datetime
 
-from ..classify import NO_COLOR, category, color_group, fold, norm_size
+from ..classify import NO_COLOR, category, color_group, fold, listed_gender, norm_size
 from ..model import Color, Product, Size, is_recent
 
-SHOPS = {"juniorcrime": "https://juniorcrime.com"}
+SHOPS = {"juniorcrime": "https://juniorcrime.com", "lntstep": "https://lntstep.com"}
 PAGE = 250
 
 
@@ -15,11 +15,10 @@ def kurus(text):
 
 def parse(brand, base, raw):
     name = re.sub(r"\s+", " ", raw["title"]).strip()
-    if re.search(r"\bkadin\b", fold(name)) and not re.search(r"\berkek\b|unisex", fold(name)):
-        return None
+    tags = fold(" ".join(raw.get("tags") or []))
     kinds = [fold(o["name"]) for o in raw["options"]]
     at = lambda v, kind: v[f"option{kinds.index(kind) + 1}"] if kind in kinds else None
-    size_kind = next((k for k in kinds if k in ("beden", "size", "numara")), None)
+    size_kind = next((k for k in kinds if re.search(r"beden|size|numara", k)), None)
     cat, group = category(brand, [raw.get("product_type") or ""], "", name), color_group(name)
     colors = {}
     for v in raw["variants"]:
@@ -40,7 +39,10 @@ def parse(brand, base, raw):
     if not colors:
         return None
     return Product(f"{brand}:{raw['id']}", brand, name, f"{base}/products/{raw['handle']}", cat, "",
-                   list(colors.values()), new=is_recent(datetime.fromisoformat(raw["published_at"]).date()))
+                   list(colors.values()),
+                   new=is_recent(datetime.fromisoformat(raw["published_at"]).date()),
+                   gender=listed_gender(name, "kadin" in tags, "kadin" not in tags or "erkek" in tags),
+                   types=[raw.get("product_type") or ""])
 
 
 def scrape(brand, client, base=None):

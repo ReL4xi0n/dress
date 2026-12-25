@@ -3,7 +3,7 @@ import math
 import re
 from html import unescape
 
-from ..classify import NO_COLOR, category, color_group, fold
+from ..classify import NO_COLOR, both, category, color_group, fold, gender_of
 from ..model import Color, Product
 
 BASE = "https://www.aksesuarix.com"
@@ -23,14 +23,12 @@ def kurus(text):
     return round(float(text.replace(".", "").replace(",", ".")) * 100) if text else 0
 
 
-def parse(card):
+def parse(card, gender="erkek"):
     card = card.split('class="mobile-click"')[0]  # son kartın arkasında sayfanın kalanı var
     name = re.sub(r"\s+", " ", find(r'class="name">(.*?)</a>', card))
     price = kurus(find(r'class="(?:discounted|last)-price">\s*([\d.,]+)', card))
     folded = fold(name)
     if not name or not price or SKIP.search(folded):
-        return None
-    if re.search(r"\bkadin\b", folded) and not re.search(r"\berkek\b|unisex", folded):
         return None
     old = kurus(find(r'class="old-price">\s*([\d.,]+)', card))
     image = find(r'data-src="([^"]+)"', card)
@@ -42,7 +40,7 @@ def parse(card):
                    find(r'<a href="([^"]+)"', card), category("aksesuarix", [], "", name), "",
                    [Color(group, group, "https:" + image if image.startswith("//") else image,
                           price, old if old > price else None, True)],
-                   new=find(r'class="new" data-value="(\d)"', card) == "1")
+                   new=find(r'class="new" data-value="(\d)"', card) == "1", gender=gender_of(name) or gender)
 
 
 def listing(client, url):
@@ -56,18 +54,26 @@ def listing(client, url):
     return html
 
 
-def scrape(client):
-    products, page, pages = {}, 1, 1
+def section(client, gender):
+    page, pages = 1, 1
     while page <= pages:
-        html = listing(client, f"{BASE}/erkek" + (f"?sayfa={page}" if page > 1 else ""))
+        html = listing(client, f"{BASE}/{gender}" + (f"?sayfa={page}" if page > 1 else ""))
         pages = math.ceil(int(find(r"var toplam = (\d+)", html)) / PAGE)
         cards = CARD.split(html)[1:]
         if not cards:
             raise RuntimeError(f"{page}. sayfada ürün yok")
         if all('class="soldout"' in card for card in cards):  # tükenenler listenin sonunda
-            break
+            return
         for card in cards:
-            if p := parse(card):
-                products.setdefault(p.id, p)
+            if p := parse(card, gender):
+                yield p
         page += 1
+
+
+def scrape(client):
+    products = {}
+    for gender in ("erkek", "kadin"):
+        for p in section(client, gender):
+            known = products.setdefault(p.id, p)
+            known.gender = both(known.gender, p.gender)
     return list(products.values())

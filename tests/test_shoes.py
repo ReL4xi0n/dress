@@ -1,0 +1,105 @@
+import pytest
+
+from bot import shoes
+
+
+@pytest.mark.parametrize("a,b", [
+    ("Air Jordan 4 Retro “Black Cat”", "Nike AJ4 Black Cat"),
+    ("Samba OG “ Triple Black “", "Adidas Samba OG Triple Black"),
+    ("Nike Air Jordan 4 Retro  Purple Metallic", "Air Jordan 4 “Metallic Purple” "),
+    ("Air Jordan 4 “Tech Grey” (aka “White Oreo”) ", "AIR JORDAN 4 RETRO \"WHITE OREO\""),
+    ("AİR JORDAN 4 SEA FOAM", "Nike Air Jordan 4 Seafoam"),
+    ("NB 9060 Workwear", "NEW BALANCE 9060 \"WORKWEAR\""),
+    ("P6000 “Black White”", "Nike P-6000 BLACK WHITE"),
+    ("Air Force 1 '07 “White Black Outsole”", "Nike Air Force 1 Low White Black Outsole"),
+    ("Nike Dunk Low Siyah Beyaz", "Dunk Low “Black White”"),
+    ("Alexander McQueen Oversized White Black Leather", "Alexander Mcqueen Oversized White Black Leather "),
+])
+def test_same_shoe(a, b):
+    assert shoes.keys(a) & shoes.keys(b)
+
+
+@pytest.mark.parametrize("a,b", [
+    ("Samba OG White Black", "Samba OG Black White"),  # beyaz üstüne siyah, siyah üstüne beyaz
+    ("Air Jordan 1 Low “Mocha”", "Air Jordan 1 High “Mocha”"),
+    ("Nike Air Force 1 Low “Valentine’s Day” 2024", "Air Force 1 Low “Valentine’s Day” 2026"),
+    ("Air Jordan 1 “Denim”", "Air Jordan 1 Low “Denim”"),
+    ("Air Jordan 4 Retro “Kaws”", "Air Jordan 4 Retro “Kaws” Black"),
+    ("Adidas Sambae Leopard", "Samba OG Leopard"),
+    ("New Balance 530 White Silver", "New Balance 550 White Silver"),
+    ("Birkenstock Arizona Terlik", "Birkenstock Arizona Terlik"),  # rengi yok, aynısı mı bilinmez
+    ("Hermes Paris “Men” Premium", "Hermes Paris “Men” Premium"),
+])
+def test_different_shoes(a, b):
+    assert not shoes.keys(a) & shoes.keys(b)
+
+
+def row(shop, name, price=300000, sizes=("41", "42"), old=None, n=1, stock=True, **more):
+    return {"id": f"{shop}:{n}", "brand": shop, "name": name, "url": f"https://{shop}/{n}", "category": "Sneaker", "new": False,
+            "gender": "unisex", "first_seen": "2026-12-20", "colors": [{
+                "name": "x", "group": "Siyah", "image": f"https://{shop}/{n}.jpg", "price": price, "old_price": old, "url": "",
+                "shop": "", "in_stock": stock, "sizes": [{"name": s, "stock": True, "norm": f"{s} numara"} for s in sizes]}]} | more
+
+
+def test_offers_of_one_shoe_become_one_product_cheapest_first():
+    [p] = shoes.group([row("lodblan", "Air Jordan 4 “Black Cat”", 340000), row("lntstep", "Nike Air Jordan 4 Retro Black Cat", 310000),
+                       row("sneakerlife", "AİR JORDAN 4 BLACK CAT", 330000)])
+    assert [(c["shop"], c["price"], c["url"]) for c in p["colors"]] == [
+        ("lntstep", 310000, "https://lntstep/1"), ("sneakerlife", 330000, "https://sneakerlife/1"), ("lodblan", 340000, "https://lodblan/1")]
+    assert (p["brand"], p["name"], p["replica"]) == ("lntstep", "Nike Air Jordan 4 Retro Black Cat", True)
+    assert p["id"].startswith("ayakkabi:") and {c["group"] for c in p["colors"]} == {"Siyah"}
+
+
+def test_same_shop_twice_keeps_the_cheaper():
+    [p] = shoes.group([row("lodblan", "Air Jordan 4 “Black Cat”", 340000), row("lodblan", "Air Jordan 4 “Black Cat”", 320000, n=2)])
+    assert [c["price"] for c in p["colors"]] == [320000]
+
+
+def test_aka_connects_two_names():
+    names = ["Air Jordan 4 “Tech Grey”", "Air Jordan 4 “Tech Grey” (aka “White Oreo”)", "Air Jordan 4 “White Oreo”"]
+    assert len(shoes.group([row(s, n) for s, n in zip(shoes.SHOPS, names)])) == 1
+
+
+def test_id_does_not_depend_on_which_shops_answered():
+    a, b = row("lodblan", "Air Jordan 4 “Black Cat”"), row("lntstep", "Nike Air Jordan 4 Black Cat")
+    assert shoes.group([a, b])[0]["id"] == shoes.group([b])[0]["id"]
+
+
+def test_unnamed_shoe_stays_alone_but_is_still_replica():
+    r = [row("bythreestars", "Hermes Paris “Men” Premium", n=n) for n in (1, 2)]
+    assert [(p["id"], p["replica"], p["colors"][0]["shop"]) for p in shoes.group(r)] == [
+        ("bythreestars:1", True, "bythreestars"), ("bythreestars:2", True, "bythreestars")]
+
+
+def test_colors_of_one_product_are_separate_shoes():
+    r = row("sneakerlife", "Golden Goose Super-Star")
+    r["colors"] = [{**r["colors"][0], "name": n} for n in ("Siyah", "Leopar")]
+    assert [p["name"] for p in shoes.group([r])] == ["Golden Goose Super-Star Siyah", "Golden Goose Super-Star Leopar"]
+
+
+def test_new_only_when_new_everywhere_and_first_day_is_the_oldest():
+    [p] = shoes.group([row("lodblan", "Dunk Low “Panda”", new=True), row("lntstep", "Dunk Low Panda", first_seen="2026-12-01")])
+    assert (p["new"], p["first_seen"]) == (False, "2026-12-01")
+
+
+@pytest.mark.parametrize("sizes,want", [
+    (("36", "37", "40"), "kadin"), (("40", "44.5"), "erkek"), (("36", "45"), "unisex"), ((), "unisex")])
+def test_gender_comes_from_sizes(sizes, want):
+    assert shoes.group([row("lodblan", "Dunk Low “Panda”", sizes=sizes)])[0]["gender"] == want
+
+
+def test_only_shoes_are_kept():
+    from bot.model import Color, Product, Size
+
+    def product(name, sizes, category="Diğer"):
+        return Product("lntstep:1", "lntstep", name, "", category, "", [
+            Color("x", "Siyah", "", 1, None, True, [Size(s, True, s) for s in sizes])])
+
+    kept = shoes.only_shoes([product("Nike Dunk Low Panda", ["41"]), product("Longchamp Le Pliage", []), product("Alo Yoga Şort", ["S"]),
+                             product("Miu Miu Hırka", ["38"], "Kazak ve hırka"), product("UGG Tazz Slipper", ["38"]),
+                             product("Nike Blazer Mid 77 Vintage", ["42"], "Blazer"), product("Nike Dunk Low Denim Turquoise", [], "Jean"),
+                             product("Nike Ayakkabı Çantası", ["41"], "Çanta")])
+    assert [(p.name, p.category) for p in kept] == [
+        ("Nike Dunk Low Panda", "Sneaker"), ("UGG Tazz Slipper", "Terlik ve sandalet"), ("Nike Blazer Mid 77 Vintage", "Sneaker"),
+        ("Nike Dunk Low Denim Turquoise", "Sneaker")]
+    assert kept[0].colors[0].sizes[0].norm == "41 numara"

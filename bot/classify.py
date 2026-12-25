@@ -7,16 +7,18 @@ RULES = tomllib.loads((Path(__file__).parent / "categories.toml").read_text("utf
 WORDS = {k: re.compile(v) for k, v in RULES["words"].items()}
 COLORS = {k: re.compile(v) for k, v in RULES["colors"].items()}
 OTHER, NO_COLOR = "Diğer", "Belirtilmemiş"
-WAIST = {"Pantolon", "Jean", "Şort", "Eşofman"}
-# Ürün adının söylediği tür -> markanın bu türlere koyduğu ürünlerde ad haklı
-NAME_WINS = {
-    "Şort": WAIST,
-    "Sweatshirt": {"Kazak ve hırka", "Tişört", "Ceket ve mont"},
-    "Kazak ve hırka": {"Sweatshirt", "Ceket ve mont"},
-    "Tişört": {"Sweatshirt"},
-    "Atkı ve eldiven": {"Kravat"},
+REFINE = {k: set(v) for k, v in RULES["refine"].items()}
+ZONES = {
+    "Baş": ["Şapka ve bere", "Gözlük"],
+    "Üst": ["Tişört", "Atlet ve crop", "Polo", "Gömlek", "Bluz", "Sweatshirt", "Kazak ve hırka", "Elbise ve tulum"],
+    "Dış": ["Ceket", "Mont ve kaban", "Yelek", "Blazer"],
+    "Alt": ["Pantolon", "Jean", "Etek", "Tayt", "Şort", "Eşofman", "Mayo ve bikini"],
+    "Ayak": ["Sneaker", "Bot ve çizme", "Topuklu", "Klasik, loafer ve babet", "Terlik ve sandalet"],
+    "Yanına": ["Çanta", "Cüzdan", "Kemer", "Takı", "Atkı ve eldiven", "Kravat", "İç giyim", "Çorap", "Parfüm", "Takım", OTHER],
 }
-SHOES = {"Sneaker", "Bot", "Klasik ve loafer", "Terlik ve sandalet"}
+WAIST = set(ZONES["Alt"])
+SHOES = set(ZONES["Ayak"])
+CLOTHES = {c for z in ("Üst", "Dış", "Alt", "Ayak") for c in ZONES[z]}
 SAME_SIZE = {"2XL": "XXL", "XXXL": "3XL", "XXXXL": "4XL", "2XS": "XXS",
              **dict.fromkeys(("ONE SIZE", "ONESIZE", "NOSIZE", "STANDART", "STD", "TEK BEDEN", "TEK EBAT"), "Tek beden")}
 
@@ -30,9 +32,32 @@ def fold(s):
     return "".join(c for c in s if not unicodedata.combining(c))
 
 
+def gender_of(name):
+    """Adın söylediği cinsiyet, söylemiyorsa None."""
+    text = fold(name)
+    women = re.search(r"\bkadin|\bbayan\b|\bwom[ae]n|\bwmns\b", text)
+    men = re.search(r"\berkek|\bm[ae]n('?s)?\b", text)
+    if "unisex" in text or women and men:
+        return "unisex"
+    return "kadin" if women else "erkek" if men else None
+
+
+def listed_gender(name, women, men):
+    """Mağazanın kadın ve öteki listelerinde görülen ürün. Ortak listelerde kadına özel parçalar da duruyor."""
+    if said := gender_of(name):
+        return said
+    if women and (not men or re.search(r"\bcrop|\betek|skirt|elbise|dress|bikini|sutyen|\bbra\b|buste", fold(name))):
+        return "kadin"
+    return "unisex" if women else "erkek"
+
+
+def both(a, b):
+    return a if a == b else "unisex"
+
+
 def by_words(text):
     """Metinde en sonda biten eşleşme kazanır, eşitlikte uzun olan."""
-    text, best = fold(text), None
+    text, best = fold(text).replace("_", " "), None
     for cat, rx in WORDS.items():
         for m in rx.finditer(text):
             key = (m.end(), m.end() - m.start())
@@ -42,31 +67,27 @@ def by_words(text):
 
 
 def category(brand, types, source, name):
+    """Önce ürünün adı, sonra mağazanın türü, en son bulunduğu liste. Mağaza yalnızca adı ayrıntılandırabilir."""
     exact = RULES["types"].get(brand, {})
-    by_source, by_name = by_words(source), by_words(name)
-    # "Dış giyim" ve "Denim" listelerinde hoodie ya da kot ceket de var: ürün adı daha doğru söyler
-    if by_name and re.search(r"dis giyim|outerwear|denim", fold(source)) and (by_source, by_name) != ("Jean", "Pantolon"):
-        by_source = by_name
-    found = (
-        next((exact[t] for t in types if t in exact), None)
-        or next((c for t in types if (c := by_words(t))), None)
-        or by_source
-        or by_name
-        or OTHER
-    )
+    by_name = by_words(name)
+    by_type = next((exact[t] for t in types if t in exact), None) or next((c for t in types if (c := by_words(t))), None)
+    by_source = by_words(source)
+    # Adında "zincir", "yüzük" geçen gömlek yine gömlektir
+    if by_name and by_type in CLOTHES and by_name not in CLOTHES | {"Çorap", "İç giyim", "Takım"}:
+        by_name = by_type
+    found = by_name or by_type or by_source or OTHER
+    finer = REFINE.get(found, ())
     # "T-shirt ve polo yaka t-shirt" gibi karma başlıklar düzeltmede kanıt sayılmaz
-    mixed = re.search(r"[|,&/]| ve | - ", source)
-    hint = fold(" ".join([*types, name, "" if mixed else source]))
-    # "SHOE" ve "PLAJ" gibi türler makosenden terliğe her şeyi kapsıyor
-    if by_name and (found == "Sneaker" or found == "Mayo" and by_name in SHOES or found in NAME_WINS.get(by_name, ())):
-        found = by_name
-    if found == "Pantolon" and re.search(r"\bdenim|\bjean|\bkot\b", hint):
+    listed = "" if re.search(r"[|,&/]| ve | - ", source) and not re.search(r"\| denim$", fold(source)) else source
+    for said in [exact.get(t) or by_words(t) for t in types] + [by_words(listed)]:
+        if said in finer:
+            return said
+    hint = fold(" ".join([*types, name, listed])).replace("_", " ")
+    if found in ("Pantolon", OTHER) and re.search(r"\bdenim\b|\bkot\b|\bjeans?\b", hint):
         return "Jean"
-    if found == "Pantolon" and re.search(r"esofman|jogger|sweatpant", hint):
+    if found == "Pantolon" and re.search(r"esofman|jogger|sweat ?pant", hint):
         return "Eşofman"
-    if found == "Eşofman" and re.search(r"\bsort|\bshorts?\b|bermuda", hint):
-        return "Şort"
-    if found == "Tişört" and re.search(r"\bpolo", hint):
+    if found == "Tişört" and re.search(r"\bpolo\b", hint):
         return "Polo"
     return found
 
@@ -81,11 +102,12 @@ def color_group(name):
     return next((group for group, rx in COLORS.items() if rx.search(text)), NO_COLOR)
 
 
-def norm_size(name, category, scale):
+def norm_size(name, category, scale, gender="erkek"):
     name = name.strip().upper()
     if category in WAIST and (m := re.match(r"\d{2}(?!\d)", name)):
         n = int(m[0])
-        return str(n + 10 if scale == "inch" and n <= 40 else n)
+        # Kadında 34 ve üstü zaten Avrupa bedeni
+        return str(n + 10 if scale == "inch" and n <= (33 if gender == "kadin" else 40) else n)
     if category in SHOES and re.fullmatch(r"\d{2}([.,]\d)?", name):
         return name.replace(",", ".") + " numara"
     return SAME_SIZE.get(name, name)

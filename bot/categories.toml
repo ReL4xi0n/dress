@@ -1,42 +1,73 @@
 # Marka türü (birebir) -> ortak kategori. Kelime kuralları yetmediğinde buraya eklenir.
 [types.zara]
 "BERMUDA" = "Şort"
-"WIND-JACKET" = "Ceket ve mont"
-"3/4 COAT" = "Ceket ve mont"
+"WIND-JACKET" = "Ceket"
+"3/4 COAT" = "Mont ve kaban"
 "SPORT SHOES" = "Sneaker"
-"PANTY/UNDERPANT" = "İç giyim ve çorap"
+"PANTY/UNDERPANT" = "İç giyim"
+"NIGHTIE/PYJAMAS" = "İç giyim"
 "HAND BAG-RUCKSACK" = "Çanta"
 "SHAWL/FOULARD" = "Atkı ve eldiven"
-"OVERSHIRT" = "Ceket ve mont"
+"OVERSHIRT" = "Ceket"
+"IMIT JEWELLER" = "Takı"
 
-# Kelime kuralları: küçük harfe çevrilmiş ve aksansız metinde aranır.
-# Birden çok kelime geçerse sondaki kazanır ("kemerli pantolon" -> Pantolon).
+# Ürün adı genel, mağazanın türü ya da listesi daha ayrıntılıysa mağaza haklıdır:
+# adı "Baggy pantolon", listesi "Denim" olan ürün Jean'dir.
+[refine]
+"Pantolon" = ["Jean", "Eşofman", "Tayt", "İç giyim"]
+"Eşofman" = ["Şort", "Takım"]
+"Şort" = ["Mayo ve bikini", "İç giyim"]
+"Tişört" = ["Polo", "Atlet ve crop", "İç giyim"]
+"Bluz" = ["Atlet ve crop", "Kazak ve hırka", "Gömlek"]
+"Gömlek" = ["Bluz", "Ceket"]
+"Ceket" = ["Blazer"]
+"Sneaker" = ["Bot ve çizme", "Topuklu", "Klasik, loafer ve babet", "Terlik ve sandalet"]
+"Çanta" = ["Cüzdan"]
+
+# Kelime kuralları: küçük harfe çevrilmiş, aksansız, alt çizgisi boşluk olmuş metinde aranır.
+# Birden çok kelime geçerse sondaki kazanır ("kemerli pantolon" -> Pantolon), aynı yerde bitiyorsa uzun olan.
 [words]
-"Tişört" = 't[- ]?shirt|tisort|\btee\b|\btees\b|atlet|tank ?top|singlet|vest_?top|\bbody\b|long ?sleeve|forma\b|jersey|(spor|kosu) ustu|_tops\b|_vest\b'
-"Polo" = '\bpolo( shirt)?'
-"Gömlek" = 'gomle[kg]|\bshirt|_shirt'
-"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|\bpelus\b'
-"Kazak ve hırka" = 'kaza[kg]|hirka|triko|\bknit|sweater|cardigan|jumper|pullover|suveter|crochet'
-"Ceket ve mont" = 'ceket|\bmont|kaban|yele[kg]|trenc|parka|palto|jacket|\bcoat|waistcoat|\bvest\b|puffer|bomber|ruzgarlik|yagmurluk|gilet|overshirt|anorak|softshell|\bdis giyim|outerwear'
-"Blazer ve takım elbise" = 'blazer|takim elbise|smokin|\bsuit|tuxedo'
-"Pantolon" = 'pantol|trouser|\bpant|chino|kargo\b|cargo|legging|tayt'
-"Jean" = '\bjean|\bdenim\b|\bkot\b'
-"Şort" = '\bsort|\bshorts?\b|bermuda|\bjorts?\b|_shorts\b'
-"Eşofman" = 'esofman|jogger|sweat ?pant|track ?(suit|pant)|jogging'
-"Mayo" = 'mayo\b|mayosu|deniz sort|swim|plaj giyim|\bbeach'
-"İç giyim ve çorap" = 'cora[pb]|\bsock|_socks\b|boxer|ic giyim|ic camasir|underwear|\bbrief|pijama|pyjama|\btrunks'
-"Sneaker" = 'sneaker|spor ayakkab|running shoe|sport shoe|trainers|ayakkab|\bshoes?\b'
-"Bot" = '\bbot\b|\bbotlar|\bbotu\b|\bboots?\b|chelsea|cizme|bilekte bot'
-"Klasik ve loafer" = 'loafer|makosen|mokasen|moccasin|klasik ayakkab|smart ayakkab|oxford ayakkab|derby( ayakkab)?|shoes_dressed|\bbabet'
+"Şapka ve bere" = 'sapka|\bbere(si|ler)?\b|kar maskesi|balaklava|\bcaps?\b|\bhats?\b|beanie|kasket|bucket|balaclava|(spor|kafa|sac) bandi'
+"Gözlük" = 'gozlu[kg]|sunglass|eyewear|\bglasses\b'
+
+"Tişört" = 't[- ]?shirts?|tisort|\btees?\b|long ?sleeve|forma(si)?\b|jersey|(spor|kosu) ustu'
+"Atlet ve crop" = 'atlet\b|atleti\b|tank ?tops?\b|\btanks?\b|singlet|vest tops?\b|tops? vest|\bcrop$|crop tops?\b|(askili|kolsuz|straplez|halter|korse) tops?\b|bustiyer|bustier|\bbody(si| ?suit)?\b'
+"Polo" = '\bpolo\b( yaka)?( t[- ]?shirt| tisort| shirt)?'
+"Gömlek" = 'gomle[kg]|\bshirts?\b'
+"Bluz" = 'bluz|blouse|\btuni[kc]|\btops?\b'
+"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|\bpelus\b|\bpolar\b'
+"Kazak ve hırka" = 'kaza[kg]|hirka|triko( tops?\b)?|\bknit(wear|ted)?\b( tops?\b)?|sweater|cardigan|jumper|pullover|suveter|crochet|\bpanco'
+"Elbise ve tulum" = 'elbise|\bdress(es)?\b|\btulum|jumpsuit|playsuit|dungaree|salopet|\boveralls?\b'
+
+"Ceket" = 'ceket|jacket|bomber|ruzgarlik|overshirt|shirt ?jackets?|gomlek ceket|\bdis giyim|outerwear'
+"Mont ve kaban" = '\bmont|kaban|trenc|parka|palto|coats?\b|puffer( ceket| jacket)?|sisme ceket|yagmurluk|anorak|softshell|suni kurk'
+"Yelek" = 'yele[kg]|waistcoat|\bvest\b|gilet|sleeveless pad\. jacket'
+"Blazer" = 'blazer|(takim elbise|smokin) ceket'
+
+"Pantolon" = 'pantol|trouser|\bpants?\b|chinos?\b|\bkargo\b|\bcargo'
+"Jean" = '\bjeans?\b|\bkot pantol|denim pantol'
+"Etek" = '\bete[kg]|\bskirts?\b|\bskorts?\b|sort etek'
+"Tayt" = '\btayt|legging'
+"Şort" = '\bsort|\bshorts?\b|bermuda|\bjorts?\b'
+"Eşofman" = 'esofman|jogger|sweat ?pants?|track ?(suit )?pants?|jogging'
+"Mayo ve bikini" = '\bmayo|bikini|deniz sort|swim ?(wear|suit|shorts?|trunks)?|plaj giyim|\bbeach|\bpareo'
+
+"Sneaker" = 'sneaker|spor ayakkab|(running|sport) shoes?|trainers|ayakkab|\bshoes?\b'
+"Bot ve çizme" = '\bbot\b|\bbotlar|\bbotu\b|\bboots?\b|\bbooties\b|chelsea|cizme'
+"Topuklu" = 'topuklu( \w+){0,3} (sandalet|terlik|ayakkab\w*)|\btopuklu(lar)?\b|stiletto|\bheel(s|ed)?( shoes?| sandals?| mules?)?\b|\bpumps\b'
+"Klasik, loafer ve babet" = 'loafer|makosen|mokasen|moccasin|(klasik|smart|oxford|duz) ayakkab|derby( ayakkab)?|(flat|dressy) shoes?|shoes dressed|\bbabet|ballerina|balerin|mary jane'
 "Terlik ve sandalet" = 'terli[kg]|sandal|espadril|flip ?flop|\bmules?\b|slipper|\bsabo\b|\bslides?\b'
-"Çanta" = 'canta|backpack|rucksack|\bbags?\b|cuzdan|wallet|kartlik|card ?holder|\btote\b'
-"Şapka ve bere" = 'sapka|\bbere(si|ler)?\b|kar maskesi|balaklava|\bcaps?\b|\bhats?\b|beanie|kasket|bucket'
+
+"Çanta" = 'canta|backpack|rucksack|\bbags?\b|\btote\b|\bclutch\b|shopper'
+"Cüzdan" = 'cuzdan|wallet|kartli[kg]|card ?holder'
 "Kemer" = 'kemer|\bbelts?\b|pantolon aski|suspender'
-"Gözlük" = 'gozlu[kg]|sunglass|eyewear'
-"Takı" = '\btaki\b|\btakilar|kolye|bilekli[kg]|yuzu[kg]|\bkupe|jewel|necklace|bracelet|\brings?\b|earring|pantolon zinciri|\bsaat\b|\bwatch\b|\bbros\b|piercing|chain|grillz|\bcuff\b|yuz maskesi|burun aksesuari'
+"Takı" = '\btaki\b|\btakilar|kolye|bilekli[kg]|yuzu[kg]|\bkupe|jewel|necklace|bracelet|\brings?\b|earring|pantolon zincir|\bsaat\b|\bsaati\b|\bwatch\b|\bbros\b|piercing|chain|grillz|\bcuff\b|yuz maskesi|burun aksesuari|anahtarli[kg]|sac (toka|aksesuar)|\btokasi\b|hair'
 "Atkı ve eldiven" = '\batki|eldiven|scarf|scarves|glove|\bfular|\bsal\b|bandana|boyunluk'
 "Kravat" = 'kravat|\bties?\b|papyon|bow ?tie'
-"Parfüm" = 'parfum|perfume|fragrance|\bedt\b|\bedp\b|kolonya|deodorant'
+"İç giyim" = 'boxer( sort)?|ic giyim|ic camasir|underwear|\bbriefs?\b|pijama|pyjama|\bnight|gecelik|\btrunks|sutyen|\bbras?\b|bralet|\bkulot\b|\bslip\b|\btanga|lingerie|loungewear'
+"Çorap" = 'cora[pb]|\bsocks?\b|stocking|\btights?\b'
+"Parfüm" = 'parfum|perfume|fragrance|\bedt\b|\bedp\b|eau de|kolonya|deodorant|vucut spreyi|body mist'
+"Takım" = 'takim elbise|\btakim(i|lar|lari)?\b|smokin|\bsuits?\b|tuxedo|track ?suit|alt ust set|\bmatch(ing)? set|\bco-?ord'
 
 # Renk grupları: ilk eşleşen kazanır.
 [colors]

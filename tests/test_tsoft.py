@@ -22,7 +22,7 @@ def html(*raws):
 def test_parse():
     p = tsoft.parse("soldoutclo", BASE, raw(), [("S-M", True), ("L-XL", False)])
     c = p.colors[0]
-    assert (p.id, p.category, p.url) == ("soldoutclo:3212", "Ceket ve mont", BASE + "/maqham")
+    assert (p.id, p.category, p.url) == ("soldoutclo:3212", "Ceket", BASE + "/maqham")
     assert (c.price, c.old_price, c.in_stock, [(s.name, s.stock) for s in c.sizes]) == (
         325000, 425000, True, [("S-M", True), ("L-XL", False)])
 

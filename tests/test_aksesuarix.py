@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import re
+
 import pytest
 
 from bot.brands import aksesuarix
@@ -31,8 +33,8 @@ def test_full_price_and_not_new():
 
 @pytest.mark.parametrize("name,skipped", [
     ("Silent Disorder Fit KM1391", True), ("Crupt Studio Bayrak 80x150cm", True), ("Crupt Red Kupa", True),
-    ("Gümüş Kadın Küpe", True), ("Unisex Kadın Erkek Bere", False), ("Royal Erkek Kolye", False)])
-def test_outfits_home_and_women_skipped(name, skipped):
+    ("Gümüş Kadın Küpe", False), ("Unisex Kadın Erkek Bere", False), ("Royal Erkek Kolye", False)])
+def test_outfits_and_home_skipped(name, skipped):
     assert (aksesuarix.parse(CARD.replace(NAME, name)) is None) is skipped
 
 
@@ -50,15 +52,16 @@ class FakeClient:
 
     def text(self, url, must_contain):
         self.asked.append(url)
-        n = len(self.asked)
+        n = int((re.search(r"sayfa=(\d+)", url) or [0, 1])[1])
         return f"var toplam = {self.total};{TRY}" + ("" if n in self.empty else CARD.replace("23541", str(n)))
 
 
 def test_reads_every_page():
     client = FakeClient(97)
-    assert len(aksesuarix.scrape(client)) == 3
-    assert client.asked == ["https://www.aksesuarix.com/erkek", "https://www.aksesuarix.com/erkek?sayfa=2",
-                            "https://www.aksesuarix.com/erkek?sayfa=3"]
+    products = aksesuarix.scrape(client)
+    assert len(products) == 3
+    assert client.asked == [f"https://www.aksesuarix.com/{g}{page}" for g in ("erkek", "kadin")
+                            for page in ("", "?sayfa=2", "?sayfa=3")]
 
 
 def test_page_without_products_fails():
@@ -76,12 +79,12 @@ def test_sold_out_card_skipped():
 def test_stops_at_first_page_with_only_sold_out():
     class Client(FakeClient):
         def text(self, url, must_contain):
-            return super().text(url, must_contain) if not self.asked else (
+            return super().text(url, must_contain) if "sayfa" not in url else (
                 self.asked.append(url) or f"var toplam = {self.total};{TRY}{SOLD_OUT}")
 
     client = Client(480)
     assert len(aksesuarix.scrape(client)) == 1
-    assert len(client.asked) == 2
+    assert len(client.asked) == 4  # her bölümde iki sayfa
 
 
 class AbroadClient:
@@ -100,9 +103,22 @@ class AbroadClient:
 def test_switches_to_lira_when_store_shows_foreign_currency():
     client = AbroadClient(obeys=True)
     assert [p.colors[0].price for p in aksesuarix.scrape(client)] == [185500]
-    assert client.asked == [None, {"ParaBirimiDegistir": "TRY"}, None]
+    assert client.asked == [None, {"ParaBirimiDegistir": "TRY"}, None, None, None]
 
 
 def test_never_reports_foreign_prices():
     with pytest.raises(RuntimeError, match="TL"):
         aksesuarix.scrape(AbroadClient(obeys=False))
+
+
+def test_product_in_both_lists_is_unisex_unless_its_name_says_otherwise():
+    class Client(FakeClient):
+        def text(self, url, must_contain):
+            return super().text(url, must_contain).replace(NAME, self.name)
+
+    def gender(name):
+        client = Client(1)
+        client.name = name
+        return [p.gender for p in aksesuarix.scrape(client)]
+
+    assert (gender("Zincir Kolye"), gender("Erkek Kolye"), gender("Kadın Küpe")) == (["unisex"], ["erkek"], ["kadin"])

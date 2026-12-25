@@ -1,11 +1,11 @@
-"""ikas altyapısındaki mağazalar: VOID, The Dad, Hypetr."""
+"""ikas altyapısındaki mağazalar: VOID, The Dad, Hypetr, Lute Urban Store, Sneaker Life."""
 import json
 import re
 import tomllib
 from itertools import islice
 from pathlib import Path
 
-from ..classify import best_source, category, color_group, fold, norm_size
+from ..classify import best_source, category, color_group, fold, listed_gender, norm_size
 from ..model import Color, Product, Size
 
 HERE = Path(__file__).parent
@@ -26,7 +26,7 @@ def page_config(html):
     return {**config, "categoryId": spec["id"], "name": spec["name"], "path": path}
 
 
-def parse(brand, shop, merchant, raw, source=""):
+def parse(brand, shop, merchant, raw, source="", women=False, men=True):
     if raw.get("type") != "PHYSICAL":  # "kombin" paketleri
         return None
     values, color_type, size_type = {}, None, None
@@ -38,8 +38,7 @@ def parse(brand, shop, merchant, raw, source=""):
         else:
             size_type = kind["id"]
     name = re.sub(r"\s+", " ", raw["name"]).strip()
-    if re.search(r"\bkadin\b", fold(name)) and not re.search(r"\berkek\b|unisex", fold(name)):
-        return None
+    gender = listed_gender(name, women, men)
     group = color_group(name)
     # başlık listelenen rengin adıyla bitiyor: "SKILL DESENLİ TRİKO - YEŞİL"
     head, dash, tail = name.rpartition(" - ")
@@ -67,11 +66,11 @@ def parse(brand, shop, merchant, raw, source=""):
             c.image = f"https://cdn.myikas.com/images/{merchant}/{photo['id']}/image_540.webp"
         c.in_stock = c.in_stock or stock
         if size := picked.get(size_type):
-            c.sizes.append(Size(size, stock, norm_size(size, cat, shop["scale"])))
+            c.sizes.append(Size(size, stock, norm_size(size, cat, shop["scale"], gender)))
     if not colors:
         return None
     return Product(f"{brand}:{raw['id']}", brand, name, f"{shop['base']}/{raw['metaData']['slug']}",
-                   cat, source, list(colors.values()))
+                   cat, source, list(colors.values()), gender=gender)
 
 
 def rows(client, base, config, order=("MANUAL_SORT", "ASC")):
@@ -93,13 +92,13 @@ def rows(client, base, config, order=("MANUAL_SORT", "ASC")):
 
 def scrape(brand, client, shop=None):
     shop = shop or SHOPS[brand]
-    raws, names = {}, {}
+    raws, names, women, men = {}, {}, set(), set()
     for slug in shop["categories"]:
         config = page_config(client.text(f"{shop['base']}/{slug}", must_contain='"apiKey"'))
-        if any("kadin" in fold(n) for n in [*config["path"], config["name"]]):
-            continue
+        side = women if any("kadin" in fold(n) for n in [*config["path"], config["name"]]) else men
         for raw in rows(client, shop["base"], config):
             raws[raw["id"]] = (config["merchantId"], raw)
+            side.add(raw["id"])
             seen = names.setdefault(raw["id"], [])
             if config["name"] not in seen:
                 seen.append(config["name"])
@@ -112,7 +111,7 @@ def scrape(brand, client, shop=None):
         new = set(list(dict.fromkeys(raw["id"] for raw in latest))[:NEW_COUNT])
     products = []
     for pid, (merchant, raw) in raws.items():
-        if p := parse(brand, shop, merchant, raw, best_source(names[pid])):
+        if p := parse(brand, shop, merchant, raw, best_source(names[pid]), pid in women, pid in men):
             p.new = pid in new
             products.append(p)
     return products

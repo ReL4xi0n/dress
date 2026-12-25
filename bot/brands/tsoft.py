@@ -2,7 +2,7 @@
 import json
 import re
 
-from ..classify import category, color_group, norm_size
+from ..classify import category, color_group, listed_gender, norm_size
 from ..model import Color, Product, Size
 
 SHOPS = {"soldoutclo": ("https://www.soldoutclo.com", "tum-urunler")}
@@ -31,7 +31,8 @@ def parse(brand, base, raw, sizes):
     stock = any(s for _, s in sizes) if sizes else bool(raw["available"])
     return Product(f"{brand}:{raw['id']}", brand, name, base + raw["url"], cat, source,
                    [Color(group, group, raw["image"], price, full if full > price else None, stock,
-                          [Size(s, ok, norm_size(s, cat, "inch")) for s, ok in sizes])])
+                          [Size(s, ok, norm_size(s, cat, "inch")) for s, ok in sizes])],
+                   gender=listed_gender(name, False, True))
 
 
 def pages(client, url):
