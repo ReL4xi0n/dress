@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-25T12:18:23+03:00",
+ "generated": "2026-12-25T13:00:42+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1086,
+   "count": 1088,
    "since": "2026-12-25"
   },
   {
@@ -22,7 +22,7 @@
    "name": "Pull&Bear",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 1293,
+   "count": 1292,
    "since": "2026-12-25"
   },
   {
@@ -46,7 +46,7 @@
    "name": "The Dad",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 102,
+   "count": 101,
    "since": "2026-12-25"
   },
   {
