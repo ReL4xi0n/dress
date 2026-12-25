@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .brands import BRANDS
 from .classify import OTHER
-from .merge import merge, read_old
+from .merge import merge, read_old, section
 
 TURKEY = timezone(timedelta(hours=3))
 
@@ -38,7 +38,10 @@ def publish(new, old_url, out, summary, accept):
         sys.exit(1)
     out.mkdir(parents=True, exist_ok=True)
     data = {"generated": now.isoformat(timespec="seconds"), **result}
-    (out / "products.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    # products.json yarınki birleştirmenin okuduğu tam kayıt, site bölüm dosyalarını okur
+    files = {"products": data, "erkek": section(data, "erkek"), "kadin": section(data, "kadin")}
+    for name, content in files.items():
+        (out / f"{name}.json").write_text(json.dumps(content, ensure_ascii=False, separators=(",", ":")), "utf-8")
     other = [f"{p['brand']}: {p['name']}" for p in result["products"] if p["category"] == OTHER]
     summary.parent.mkdir(parents=True, exist_ok=True)
     summary.write_text(json.dumps({"generated": data["generated"], "brands": result["brands"], "other": other},
@@ -62,7 +65,7 @@ def main(argv=None):
     s.add_argument("--out", type=Path, default=Path("out"))
     m = sub.add_parser("merge", help="markaları birleştirip sitenin verisini yaz")
     m.add_argument("--new", type=Path, default=Path("out"))
-    m.add_argument("--old-url", help="yayındaki products.json")
+    m.add_argument("--old-url", help="yayındaki products.json (tam kayıt)")
     m.add_argument("--out", type=Path, default=Path("site/data"))
     m.add_argument("--summary", type=Path, default=Path("data/summary.json"))
     m.add_argument("--accept", nargs="*", default=[], help="ürün sayısı yarıdan fazla düşse de kabul edilecek markalar")

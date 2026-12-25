@@ -8,18 +8,18 @@ on:
         description: Ürün sayısı yarıdan fazla düşse de yeni listesi kabul edilecek marka
         type: choice
         default: ""
-        options: ["", zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix, mattwear, hafka, flawwear, slatra, juniorcrime, soldoutclo]
+        options: ["", zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix, mattwear, hafka, flawwear, slatra, juniorcrime, soldoutclo, lute, serline, lntstep, lodblan, sneakerlife, bythreestars]
 permissions:
   contents: read
 concurrency: daily
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 100 # Aksesuarix iki bölümde sayfa başına 30 saniye bekler
     strategy:
       fail-fast: false
       matrix:
-        brand: [zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix, mattwear, hafka, flawwear, slatra, juniorcrime, soldoutclo]
+        brand: [zara, bershka, pullandbear, hm, void, thedad, hypetr, aksesuarix, mattwear, hafka, flawwear, slatra, juniorcrime, soldoutclo, lute, serline, lntstep, lodblan, sneakerlife, bythreestars]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

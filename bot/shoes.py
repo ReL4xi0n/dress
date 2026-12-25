@@ -3,7 +3,7 @@ import re
 import tomllib
 from pathlib import Path
 
-from .classify import NO_COLOR, OTHER, SHOES, category, color_group, fold, norm_size
+from .classify import NO_COLOR, OTHER, SHOES, category, color_group, fold, gender_of, norm_size
 
 RULES = tomllib.loads((Path(__file__).parent / "shoes.toml").read_text("utf-8"))
 DROP = re.compile(RULES["drop"].replace("\n", ""))
@@ -59,10 +59,14 @@ def color_of(name):
     return next((g for w in plain(name).split() if (g := color_group(w)) != NO_COLOR), NO_COLOR)
 
 
-def gender(offers):
-    """Stoktaki numaralardan: 40 ve altı kadın, 40 ve üstü erkek, ikisi de varsa unisex."""
+def gender(name, cat, offers):
+    """Stoktaki numaralardan: 40 ve altı kadın, 40 ve üstü erkek, ikisi de varsa unisex. Numara yoksa addan."""
+    if cat == "Topuklu":
+        return "kadin"
     sizes = [float(m[0]) for c in offers for s in c["sizes"] if s["stock"] and (m := re.match(r"\d+(\.\d)?", s["norm"]))]
-    if not sizes or min(sizes) < 40 < max(sizes):
+    if not sizes:
+        return gender_of(name) or "unisex"
+    if min(sizes) < 40 < max(sizes):
         return "unisex"
     return "kadin" if max(sizes) <= 40 else "erkek"
 
@@ -82,6 +86,7 @@ def only_shoes(products):
             continue
         p.category = found[2] if found else said if said in SHOES else "Sneaker"
         for c in p.colors:
+            c.old_price = None  # dördünde de her ürün her gün indirimli, eski fiyat bir şey söylemiyor
             for s in c.sizes:
                 s.norm = norm_size(s.name, p.category, "eu")
         kept.append(p)
@@ -128,5 +133,5 @@ def group(products):
         name = next((o["name"] for shop in SHOPS if (o := best.get(shop)) and not o["name"].isupper()), members[0]["name"])
         result.append({"id": key, "brand": members[0]["brand"], "name": name, "url": colors[0]["url"], "category": members[0]["category"],
                        "colors": [{**c, "group": shown} for c in colors], "new": all(o["new"] for o in members),
-                       "gender": gender(colors), "first_seen": min(o["first_seen"] for o in members), "replica": True})
+                       "gender": gender(name, members[0]["category"], colors), "first_seen": min(o["first_seen"] for o in members), "replica": True})
     return result

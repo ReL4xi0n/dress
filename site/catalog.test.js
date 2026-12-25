@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BODY, EMPTY, PIECES, apply, choose, fold, fromQuery, mix, outfit, pieces, sizeGroups, suggest, toQuery, withCats, withView } from "./catalog.js";
+import { BODY, EMPTY, PIECES, isDress, apply, choose, fold, fromQuery, mix, outfit, pieces, sizeGroups, suggest, toQuery, withCats, withView } from "./catalog.js";
 
 const color = (group, sizes, extra = {}) => ({
   name: group, group, image: "", price: 100000, old_price: null,
@@ -95,8 +95,7 @@ test("bilinmeyen değerler atılır", () => {
 
 test("her kategori bedende tam bir yerde", () => {
   const cats = Object.values(BODY).flat();
-  assert.equal(cats.length, 26);
-  assert.equal(new Set(cats).size, 26);
+  assert.equal(new Set(cats).size, cats.length);
 });
 
 test("bedenler gruplanır ve sıralanır", () => {
@@ -188,19 +187,19 @@ test("raflarda markalar sırayla gelir", () => {
 const garment = (id, category, group, more = {}) => ({
   id, brand: "zara", name: id, category, colors: [{ group, in_stock: true, price: 100, image: `https://x/${id}-f1.jpg?w=5` }], ...more,
 });
-const wardrobe = Object.values(PIECES).flatMap(([cat], i) => [garment(`a${i}`, cat, "Siyah"), garment(`b${i}`, cat, "Kırmızı")]);
+const wardrobe = Object.values(PIECES.erkek).flatMap(([cat], i) => [garment(`a${i}`, cat, "Siyah"), garment(`b${i}`, cat, "Kırmızı")]);
 
 test("kombin: yalnızca düz fonlu, stoktaki parçalar", () => {
   const bag = (id, more) => garment(id, "Çanta", "Siyah", more);
   const pool = pieces([
     bag("tamam"), bag("Deri cüzdan"), bag("model", { colors: [{ group: "Siyah", in_stock: true, image: "https://x/1-p.jpg" }] }),
     bag("yok", { colors: [{ group: "Siyah", in_stock: false, image: "https://x/1-f1.jpg" }] }), bag("baska", { brand: "hm" }),
-  ]);
+  ], "erkek");
   assert.deepEqual(pool["Yanına"].map((r) => r.product.id), ["tamam"]);
 });
 
 test("kombin: her bölgeden bir parça, en çok biri canlı renkte", () => {
-  const pool = pieces(wardrobe);
+  const pool = pieces(wardrobe, "erkek");
   for (let i = 0; i < 50; i++) {
     const worn = Object.values(outfit(pool));
     assert.equal(worn.filter(Boolean).length, 6);
@@ -209,8 +208,43 @@ test("kombin: her bölgeden bir parça, en çok biri canlı renkte", () => {
 });
 
 test("kombin: parça değişince aynısı gelmez, başka seçenek yoksa kalır", () => {
-  const pool = pieces(wardrobe), worn = outfit(pool, () => 0);
+  const pool = pieces(wardrobe, "erkek"), worn = outfit(pool, () => 0);
   assert.notEqual(choose(pool, worn, "Alt", () => 0).product, worn["Alt"].product);
   const only = { "Alt": [worn["Alt"]] };
   assert.equal(choose(only, worn, "Alt"), worn["Alt"]);
+});
+
+test("kadın kombini: elbise üstün ve altın yerini tutar, değiştirilince yine elbise gelir", () => {
+  const women = Object.values(PIECES.kadin).flatMap(([cat], i) => [garment(`a${i}`, cat, "Siyah"), garment(`b${i}`, cat, "Siyah")]);
+  const pool = pieces([...women, garment("e1", "Elbise ve tulum", "Siyah"), garment("e2", "Elbise ve tulum", "Siyah")], "kadin");
+  const worn = outfit(pool, () => 0);
+  assert.ok(isDress(worn["Üst"]));
+  assert.equal(worn["Alt"], undefined);
+  assert.ok(isDress(choose(pool, worn, "Üst", () => 0)));
+  const plain = outfit(pool, () => 0.9);
+  assert.ok(!isDress(plain["Üst"]) && plain["Alt"]);
+  assert.ok(!isDress(outfit(pieces([...wardrobe, garment("e", "Elbise ve tulum", "Siyah")], "erkek"), () => 0)["Üst"]));
+});
+
+test("replika ayakkabı: mağaza filtresi teklife bakar, sayım her mağazayı sayar", () => {
+  const offer = (shop, price, size) => color("Siyah", [[size]], { shop, price });
+  const shoe = item("lodblan", "Sneaker", [offer("lodblan", 299900, "42 numara"), offer("lntstep", 329900, "43 numara")], { replica: true });
+  const list = [shoe, item("zara", "Sneaker", [color("Siyah", [])])];
+  assert.deepEqual(run(list, {}).counts.brands, { lodblan: 1, lntstep: 1, zara: 1 });
+  assert.equal(run(list, { brands: ["lntstep"] }).items[0].color.shop, "lntstep");
+  assert.equal(run(list, { sizes: ["43 numara"] }).items[0].color.shop, "lntstep");
+  assert.equal(run(list, { brands: ["lodblan"], sizes: ["43 numara"] }).items.length, 0);
+  assert.equal(run([shoe], {}).items[0].color.price, 299900);
+});
+
+test("bölüm (erkek, kadın) adreste durur, varsayılan erkektir", () => {
+  assert.equal(fromQuery("", {}).who, "erkek");
+  assert.equal(fromQuery("?kim=baska", {}).who, "erkek");
+  assert.equal(toQuery({ ...EMPTY, who: "kadin", view: "yeni" }), "?kim=kadin&bolum=yeni");
+  assert.deepEqual(fromQuery("?kim=kadin&bolum=yeni", {}), { ...withView(EMPTY, "yeni"), who: "kadin" });
+});
+
+test("eski kategori adıyla gelen adres sayfayı boşaltmaz", () => {
+  const known = { brands: ["zara"], cats: ["Ceket"], colors: [] };
+  assert.deepEqual(fromQuery("?kategori=Ceket ve mont&marka=zara", known), { ...EMPTY, brands: ["zara"] });
 });

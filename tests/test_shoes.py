@@ -88,6 +88,11 @@ def test_gender_comes_from_sizes(sizes, want):
     assert shoes.group([row("lodblan", "Dunk Low “Panda”", sizes=sizes)])[0]["gender"] == want
 
 
+def test_gender_without_sizes_comes_from_the_name():
+    assert [shoes.group([row("bythreestars", n, sizes=())])[0]["gender"] for n in ("Hermes Paris “Men” Premium", "Mcqueen “Woman” White")] == ["erkek", "kadin"]
+    assert shoes.group([row("bythreestars", "YSL Topuklu", sizes=(), category="Topuklu")])[0]["gender"] == "kadin"
+
+
 def test_only_shoes_are_kept():
     from bot.model import Color, Product, Size
 

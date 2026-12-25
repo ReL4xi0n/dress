@@ -34,6 +34,7 @@ Katalog bütün mağazaların kadın ürünlerini de göstersin, kategoriler do�
 | Aksesuarix | `/kadin` listesi (`Crawl-delay: 30` yüzünden uzun sürer) |
 | Flawwear | `/kadin` kategorisi |
 | Junior Crime | `products.json` içinde, adından ve `kadin` koleksiyonlarından |
+| luteurbanstore.com, serlinetr.com | Sonradan istendi, ikas. Ayrı kadın bölümü yok |
 | Diğerleri | Ayrı bölüm yok. Adında "kadın" geçen ürün artık atılmaz, kadın sayılır |
 
 | Ayakkabıcı | Altyapı |
@@ -41,6 +42,8 @@ Katalog bütün mağazaların kadın ürünlerini de göstersin, kategoriler do�
 | sneakerlifetr.com | ikas, var olan okuyucu |
 | lntstep.com | Shopify, var olan okuyucu |
 | shopier.com/lodblan, shopier.com/ByThreeStars | Shopier, yeni okuyucu: `POST /s/api/v1/search_product/{mağaza}` |
+
+ThatWayClo ve Weswear da istendi, sitelerinin adresi bulunamadı.
 
 Shopier çok istekte 403 veriyor. İstekler seyrek atılır, 403 gelirse zorlanmaz.
 
@@ -66,10 +69,10 @@ Baş: Şapka ve bere, Gözlük. Üst: Tişört, Atlet ve crop, Polo, Gömlek, Bl
 
 ## Veri
 
-`erkek.json` ve `kadin.json`. Unisex ürün ikisinde de durur. Ayakkabı grubunda her mağazanın teklifi, ürünün `colors` listesinde `shop` alanıyla durur: fiyat, beden ve marka filtreleri böylece kendiliğinden çalışır.
+`erkek.json` ve `kadin.json`. Unisex ürün ikisinde de durur. `products.json` gruplanmamış tam kayıttır, yalnızca ertesi günün birleştirmesi okur. Ayakkabı grubunda her mağazanın teklifi, ürünün `colors` listesinde `shop` alanıyla durur: fiyat, beden ve marka filtreleri böylece kendiliğinden çalışır.
 
 Bir mağazaya sonradan eklenen bölümün bütün ürünleri "yeni" sayılmaz.
 
 ## Bitti sayılması için
 
-18 mağaza gerçek veriyle çalışıyor, ölçütler tutuyor, iki bölüm telefonda ve bilgisayarda kullanılıyor, README mantığı ve skill kullanımını anlatıyor.
+20 mağaza gerçek veriyle çalışıyor, ölçütler tutuyor, iki bölüm telefonda ve bilgisayarda kullanılıyor, README mantığı ve skill kullanımını anlatıyor.

@@ -49,21 +49,20 @@ def scrape(client):
         if not OURS.search(node.get("key") or ""):
             return
         cat_id = node.get("redirectCategoryId") or node["id"]
-        raws = []
         if "products-category-view" in (node.get("layout") or "") and cat_id not in seen:
             seen.add(cat_id)
-            raws = list(components(client.json(f"{BASE}/category/{cat_id}/products?ajax=true")))
-        for raw in raws:
-            p = parse(raw, node.get("name") or "")
-            if p:
+            for raw in components(client.json(f"{BASE}/category/{cat_id}/products?ajax=true")):
+                p = parse(raw, node.get("name") or "")
+                if not p:
+                    continue
                 known = products.setdefault(p.id, p)
                 known.gender = both(known.gender, p.gender)
                 known.new = known.new or bool(NEW.search(fold(node.get("name") or "")))
                 have = {c.name for c in known.colors}
                 known.colors += [c for c in p.colors if c.name not in have]
-        if not raws:
-            for sub in node.get("subcategories") or []:
-                visit(sub)
+        # Üst başlığın listesi yalnızca bir vitrin olabilir ("Koleksiyon" 8 ürün, altında 3.000): altlara her zaman inilir
+        for sub in node.get("subcategories") or []:
+            visit(sub)
 
     for root in tree["categories"]:
         if root.get("sectionName") in SECTIONS:

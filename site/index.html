@@ -11,13 +11,17 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="data/products.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="catalog.js">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body class="wait">
 <header>
   <a class="name" href="./" data-view="" data-home>Baştan ayağa</a>
+  <nav id="who" aria-label="Erkek ya da kadın">
+    <a href="./" data-who="erkek">Erkek</a>
+    <a href="?kim=kadin" data-who="kadin">Kadın</a>
+  </nav>
   <nav id="views" aria-label="Bölümler">
     <a href="?bolum=yeni" data-view="yeni">Yeni</a>
     <a href="?bolum=indirim" data-view="indirim">İndirim</a>
@@ -99,6 +103,15 @@
     <label class="check" id="only-sale"><input id="sale" type="checkbox"> <span>Sadece indirimdekiler</span></label>
   </form>
   <button id="close" type="button">Göster</button>
+</dialog>
+
+<dialog id="offers" closedby="any" aria-labelledby="offers-title">
+  <div class="sheet-head">
+    <h2 id="offers-title"></h2>
+    <button id="offers-close" type="button">Kapat</button>
+  </div>
+  <p id="offers-note"></p>
+  <ul id="offers-list"></ul>
 </dialog>
 </body>
 </html>

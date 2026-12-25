@@ -83,10 +83,10 @@ def test_product_in_both_sections_is_unisex():
     assert {p.gender for p in zara.scrape(FakeClient([node(5)], {5: RAW}))} == {"erkek"}
 
 
-def test_does_not_descend_when_parent_has_products():
+def test_descends_even_when_parent_has_products():
     client = FakeClient([node(10, subs=[node(11)]), node(20, subs=[node(21)])], {10: RAW, 21: RAW})
     products = zara.scrape(client)
-    assert client.asked == [99, 10, 20, 21]
+    assert client.asked == [99, 10, 11, 20, 21]  # üst liste yalnızca bir vitrin olabilir
     assert len(products) == 2
 
 
