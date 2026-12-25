@@ -1,0 +1,24 @@
+# Ticimax altyapısındaki mağazalar. categories: sitedeki kategori adresleri, genelden özele.
+# pages: beden bilgisi listede yok, her ürünün kendi sayfası açılır.
+[mattwear]
+base = "https://www.mattwear.com.tr"
+pages = true
+categories = ["cok-satanlar", "aksesuar", "canta", "t-shirt", "gomlek", "sweatshirt1", "ceket", "pantolon1", "esofman1", "sort1"]
+
+[hafka]
+base = "https://www.hafkagiyim.com"
+categories = ["t-shirt", "gomlek", "sweatshirt", "kazak", "ceket", "mont", "pantolon", "esofman"]
+
+[flawwear]
+base = "https://www.flawwears.com"
+pages = true
+categories = [
+  "erkek/ust-giyim", "erkek/alt-giyim", "erkek/dis-giyim", "erkek-aksesuar", "erkek-takimlar",
+  "erkek-tisort", "erkek/ust-giyim/hoodie", "erkek-triko", "erkek-ceket-ve-mont", "erkek-yagmurluk",
+  "erkek-pantolon", "erkek-jean", "erkek-esofman",
+]
+
+[slatra]
+base = "https://www.slatra.com.tr"
+pages = true
+categories = ["ustgiyim", "alt-giyim", "dis-giyim", "ic-giyim", "aksesuar"]
