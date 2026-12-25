@@ -35,6 +35,7 @@ jobs:
     if: ${{ !cancelled() }} # bir marka düşse de diğerleri yayınlanır
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency: publish # site.yml ile aynı anda yayınlamasın
     permissions:
       contents: write
       pages: write
@@ -44,6 +45,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # tarama sürerken değişen sayfa eski hâliyle yayınlanmasın
       - uses: actions/configure-pages@v5
         id: pages
       - uses: actions/download-artifact@v4
