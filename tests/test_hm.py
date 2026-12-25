@@ -69,6 +69,17 @@ def test_zero_stock_size():
     assert [s.stock for s in c.sizes][:3] == [False, True, False] and c.in_stock
 
 
+def test_womens_32_is_already_european():
+    raw = {**copy.deepcopy(HIT), "category": "ladies_jeans_wide", "title": "Wide High Waist Jeans"}
+    raw["sizes"] = [{**raw["sizes"][0], "name": n} for n in ("32", "34")]
+    assert [s.norm for s in hm.parse(raw, "kadin").colors[0].sizes] == ["32", "34"]
+    assert [s.norm for s in hm.parse(raw, "erkek").colors[0].sizes] == ["42", "44"]
+
+
+def test_dog_clothes_are_not_clothes():
+    assert hm.parse({**HIT, "category": "ladies_dog", "title": "Köpek Atkısı"}, "kadin").category == "Diğer"
+
+
 def test_each_color_links_to_its_own_page():
     raw = {**variant("1341400007", "Mavi"), "pdpUrl": "/tr_tr/productpage.1341400007.html"}
     [p] = hm.scrape(FakeClient([[HIT, raw]]), lists=["x.html"])

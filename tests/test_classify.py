@@ -85,6 +85,16 @@ from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lowe
     (("zara", ["HAIR COSMETICS", "CARE HAIR"], "", "ZARA SAÇ SPREYİ DENİZ SUYU ETKİLİ 150ML"), "Diğer"),
     (("zara", ["HAIR COSMETICS", "CARE HAIR"], "", "SOLAR MANGO SAÇ PARFÜMÜ 75 ML"), "Parfüm"),
     (("zara", ["NIGHTIE/PYJAMAS"], "", "KARELİ PİJAMA TAKIMI"), "İç giyim"),
+    (("hm", ["ladies_lingerie_shapewear_tights"], "", "Külotlu Çorap Control Top 40 Denye Lycra®"), "Çorap"),
+    (("hm", ["ladies_tops_camisoles"], "", "Etek Ucu Balon Kesimli Kısa Üst"), "Bluz"),
+    (("hm", ["ladies_dresses_flared"], "", "Etek Ucu Fırfırlı Elbise"), "Elbise ve tulum"),
+    (("hm", ["ladies_shoes_slingback"], "", "Sivri Burunlu Arkası Açık Ayakkabı"), "Klasik, loafer ve babet"),
+    (("hm", ["ladies_shoes_heels_pumps"], "", "Topuklu Arkası Açık Ayakkabı"), "Topuklu"),
+    (("bershka", ["Topuklu Sandalet"], "", "TOKALI ARKASI AÇIK AYAKKABI"), "Topuklu"),
+    (("hm", ["ladies_maternity_bottoms"], "", "MAMA 2 Parçalı Jarse Set"), "Takım"),
+    (("hm", ["ladies_premium_selection_accessories"], "", "İpek Kumaş Kaplı Saç Lastiği"), "Takı"),
+    (("hm", ["ladies_tops_bralette"], "", "Pullu Büstiyer Üst"), "Atlet ve crop"),
+    (("hm", ["ladies_lingerie_bodiescorsets"], "", "V Yakalı Dantel Body"), "İç giyim"),
     (("void", [], "Yeni", "Bilinmeyen şey"), "Diğer"),
 ])
 def test_category(args, want):
