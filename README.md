@@ -1,13 +1,14 @@
 # Baştan ayağa
 
-Sekiz mağazanın erkek ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
+On dört mağazanın erkek ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
 
 **Site:** https://rel4xi0n.github.io/dress/
 
-Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix.
+Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo.
 
 ## Neler yapar
 
+- **Kombin:** ana sayfa her açılışta gerçek ürünlerden tepeden tırnağa bir kombin serer ve toplamını yazar. Parçalar tek tek ya da topluca değişir. Yalnızca düz beyaz fonda çekilmiş fotoğrafları olan Zara, Bershka ve Pull&Bear parçaları kullanılır.
 - **Baştan ayağa gezinme:** Baş, Üst, Dış, Alt, Ayak, Yanına. Her mağazanın kendi kategorileri bu düzene çevrilir.
 - **Yeni:** mağazanın yeni diye sunduğu ürünler ve listeye son iki haftada eklenenler.
 - **İndirim:** en çok ucuzlayan en üstte. %30, %50 ve %70 üstü tek dokunuşla süzülür.
@@ -65,8 +66,13 @@ node --test "site/*.test.js"
 | H&M | `hm.py` | Yeni ürünler listesi | |
 | VOID, The Dad, Hypetr | `ikas.py` | Mağazanın en son eklediği 30 ürün | Üçü de ikas altyapısında |
 | Aksesuarix | `aksesuarix.py` | Ürün kartındaki "Yeni" işareti | Beden bilgisi yok, tarama yaklaşık 20 dakika sürer |
+| Hafka | `ticimax.py` | Mağazanın en son eklediği 30 ürün | |
+| Mattwear, Flawwear, Slatra | `ticimax.py` | Mağazanın en son eklediği 30 ürün | Bedenler için her ürünün sayfası açılır, Slatra yaklaşık yarım saat sürer |
+| Junior Crime | `shopify.py` | Yayın tarihi, son 30 gün | |
+| Soldoutclo | `tsoft.py` | Mağazanın en son eklediği 30 ürün | Hazır kombinler listeye girmez |
 
 - Aksesuarix'in `robots.txt` dosyası istekler arasında 30 saniye istiyor, bot buna uyar. Bedenler yalnızca tek tek ürün sayfalarında olduğu için alınmaz. Hazır kombinler ve ev eşyaları listeye girmez.
+- Bazı mağazalar yurt dışından gelene fiyatı döviz gösterir, GitHub'ın sunucuları da yurt dışındadır. Aksesuarix, Junior Crime, Soldoutclo ve Ticimax okuyucuları para biriminin TL olduğunu doğrular, değilse durur.
 - Beden filtresi seçiliyken bedeni bilinmeyen ürünler gizlenir, sayfa bunu yazar ve geri getirme düğmesi koyar.
 - Fiyat ve stok günde bir kez okunur. Satın almadan önce mağazanın sayfasına bak.
 
@@ -79,8 +85,9 @@ node --test "site/*.test.js"
 ## Yeni mağaza ekleme
 
 - **ikas altyapılı mağaza:** `bot/brands/ikas.toml` dosyasına adresini, beden ölçeğini, erkek kategorilerini ve varsa yeni gelenler kategorisini ekle.
+- **Ticimax altyapılı mağaza:** `bot/brands/ticimax.toml` dosyasına adresini ve erkek kategorilerini ekle. Listede beden gelmiyorsa `pages = true` yaz.
 - **Başka altyapı:** `bot/brands/` içine `scrape(client)` fonksiyonu olan bir dosya yaz. Önce sitenin `robots.txt` dosyasına bak, bekleme süresi istiyorsa `Client(delay=...)` ile ver.
-- İkisinde de mağazayı `bot/brands/__init__.py` ve `bot/merge.py` içindeki listelere, `daily.yml` içindeki matrise ve `accept` seçeneklerine ekle.
+- Hepsinde mağazayı `bot/brands/__init__.py` ve `bot/merge.py` içindeki listelere, `daily.yml` içindeki matrise ve `accept` seçeneklerine ekle.
 
 ## Kullanılan projeler
 
@@ -90,6 +97,6 @@ node --test "site/*.test.js"
 | [reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | Mağazaların veri adreslerini araştırmak için yardımcı araç. Günlük botun parçası değildir, kurulması gerekmez | MIT |
 | [uv](https://github.com/astral-sh/uv) | Python sürümü ve paketleri | MIT / Apache-2.0 |
 | [pytest](https://github.com/pytest-dev/pytest) | Bot testleri | MIT |
-| [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) | Yazı tipi, siteyle birlikte sunulur | SIL OFL 1.1 (`site/fonts/OFL.txt`) |
+| [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) | Yazı tipi, siteyle birlikte sunulur | SIL OFL 1.1 (`site/fonts/OFL.txt`) |
 
 Bu, mağazalarla bağlantısı olmayan kişisel bir projedir. Ürün adları, fotoğrafları ve markalar sahiplerine aittir. Fotoğraflar kopyalanmaz, mağazaların kendi adreslerinden yüklenir.

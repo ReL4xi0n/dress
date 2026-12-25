@@ -1,4 +1,4 @@
-import { BODY, EMPTY, OFFS, apply, defaultSort, fromQuery, mix, percent, sizeGroups, suggest, toQuery, withCats, withView, without } from "./catalog.js";
+import { BODY, EMPTY, OFFS, PIECES, apply, choose, defaultSort, fromQuery, mix, outfit, percent, pieces, sizeGroups, suggest, toQuery, withCats, withView, without } from "./catalog.js";
 
 const STEP = 60;
 const SHELF = 16;
@@ -34,8 +34,7 @@ function change(next, push = true) {
   state = next;
   history[push ? "pushState" : "replaceState"](null, "", toQuery(state) || location.pathname);
   render();
-  const top = document.querySelector("main").offsetTop - document.querySelector("header").offsetHeight;
-  if (scrollY > top) scrollTo({ top });
+  if (scrollY > 0 && push) scrollTo({ top: 0 });
 }
 
 const pick = (key, pressed, label, count, onclick, ...extra) =>
@@ -49,6 +48,7 @@ function renderBody(counts) {
     const open = all.some((c) => state.cats.includes(c));
     return h("li", { class: open && "open" },
       h("button", { type: "button", class: "zone", "data-key": `zone:${zone}`, "aria-pressed": String(whole), "aria-expanded": String(open),
+        onpointerenter: () => light(zone), onpointerleave: () => light(null), onfocus: () => light(zone), onblur: () => light(null),
         onclick: () => change(withCats(products, state, whole ? [] : all)) }, zone),
       open && h("ul", {}, ...all.map((c) => h("li", {},
         pick(`cat:${c}`, !whole && state.cats.includes(c), c, counts[c] ?? 0,
@@ -85,12 +85,16 @@ function renderFilters(counts) {
   }));
 
   for (const key of ["min", "max"]) if (document.activeElement !== $(key)) $(key).value = state[key] ?? "";
+  $("reset").hidden = !count();
   $("only-sale").hidden = state.view === "indirim";
   $("sale").checked = state.sale;
   $("sort").value = state.sort;
   if (document.activeElement !== $("q")) $("q").value = state.q;
 }
 const openGroups = new Set(["Harf"]);
+
+// Paneldeki seçimlerin sayısı
+const count = () => state.sizes.length + state.colors.length + (state.min != null || state.max != null ? 1 : 0) + (state.sale ? 1 : 0);
 
 const LABEL = { brands: "Marka", cats: "Kategori", sizes: "Beden", colors: "Renk", price: "Fiyat", sale: "İndirim", off: "İndirim oranı", q: "Arama", view: "Bölüm" };
 
@@ -110,7 +114,7 @@ function renderChosen() {
   const any = chips.length || state.off != null || state.brands.length || state.cats.length;
   $("chosen").replaceChildren(...chips,
     ...(any ? [h("button", { type: "button", class: "clear", "data-key": "clear", onclick: () => change({ ...EMPTY, view: state.view, sort: state.sort }) }, "Hepsini temizle")] : []));
-  const n = state.sizes.length + state.colors.length + (range ? 1 : 0) + (state.sale ? 1 : 0);
+  const n = count();
   $("open").textContent = n ? `Filtrele (${n})` : "Filtrele";
 }
 
@@ -139,26 +143,91 @@ const HEAD = {
   indirim: ["İndirim", "En çok ucuzlayan en üstte."],
 };
 
+// Listenin adı: seçilen kategori, bölge ya da mağaza. Hiçbiri yoksa bölümün adı.
+function heading() {
+  const zone = Object.entries(BODY).find(([, cats]) => state.cats.length > 1 && state.cats.every((c) => cats.includes(c)));
+  if (state.cats.length === 1) return state.cats[0];
+  if (zone) return zone[0];
+  if (state.brands.length === 1) return brandName(state.brands[0]);
+  if (state.q.trim()) return `“${state.q.trim()}”`;
+  return HEAD[state.view][0];
+}
+
 function renderHead(counts, total) {
   for (const a of $("views").children) {
     if (a.dataset.view === state.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
-  const [title, lead] = HEAD[state.view];
-  document.title = state.view ? `${title}, Baştan ayağa` : "Baştan ayağa";
-  $("head").className = state.view;
-  $("title").textContent = title;
-  $("lead").textContent = lead;
+  const title = heading();
+  document.title = title === HEAD[""][0] ? "Baştan ayağa" : `${title}, Baştan ayağa`;
+  document.body.dataset.view = state.view;
+  $("title").replaceChildren(title, " ", h("small", { role: "status" }, h("span", { class: "sr" }, "Ürün sayısı "), number.format(total)));
+  $("lead").textContent = title === HEAD[state.view][0] ? HEAD[state.view][1] : state.view ? HEAD[state.view][0] : "";
   $("offs").replaceChildren(...(state.view === "indirim" ? OFFS.map((n) =>
     pick(`off:${n}`, state.off === n, `%${n} ve üstü`, counts[n] ?? 0, () => change({ ...state, off: state.off === n ? null : n }))) : []));
-  const noun = state.cats.length === 1 ? state.cats[0].toLocaleLowerCase("tr") : "ürün";
-  $("count").textContent = `${number.format(total)} ${noun}`;
+}
+
+// Ana sayfadaki kombin. Her parça kendi başına değiştirilebilir.
+let pool, worn;
+const ICON = "M16.5 6.5A7 7 0 1 0 17 12M17 3v4h-4";
+function icon(d) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 20 20");
+  svg.setAttribute("aria-hidden", "true");
+  svg.append(document.createElementNS(svg.namespaceURI, "path"));
+  svg.firstChild.setAttribute("d", d);
+  return svg;
+}
+
+function piece(zone) {
+  const { product: p, color: c } = worn[zone];
+  const url = c.url || p.url;
+  return h("figure", { class: "piece", "data-zone": zone, "data-from": p.brand },
+    h("a", { href: url.startsWith("https://") ? url : null, target: "_blank", rel: "noopener", "aria-label": `${p.name}, ${p.brand_name}, ${money(c.price)}` },
+      h("img", { alt: "", src: c.image, width: 2, height: 3, decoding: "async", fetchpriority: "high" })),
+    h("figcaption", {}, h("strong", {}, money(c.price)), h("span", {}, p.brand_name),
+      h("button", { type: "button", "aria-label": `${zone}: başka parça seç`, title: "Başka parça", onclick: () => swap(zone) }, icon(ICON))));
+}
+
+function renderSum() {
+  const total = Object.values(worn).reduce((sum, r) => sum + r.color.price, 0);
+  $("sum").replaceChildren("Baştan ayağa ", h("span", {}, money(Math.round(total / 100) * 100)));
+}
+
+function swap(zone) {
+  worn[zone] = choose(pool, worn, zone);
+  const old = $("pieces").querySelector(`[data-zone="${zone}"]`);
+  const next = piece(zone);
+  old.replaceWith(next);
+  next.querySelector("button").focus({ preventScroll: true });
+  renderSum();
+}
+
+function dress() {
+  pool ??= pieces(products);
+  const next = outfit(pool);
+  if (!Object.values(next).every(Boolean)) return false;
+  worn = next;
+  $("pieces").replaceChildren(...Object.keys(PIECES).map(piece));
+  renderSum();
+  return true;
+}
+
+const light = (zone) => {
+  for (const f of $("pieces").children) f.classList.toggle("dim", zone != null && f.dataset.zone !== zone);
+};
+
+function renderHome() {
+  const home = toQuery({ ...state, sort: defaultSort(state.view) }) === "";
+  document.body.classList.toggle("home", home);
+  $("outfit").hidden = !home || !(worn || dress());
+  renderShelves(home);
 }
 
 // Ana sayfanın rafları. Bir filtre seçilince yerlerini sonuçlara bırakır.
 let shelves;
-function renderShelves() {
-  $("shelves").hidden = toQuery({ ...state, sort: defaultSort(state.view) }) !== "";
-  if ($("shelves").hidden || shelves) return;
+function renderShelves(home) {
+  $("shelves").hidden = !home;
+  if (!home || shelves) return;
   shelves = ["yeni", "indirim"].map((view) => {
     const { items } = apply(products, withView(EMPTY, view));
     if (!items.length) return null;
@@ -174,7 +243,7 @@ function renderShelves() {
     new ResizeObserver(ends).observe(row);
     return h("section", { class: `shelf ${view}` },
       h("div", { class: "shelf-head" }, h("h2", {}, HEAD[view][0]),
-        h("a", { href: `?bolum=${view}`, "data-view": view }, `Hepsini gör (${number.format(items.length)})`), back, next), row);
+        h("a", { href: `?bolum=${view}`, "data-view": view }, `${number.format(items.length)} ürünün hepsi`), back, next), row);
   }).filter(Boolean);
   $("shelves").replaceChildren(...shelves);
 }
@@ -194,6 +263,7 @@ function card({ product: p, color: first }, index) {
       : [h("strong", {}, money(c.price))]));
     tag.hidden = !percent(c);
     tag.replaceChildren(h("span", { class: "sr" }, "İndirim "), `%${percent(c)}`);
+    price.append(" ", tag);
     sizes.textContent = c.sizes.filter((z) => z.stock).map((z) => z.name).join("  ");
   };
   const colors = p.colors.filter((c) => c.in_stock);
@@ -205,10 +275,9 @@ function card({ product: p, color: first }, index) {
     if (SWATCH[c.group]) dot.firstChild.style.background = SWATCH[c.group];
     return dot;
   }));
-  const link = h("a", { target: "_blank", rel: "noopener" }, h("div", { class: "photo" }, img, tag, p.new && h("span", { class: "fresh" }, "Yeni")), h("h3", {}, p.name));
+  const link = h("a", { target: "_blank", rel: "noopener" }, h("div", { class: "photo" }, img, p.new && h("span", { class: "fresh" }, "Yeni")), price, h("h3", {}, p.name));
   show(first);
-  return h("li", {}, link,
-    h("p", { class: "brand" }, p.brand_name), price, dots, sizes);
+  return h("li", {}, link, h("p", { class: "brand" }, p.brand_name), dots, sizes);
 }
 
 function more() {
@@ -224,7 +293,7 @@ function render() {
   results = items;
   shown = 0;
   renderHead(counts.off, items.length);
-  renderShelves();
+  renderHome();
   renderBody(counts.cats);
   renderFilters(counts);
   renderChosen();
@@ -254,22 +323,19 @@ function wire() {
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // yeni sekmede açma çalışsın
     e.preventDefault();
     clearTimeout(timer);
-    change(withView({ ...state, q: $("q").value }, link.dataset.view));
+    change("home" in link.dataset ? EMPTY : withView({ ...state, q: $("q").value }, link.dataset.view));
     scrollTo({ top: 0 });
   });
 
   const sheet = $("sheet");
+  $("shuffle").addEventListener("click", dress);
+  $("reset").addEventListener("click", () => change({ ...state, sizes: [], colors: [], min: null, max: null, sale: false, nosize: false }));
   $("open").addEventListener("click", () => sheet.showModal());
   $("close").addEventListener("click", () => sheet.close());
   if (!("closedBy" in HTMLDialogElement.prototype)) sheet.addEventListener("click", (e) => {
     const r = sheet.getBoundingClientRect();
     if (e.target === sheet && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) sheet.close();
   });
-  // Aynı form geniş ekranda kenarda, telefonda pencerede durur.
-  const wide = matchMedia("(min-width: 60rem)");
-  const place = () => { if (wide.matches) sheet.close(); $(wide.matches ? "rail" : "sheet-body").append($("filters")); };
-  wide.addEventListener("change", place);
-  place();
   addEventListener("popstate", () => {
     clearTimeout(timer);
     if (document.activeElement?.matches("input")) document.activeElement.blur(); // yazılan eski metin kutuda kalmasın
