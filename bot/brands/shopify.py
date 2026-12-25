@@ -1,4 +1,4 @@
-"""Shopify altyapısındaki mağazalar: Junior Crime, LNT Step, Oath İstanbul. Ürünlerin tamamı products.json içinde."""
+"""Shopify altyapısındaki mağazalar: Junior Crime, LNT Step, Oath İstanbul, Voyant. Ürünlerin tamamı products.json içinde."""
 import re
 from datetime import datetime
 
@@ -6,7 +6,7 @@ from ..classify import NO_COLOR, category, color_group, fold, listed_gender, nor
 from ..model import Color, Product, Size, is_recent
 
 SHOPS = {"juniorcrime": "https://juniorcrime.com", "lntstep": "https://lntstep.com",
-         "oath": "https://oathistanbul.com"}
+         "oath": "https://oathistanbul.com", "voyant": "https://shopvoyant.com"}
 PAGE = 250
 
 

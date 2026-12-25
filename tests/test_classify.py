@@ -62,6 +62,7 @@ from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lowe
     (("hypetr", [], "Boxer", "3'lü Boxer Şort"), "İç giyim"),
     (("aksesuarix", [], "", "Deri Kartlık Cüzdan"), "Cüzdan"),
     (("juniorcrime", [], "", "Yıkama Efektli Baggy Jean Pantolon"), "Jean"),
+    (("voyant", ["Zip-Up"], "", "Nocturno Zip-Up - Siyah"), "Sweatshirt"),
     (("hafka", [], "PANTOLON", "Gri Dokulu Soft Jogger Pantolon"), "Eşofman"),
     (("hafka", [], "PANTOLON", "Siyah Premium Basic Boxy Fit Takım Elbise"), "Takım"),
     (("void", [], "Kadın Crop & Body", "Basic Premium Body Suit"), "Atlet ve crop"),
