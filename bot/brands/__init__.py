@@ -19,6 +19,10 @@ BRANDS = {
     "soldoutclo": lambda: tsoft.scrape("soldoutclo", Client()),
     "lute": lambda: ikas.scrape("lute", Client()),
     "serline": lambda: ikas.scrape("serline", Client()),
+    "weswear": lambda: ikas.scrape("weswear", Client()),
+    "thatway": lambda: ikas.scrape("thatway", Client()),
+    "ghostwear": lambda: ikas.scrape("ghostwear", Client()),
+    "point2124": lambda: ikas.scrape("point2124", Client()),
     "oath": lambda: shopify.scrape("oath", Client(session_send())),
     # Ayakkabıcılar, bkz. bot/shoes.py
     "sneakerlife": lambda: only_shoes(ikas.scrape("sneakerlife", Client())),

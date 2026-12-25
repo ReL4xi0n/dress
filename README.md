@@ -1,10 +1,10 @@
 # Baştan ayağa
 
-Yirmi bir mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
+Yirmi beş mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
 
 **Site:** https://rel4xi0n.github.io/dress/
 
-Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul.
+Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul, WesWear, ThatWay, Ghost Wear, Point2124.
 
 Ayakkabıcılar: LNT Step, Lod Blan, Sneaker Life, Three Stars.
 
@@ -115,7 +115,7 @@ node --test "site/*.test.js"
 | Zara | `zara.py` | Yeni ürünler kategorileri | Beden bilgisi yok. Bütün alt kategoriler gezilir |
 | Bershka, Pull&Bear | `inditex.py` | Satışa çıkış tarihi, son 30 gün | |
 | H&M | `hm.py` | Yeni ürünler listesi | |
-| VOID, The Dad, Hypetr, Lute Urban, Serline, Sneaker Life | `ikas.py` | Mağazanın en son eklediği 30 ürün | Hepsi ikas altyapısında |
+| VOID, The Dad, Hypetr, Lute Urban, Serline, WesWear, ThatWay, Ghost Wear, Point2124, Sneaker Life | `ikas.py` | Mağazanın en son eklediği 30 ürün. Point2124'te listeye son iki haftada eklenenler | Hepsi ikas altyapısında |
 | Aksesuarix | `aksesuarix.py` | Ürün kartındaki "Yeni" işareti | Beden bilgisi yok, tarama iki bölümle bir saate yaklaşır |
 | Hafka | `ticimax.py` | Mağazanın en son eklediği 30 ürün | |
 | Mattwear, Flawwear, Slatra | `ticimax.py` | Mağazanın en son eklediği 30 ürün | Bedenler için her ürünün sayfası açılır, Slatra yaklaşık yarım saat sürer |

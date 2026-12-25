@@ -114,6 +114,8 @@ def test_color(name, want):
 
 @pytest.mark.parametrize("args,want", [
     (("32", "Pantolon", "inch"), "42"),
+    (("Medium", "Tişört", "inch"), "M"), (("X Large", "Tişört", "inch"), "XL"), (("XXLARGE", "Pantolon", "inch"), "XXL"),
+    (("Standart Beden ( S-XL arası uyumlu)", "Şapka ve bere", "inch"), "Tek beden"),
     (("32/34", "Jean", "inch"), "42"),
     (("48", "Pantolon", "inch"), "48"),  # inçte 40'tan büyük sayı zaten Avrupa bedeni
     (("42", "Pantolon", "eu"), "42"),

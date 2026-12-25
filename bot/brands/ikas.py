@@ -1,4 +1,4 @@
-"""ikas altyapısındaki mağazalar: VOID, The Dad, Hypetr, Lute Urban Store, Sneaker Life."""
+"""ikas altyapısındaki mağazalar: VOID, The Dad, Hypetr, Lute Urban Store, Serline, WesWear, ThatWay, Ghost Wear, Point2124, Sneaker Life."""
 import json
 import re
 import tomllib

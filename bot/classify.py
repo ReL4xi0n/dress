@@ -113,4 +113,8 @@ def norm_size(name, category, scale, gender="erkek"):
         return str(n + 10 if scale == "inch" and n <= (33 if gender == "kadin" else 40) else n)
     if category in SHOES and re.fullmatch(r"\d{2}([.,]\d)?", name):
         return name.replace(",", ".") + " numara"
+    if m := re.fullmatch(r"(X*) ?(SMALL|MEDIUM|LARGE)", name):  # "X LARGE"
+        name = m[1] + m[2][0]
+    if name.startswith("STANDART BEDEN"):
+        return "Tek beden"
     return SAME_SIZE.get(name, name)
