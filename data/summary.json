@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-25T16:12:29+03:00",
+ "generated": "2026-12-25T17:00:14+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 11327,
+   "count": 11312,
    "since": "2026-12-25"
   },
   {
@@ -14,7 +14,7 @@
    "name": "Bershka",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 2368,
+   "count": 2409,
    "since": "2026-12-25"
   },
   {
@@ -22,7 +22,7 @@
    "name": "Pull&Bear",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 3106,
+   "count": 3105,
    "since": "2026-12-25"
   },
   {
@@ -30,7 +30,7 @@
    "name": "H&M",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 8676,
+   "count": 8670,
    "since": "2026-12-25"
   },
   {
@@ -46,7 +46,7 @@
    "name": "The Dad",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 101,
+   "count": 102,
    "since": "2026-12-25"
   },
   {
@@ -118,7 +118,7 @@
    "name": "Lute Urban",
    "updated": "2026-12-25",
    "stale": false,
-   "count": 450,
+   "count": 449,
    "since": "2026-12-25"
   },
   {
@@ -135,6 +135,38 @@
    "updated": "2026-12-25",
    "stale": false,
    "count": 41,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "weswear",
+   "name": "WesWear",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 250,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "thatway",
+   "name": "ThatWay",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 160,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "ghostwear",
+   "name": "Ghost Wear",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 135,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "point2124",
+   "name": "Point2124",
+   "updated": "2026-12-25",
+   "stale": false,
+   "count": 11,
    "since": "2026-12-25"
   },
   {
@@ -226,10 +258,10 @@
   "pullandbear: Puantiyeli iPhone Kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
   "pullandbear: Çizgili kalpli iPhone kılıfı",
-  "pullandbear: Meyve desenli şeffaf iPhone kılıfı",
-  "pullandbear: Sticker'lı iPhone kılıfı",
   "pullandbear: Basic iPhone kılıfı",
   "pullandbear: Leopar desenli iPhone kılıfı",
+  "pullandbear: Meyve desenli şeffaf iPhone kılıfı",
+  "pullandbear: Sticker'lı iPhone kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
   "pullandbear: Kontrast kenarlı iPhone kılıfı",
   "pullandbear: Vantuzlu iPhone kılıfı",
