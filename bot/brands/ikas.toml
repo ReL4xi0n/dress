@@ -54,8 +54,43 @@ categories = [
   "pantolon", "esofman-alti", "sort---bermuda", "corap", "bere", "sapka",
 ]
 
+[weswear]
+base = "https://weswearshop.com"
+new = "new-drop"
+scale = "inch"
+categories = [
+  "new-drop", "ust-giyim", "alt-giyim", "t-shirt", "gomlek", "hoodie", "sweatshirt", "kazak", "gabardin-ceket",
+  "pantolon", "esofman", "esofman-1", "sort",
+]
+
+# Tür listelerinde kadın ve erkek karışık, cinsiyeti yalnızca "erkek" ve "kadin" listeleri söyler
+[thatway]
+base = "https://thatwaytr.com"
+new = "tum-urunler"
+scale = "inch"
+categories = [
+  "esofman", "erkek", "kadin", "kadin-ust-giyim", "kadin-alt-giyim", "kadin-t-shirt", "kadin-sweatshirt", "kadin-ceket",
+  "kadin-pantolon", "kadin-esofman",
+]
+
+[ghostwear]
+base = "https://ghostwear.com.tr"
+new = "tum-urunler"
+scale = "inch"
+categories = [
+  "tum-urunler", "tek-fiyat-399-tl", "tisort", "atlet", "gomlek", "sweatshirt", "triko-kazak", "zip-hoodie", "ceket",
+  "pantolon", "esofman", "esofman-takim", "sort", "bere", "cap-sapka",
+]
+
+# Bütün mağaza on kadar ürün: "en son eklenen 30" hepsini yeni sayardı, bu yüzden new yok
+[point2124]
+base = "https://point2124.com"
+scale = "inch"
+categories = ["tum-urunler", "hoodie", "t-shirt", "bottoms", "accessories"]
+
 # Ayakkabıcı, bkz. bot/shoes.py
 [sneakerlife]
 base = "https://sneakerlifetr.com"
+new = "tum-snekar"
 scale = "eu"
 categories = ["tum-snekar", "nike-bot", "nike-terlik", "adidas-terlik", "ugg", "birkenstock"]
