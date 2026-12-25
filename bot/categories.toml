@@ -11,6 +11,9 @@
 "OVERSHIRT" = "Ceket"
 "IMIT JEWELLER" = "Takı"
 
+[types.voyant]
+"Zip-Up" = "Sweatshirt"
+
 # Ürün adı genel, mağazanın türü ya da listesi daha ayrıntılıysa mağaza haklıdır:
 # adı "Baggy pantolon", listesi "Denim" olan ürün Jean'dir.
 [refine]

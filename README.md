@@ -1,10 +1,10 @@
 # Baştan ayağa
 
-Yirmi beş mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
+Yirmi altı mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
 
 **Site:** https://rel4xi0n.github.io/dress/
 
-Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul, WesWear, ThatWay, Ghost Wear, Point2124.
+Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul, WesWear, ThatWay, Ghost Wear, Point2124, Voyant.
 
 Ayakkabıcılar: LNT Step, Lod Blan, Sneaker Life, Three Stars.
 
@@ -119,7 +119,7 @@ node --test "site/*.test.js"
 | Aksesuarix | `aksesuarix.py` | Ürün kartındaki "Yeni" işareti | Beden bilgisi yok, tarama iki bölümle bir saate yaklaşır |
 | Hafka | `ticimax.py` | Mağazanın en son eklediği 30 ürün | |
 | Mattwear, Flawwear, Slatra | `ticimax.py` | Mağazanın en son eklediği 30 ürün | Bedenler için her ürünün sayfası açılır, Slatra yaklaşık yarım saat sürer |
-| Junior Crime, LNT Step, Oath İstanbul | `shopify.py` | Yayın tarihi, son 30 gün | |
+| Junior Crime, LNT Step, Oath İstanbul, Voyant | `shopify.py` | Yayın tarihi, son 30 gün | |
 | Soldoutclo | `tsoft.py` | Mağazanın en son eklediği 30 ürün | Hazır kombinler listeye girmez |
 | Lod Blan, Three Stars | `shopier.py` | Ürünün "yeni" etiketi | Shopier otomatik isteği reddediyor (403), bot zorlamaz. Listeleri `data/elle/` klasöründen gelir, numaraları bilinmez |
 
