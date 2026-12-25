@@ -71,7 +71,8 @@ def category(brand, types, source, name):
     exact = RULES["types"].get(brand, {})
     by_name = by_words(name)
     by_type = next((exact[t] for t in types if t in exact), None) or next((c for t in types if (c := by_words(t))), None)
-    by_source = by_words(source)
+    # "Ayakkabı ve aksesuar" listesinde telefon kılıfı da durur, tek başına kanıt değildir
+    by_source = None if "aksesuar" in fold(source) else by_words(source)
     # Adında "zincir", "yüzük" geçen gömlek yine gömlektir
     if by_name and by_type in CLOTHES and by_name not in CLOTHES | {"Çorap", "İç giyim", "Takım"}:
         by_name = by_type

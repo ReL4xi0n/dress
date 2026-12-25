@@ -9,7 +9,7 @@ class Blocked(Exception):
     """Site bizi reddetti ya da veri yerine başka bir sayfa gönderdi."""
 
 
-OPTIONS = {"impersonate": "chrome", "stealthy_headers": True, "timeout": 30, "retries": 1}
+OPTIONS = {"impersonate": "chrome", "stealthy_headers": True, "timeout": 60, "retries": 1}
 
 
 def ask(http, url, **kw):
