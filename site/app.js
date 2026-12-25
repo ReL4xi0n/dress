@@ -1,4 +1,4 @@
-import { BODY, EMPTY, OFFS, WHO, apply, choose, defaultSort, fromQuery, gap, isDress, mix, offers, outfit, percent, pieces, shopOf, sizeGroups, suggest, toQuery, withCats, withView, without } from "./catalog.js";
+import { BODY, EMPTY, OFFS, WHO, apply, choose, defaultSort, fromQuery, gap, isDress, mix, moveTo, offers, outfit, percent, pieces, select, shopOf, sizeGroups, suggest, toQuery, toggleView, withCats, withView, without } from "./catalog.js";
 
 const STEP = 60;
 const SHELF = 16;
@@ -39,6 +39,7 @@ function change(next, push = true) {
   // Öteki bölümün verisi inerken yapılan seçim kaybolmasın, beklenen görünüme eklenir
   if (waiting) {
     waiting = { ...waiting, ...Object.fromEntries(Object.entries(next).filter(([key, value]) => value !== state[key])) };
+    renderNav(waiting);
     return;
   }
   state = next;
@@ -183,25 +184,31 @@ function heading() {
   return HEAD[state.view][0];
 }
 
-function renderHead(counts, multi, total) {
-  const mark = (a, on) => (on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+// Üst menü. Öteki bölümün verisi inerken de hemen seçilen yeri gösterir.
+function renderNav(s) {
+  const mark = (a, on, value) => (on ? a.setAttribute("aria-current", value) : a.removeAttribute("aria-current"));
+  const front = { ...EMPTY, who: s.who };
   for (const a of $("views").children) {
-    mark(a, a.dataset.view === state.view);
-    a.href = toQuery(withView(blank(), a.dataset.view));
+    mark(a, a.dataset.view === s.view, "true");
+    a.href = toQuery(toggleView({ ...front, view: s.view }, a.dataset.view)) || "./"; // açık olana basınca kapanır
   }
-  for (const a of $("who").children) mark(a, a.dataset.who === state.who);
-  document.querySelector("[data-home]").href = toQuery(blank()) || "./";
+  for (const a of $("who").children) mark(a, a.dataset.who === s.who, "page");
+  document.querySelector("[data-home]").href = toQuery(front) || "./";
+  document.body.dataset.who = s.who;
+}
+
+function renderHead(counts, multi, total) {
+  renderNav(state);
   const title = heading();
   const section = WHO[state.who];
   document.title = title === HEAD[""][0] ? `${section}, Baştan ayağa` : `${title}, ${section}, Baştan ayağa`;
   document.body.dataset.view = state.view;
-  document.body.dataset.who = state.who;
   $("title").replaceChildren(title, " ", h("small", { role: "status" }, h("span", { class: "sr" }, "Ürün sayısı "), number.format(total)));
   // Yeni ya da İndirim içinde kategori seçiliyken listenin eksik olduğu ve hepsinin nerede olduğu yazar
   const inside = state.view && title !== HEAD[state.view][0];
   $("lead").replaceChildren(...(inside
     ? [state.view === "yeni" ? "Yalnızca yeni gelenler. " : "Yalnızca indirimdekiler. ",
-      h("button", { type: "button", "data-key": "all", onclick: () => change(withView(state, "")) }, `${number.format(apply(products, withView(state, "")).items.length)} ürünün hepsini göster`)]
+      h("button", { type: "button", "data-key": "all", onclick: () => change(withView(state, "")) }, `${number.format(select(products, withView(state, "")).items.length)} ürünün hepsini göster`)]
     : [HEAD[state.view][1]]));
   $("offs").replaceChildren(...(state.view === "indirim" ? OFFS.map((n) =>
     pick(`off:${n}`, state.off === n, `%${n} ve üstü`, counts[n] ?? 0, () => change({ ...state, off: state.off === n ? null : n })))
@@ -274,7 +281,7 @@ function renderShelves(home) {
   if (!home || shelves) return;
   shelves = (shoes() ? ["fark", "yeni"] : ["yeni", "indirim"]).map((view) => {
     const to = view === "fark" ? { ...blank(), multi: true, sort: "fark" } : withView(blank(), view);
-    const { items } = apply(products, to);
+    const { items } = select(products, to);
     if (!items.length) return null;
     const row = h("ul", { class: "row", tabindex: "0", "aria-label": HEAD[view][0] }, ...(view === "fark" ? items : mix(items)).slice(0, SHELF).map((r) => card(r, STEP)));
     const go = (way) => () => row.scrollBy({ left: way * row.clientWidth * 0.8, behavior: calm.matches ? "auto" : "smooth" });
@@ -424,16 +431,19 @@ function wire() {
     e.preventDefault();
     clearTimeout(timer);
     if ("go" in link.dataset) return go(fromQuery(link.search, {}));
-    change("home" in link.dataset ? blank() : withView({ ...state, q: $("q").value }, link.dataset.view));
+    if (waiting && !("home" in link.dataset)) renderNav(waiting = toggleView({ ...waiting, q: $("q").value }, link.dataset.view));
+    else change("home" in link.dataset ? blank() : toggleView({ ...state, q: $("q").value }, link.dataset.view));
     scrollTo({ top: 0 });
   });
 
+  // Parmak ya da fare bölüm adına değer değmez veri inmeye başlar, basınca bekleme kısalır
+  $("who").addEventListener("pointerover", (e) => { const link = e.target.closest("a"); if (link) load(link.dataset.who).catch(() => {}); });
   $("who").addEventListener("click", (e) => {
     const link = e.target.closest("a");
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     clearTimeout(timer);
-    if (failed || link.dataset.who !== (waiting ?? state).who) go({ ...state, q: $("q").value, who: link.dataset.who });
+    if (failed || link.dataset.who !== (waiting ?? state).who) go(moveTo({ ...state, q: $("q").value }, link.dataset.who));
   });
 
   const sheet = $("sheet");
@@ -492,13 +502,24 @@ function fail(error) {
   $("notes").replaceChildren(h("p", {}, "Bağlantını kontrol edip sayfayı yenile."));
 }
 
+// Bölüm adına basılınca eski ürünler hemen kalkar. Ağır iş, tarayıcı bunu ekrana çizdikten sonra başlar.
+function showLoading() {
+  renderNav(waiting);
+  $("title").textContent = `${WHO[waiting.who]} yükleniyor`;
+  $("list").replaceChildren(...Array.from({ length: 6 }, () => h("li", { class: "ghost", "aria-hidden": "true" })));
+  scrollTo({ top: 0, behavior: "instant" });
+  return new Promise((done) => { requestAnimationFrame(() => setTimeout(done)); setTimeout(done, 100); }); // arka plandaki sekmede kare çizilmez
+}
+
 // Bölüm değiştirebilen geçiş. Öteki bölümde olmayan marka ve kategoriler düşer, gerisi kalır.
 async function go(next, push = true) {
   const mine = ++turn;
   waiting = next.who === state.who ? null : next;
   document.body.classList.toggle("loading", waiting != null);
   if (waiting) {
+    const carried = next.q;
     let data, error;
+    if (push) await showLoading();
     try { data = await load(next.who); } catch (e) { error = e; }
     if (mine !== turn) return; // beklerken başka yere geçildi
     next = waiting;
@@ -506,6 +527,8 @@ async function go(next, push = true) {
     document.body.classList.remove("loading");
     if (error) return fail(error);
     use(data);
+    // Eski bölümden gelen arama burada hiçbir şey bulmuyorsa boş sayfa açmasın
+    if (push && next.q && next.q === carried && !select(products, { ...EMPTY, who: next.who, q: next.q }).items.length) next = { ...next, q: "" };
   }
   state = fromQuery(toQuery(next), known);
   if (push) history.pushState(null, "", toQuery(state) || location.pathname);

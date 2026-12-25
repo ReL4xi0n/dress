@@ -23,6 +23,10 @@ export const defaultSort = (view) => (view === "indirim" ? "indirim" : "yeni");
 
 // Bölüm değişince filtreler kalır, sıralama o bölümün kendi sıralamasına döner.
 export const withView = (s, view) => ({ ...s, view, off: null, sort: defaultSort(view) });
+export const toggleView = (s, view) => withView(s, s.view === view ? "" : view);
+
+// Erkek ve Kadın arasında filtreler kalır. Ayakkabı ayrı bir dükkân: girerken ve çıkarken yalnızca arama taşınır.
+export const moveTo = (s, who) => ((s.who === "ayakkabi") === (who === "ayakkabi") ? { ...s, who } : { ...EMPTY, who, q: s.q });
 
 export function fold(s) {
   return s.toLocaleLowerCase("tr").replaceAll("ı", "i").normalize("NFD").replace(/\p{M}/gu, "");
@@ -102,9 +106,10 @@ function spread(items, rankOf) {
 // Raflar için: her markadan sırayla bir ürün, marka içindeki sıra korunur.
 export const mix = (items) => spread(items, () => 0);
 
-export function apply(products, s) {
+// Yalnızca liste. Filtre sayılarına gerek yoksa apply yerine bu yeter.
+export function select(products, s) {
   const words = tokens(s.q);
-  let items = [];
+  const items = [];
   const hiddenNoSize = {};
   for (const product of products) {
     const colors = matches(product, s, words);
@@ -120,11 +125,14 @@ export function apply(products, s) {
       if (unknown) hiddenNoSize[shopOf(product, unknown)] = (hiddenNoSize[shopOf(product, unknown)] ?? 0) + 1;
     }
   }
-  items = SORTS[s.sort] ? items.sort(SORTS[s.sort]) : spread(items, RANKS[s.sort]);
+  return { items: SORTS[s.sort] ? items.sort(SORTS[s.sort]) : spread(items, RANKS[s.sort]), hiddenNoSize };
+}
+
+export function apply(products, s) {
+  const words = tokens(s.q);
   const count = (key, valuesOf) => tally(products, s, words, key, valuesOf);
   return {
-    items,
-    hiddenNoSize,
+    ...select(products, s),
     counts: {
       brands: count("brands", (p, cs) => cs.map((c) => shopOf(p, c))),
       cats: count("cats", (p) => [p.category]),
@@ -210,7 +218,7 @@ export function withCats(products, s, cats) {
 export function suggest(products, s) {
   let best = null;
   for (const key of ["brands", "cats", "sizes", "colors", "price", "sale", "multi", "off", "q", "view"]) {
-    const count = apply(products, without(s, key)).items.length;
+    const count = select(products, without(s, key)).items.length;
     if (count > (best?.count ?? 0)) best = { key, count };
   }
   return best;
