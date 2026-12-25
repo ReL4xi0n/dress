@@ -97,7 +97,7 @@ function renderFilters(counts) {
 
   for (const key of ["min", "max"]) if (document.activeElement !== $(key)) $(key).value = state[key] ?? "";
   $("reset").hidden = !count();
-  $("only-sale").hidden = state.view === "indirim";
+  $("only-sale").hidden = shoes() || state.view === "indirim";
   $("sale").checked = state.sale;
   $("sort").value = state.sort;
   if (document.activeElement !== $("q")) $("q").value = state.q;
@@ -432,7 +432,7 @@ function wire() {
 
   const sheet = $("sheet");
   $("shuffle").addEventListener("click", dress);
-  $("reset").addEventListener("click", () => change({ ...state, sizes: [], colors: [], min: null, max: null, sale: false, nosize: false }));
+  $("reset").addEventListener("click", () => change({ ...state, colors: [], min: null, max: null, sale: false, ...(!shoes() && { sizes: [], nosize: false }) }));
   $("open").addEventListener("click", () => sheet.showModal());
   $("close").addEventListener("click", () => sheet.close());
   if (!("closedBy" in HTMLDialogElement.prototype)) sheet.addEventListener("click", (e) => {

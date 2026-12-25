@@ -55,7 +55,7 @@ def merge(new, old, today, accept=(), saved=None):
     for brand, name in BRAND_NAMES.items():
         before = [p for p in old["products"] if p["brand"] == brand]
         listed, day, by_hand = new.get(brand, []), today, saved.get(brand)
-        if not listed and by_hand and by_hand["date"] > ((old_rows.get(brand) or {}).get("updated") or ""):
+        if not listed and by_hand and by_hand["date"] >= ((old_rows.get(brand) or {}).get("updated") or ""):
             listed, day = by_hand["products"], by_hand["date"]
         now = [p for p in listed if any(c["in_stock"] for c in p["colors"])]
         fresh = bool(now) and (brand in accept or day < today or len(now) * 2 >= len(before))
@@ -68,6 +68,8 @@ def merge(new, old, today, accept=(), saved=None):
         else:
             kept = [current(p) for p in before]
         updated = day if fresh else (old_rows.get(brand) or {}).get("updated")
+        if updated and (date.fromisoformat(today) - date.fromisoformat(updated)).days > NEW_DAYS:
+            kept = [{**p, "new": False} for p in kept]  # uzun süre alınamayan mağazanın "yeni"si eskir
         brands.append({"id": brand, "name": name, "updated": updated, "stale": not fresh or day < today, "count": len(kept),
                        "since": since})
         products += kept

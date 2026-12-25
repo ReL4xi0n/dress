@@ -270,7 +270,7 @@ test("ayakkabı: numarası bilinmeyen teklif kendi mağazasıyla sayılır", () 
 });
 
 test("ayakkabı bölümünde olmayan seçimler düşer, dönünce onunkiler düşer", () => {
-  const s = fromQuery("?kim=ayakkabi&bolum=indirim&indirim=1&beden=M&beden=42 numara&cok=1&sirala=fark&ara=samba", {});
+  const s = fromQuery("?kim=ayakkabi&bolum=indirim&indirim=1&oran=50&beden=M&beden=42 numara&cok=1&sirala=fark&ara=samba", {});
   assert.deepEqual(s, { ...EMPTY, who: "ayakkabi", sizes: ["42 numara"], multi: true, sort: "fark", q: "samba" });
   assert.deepEqual(fromQuery(toQuery(s), {}), s);
   assert.deepEqual(fromQuery(toQuery({ ...s, who: "kadin" }), {}), { ...EMPTY, who: "kadin", sizes: ["42 numara"], q: "samba" });
