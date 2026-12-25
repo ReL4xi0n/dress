@@ -1,0 +1,43 @@
+name: site
+# Yalnızca sayfanın kodu değişince: mağazalar taranmaz, yayındaki veriyle bir dakikada yayınlanır
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: publish # daily'nin yayınıyla üst üste binip eski veriyi geri getirmesin
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test 'site/*.test.js'
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: |
+          mkdir -p site/data
+          for name in products erkek kadin ayakkabi; do
+            curl --fail --silent --show-error --retry 3 --compressed "$SITE/data/$name.json?$GITHUB_RUN_ID" -o "site/data/$name.json"
+            python3 -c 'import json, sys; assert json.load(open(sys.argv[1]))["products"]' "site/data/$name.json"
+          done
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy

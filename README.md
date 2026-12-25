@@ -99,7 +99,7 @@ uv run python -m bot merge --new out            # site/data içine dört dosya y
 python -m http.server -d site 8000              # http://localhost:8000
 ```
 
-GitHub'da hemen yenilemek için: Actions → daily → Run workflow.
+GitHub'da hemen yenilemek için: Actions → daily → Run workflow. `site/` klasöründeki değişiklikler tarama beklemez, `main` dalına gönderilince `site.yml` yayındaki veriyle bir dakikada yayınlar.
 
 Testler:
 
