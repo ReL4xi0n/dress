@@ -1,4 +1,4 @@
-from ..fetch import Client
+from ..fetch import Client, session_send
 from . import aksesuarix, hm, ikas, inditex, zara
 
 BRANDS = {
@@ -9,5 +9,5 @@ BRANDS = {
     "void": lambda: ikas.scrape("void", Client()),
     "thedad": lambda: ikas.scrape("thedad", Client()),
     "hypetr": lambda: ikas.scrape("hypetr", Client()),
-    "aksesuarix": lambda: aksesuarix.scrape(Client(delay=aksesuarix.DELAY)),
+    "aksesuarix": lambda: aksesuarix.scrape(Client(session_send(), delay=aksesuarix.DELAY)),
 }

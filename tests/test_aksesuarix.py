@@ -41,6 +41,9 @@ def test_last_card_ignores_rest_of_page():
     assert p.colors[0].old_price == 265000
 
 
+TRY = "ParaBirimi = 'TRY';"
+
+
 class FakeClient:
     def __init__(self, total, empty=()):
         self.total, self.empty, self.asked = total, empty, []
@@ -48,7 +51,7 @@ class FakeClient:
     def text(self, url, must_contain):
         self.asked.append(url)
         n = len(self.asked)
-        return f"var toplam = {self.total};" + ("" if n in self.empty else CARD.replace("23541", str(n)))
+        return f"var toplam = {self.total};{TRY}" + ("" if n in self.empty else CARD.replace("23541", str(n)))
 
 
 def test_reads_every_page():
@@ -74,8 +77,32 @@ def test_stops_at_first_page_with_only_sold_out():
     class Client(FakeClient):
         def text(self, url, must_contain):
             return super().text(url, must_contain) if not self.asked else (
-                self.asked.append(url) or f"var toplam = {self.total};{SOLD_OUT}")
+                self.asked.append(url) or f"var toplam = {self.total};{TRY}{SOLD_OUT}")
 
     client = Client(480)
     assert len(aksesuarix.scrape(client)) == 1
     assert len(client.asked) == 2
+
+
+class AbroadClient:
+    """Yurt dışından gelen ziyaretçi: TL seçilene kadar fiyatlar döviz."""
+    def __init__(self, obeys):
+        self.obeys, self.currency, self.asked = obeys, "USD", []
+
+    def text(self, url, must_contain, data=None):
+        self.asked.append(data)
+        if data and self.obeys:
+            self.currency = data["ParaBirimiDegistir"]
+        card = CARD if self.currency == "TRY" else CARD.replace("1.855,00", "61,83").replace("2.650,00", "88,33")
+        return f"var toplam = 96;ParaBirimi = '{self.currency}';{card}"
+
+
+def test_switches_to_lira_when_store_shows_foreign_currency():
+    client = AbroadClient(obeys=True)
+    assert [p.colors[0].price for p in aksesuarix.scrape(client)] == [185500]
+    assert client.asked == [None, {"ParaBirimiDegistir": "TRY"}, None]
+
+
+def test_never_reports_foreign_prices():
+    with pytest.raises(RuntimeError, match="TL"):
+        aksesuarix.scrape(AbroadClient(obeys=False))

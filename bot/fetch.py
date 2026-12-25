@@ -9,14 +9,28 @@ class Blocked(Exception):
     """Site bizi reddetti ya da veri yerine başka bir sayfa gönderdi."""
 
 
+OPTIONS = {"impersonate": "chrome", "stealthy_headers": True, "timeout": 30, "retries": 1}
+
+
+def ask(http, url, **kw):
+    logging.getLogger("scrapling").setLevel(logging.WARNING)
+    r = (http.post if "json" in kw or "data" in kw else http.get)(url, **OPTIONS, **kw)
+    body = r.body
+    return r.status, body.decode("utf-8", "replace") if isinstance(body, bytes) else str(body)
+
+
 def scrapling_send(url, **kw):
     from scrapling.fetchers import Fetcher
 
-    logging.getLogger("scrapling").setLevel(logging.WARNING)
-    method = Fetcher.post if "json" in kw else Fetcher.get
-    r = method(url, impersonate="chrome", stealthy_headers=True, timeout=30, retries=1, **kw)
-    body = r.body
-    return r.status, body.decode("utf-8", "replace") if isinstance(body, bytes) else str(body)
+    return ask(Fetcher, url, **kw)
+
+
+def session_send():
+    """Çerezleri istekler arasında tutar. Sitede yapılan bir seçim (para birimi) sonraki sayfalarda da geçerli kalır."""
+    from scrapling.fetchers import FetcherSession
+
+    http = FetcherSession().__enter__()
+    return lambda url, **kw: ask(http, url, **kw)
 
 
 class Client:

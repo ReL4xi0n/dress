@@ -45,10 +45,21 @@ def parse(card):
                    new=find(r'class="new" data-value="(\d)"', card) == "1")
 
 
+def listing(client, url):
+    """Mağaza yurt dışından gelene (GitHub da öyle) fiyatı döviz gösteriyor. TL seçilir, yine olmazsa durulur."""
+    lira = "ParaBirimi = 'TRY'"
+    html = client.text(url, must_contain="var toplam")
+    if lira not in html:
+        html = client.text(url, must_contain="var toplam", data={"ParaBirimiDegistir": "TRY"})
+    if lira not in html:
+        raise RuntimeError(f"fiyatlar TL değil: {url}")
+    return html
+
+
 def scrape(client):
     products, page, pages = {}, 1, 1
     while page <= pages:
-        html = client.text(f"{BASE}/erkek" + (f"?sayfa={page}" if page > 1 else ""), must_contain="var toplam")
+        html = listing(client, f"{BASE}/erkek" + (f"?sayfa={page}" if page > 1 else ""))
         pages = math.ceil(int(find(r"var toplam = (\d+)", html)) / PAGE)
         cards = CARD.split(html)[1:]
         if not cards:
