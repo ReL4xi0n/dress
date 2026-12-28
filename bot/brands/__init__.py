@@ -25,6 +25,7 @@ BRANDS = {
     "point2124": lambda: ikas.scrape("point2124", Client()),
     "oath": lambda: shopify.scrape("oath", Client(session_send())),
     "voyant": lambda: shopify.scrape("voyant", Client(session_send())),
+    "witth": lambda: shopify.scrape("witth", Client(session_send())),
     # Ayakkabıcılar, bkz. bot/shoes.py
     "sneakerlife": lambda: only_shoes(ikas.scrape("sneakerlife", Client())),
     "lntstep": lambda: only_shoes(shopify.scrape("lntstep", Client(session_send()))),

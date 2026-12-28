@@ -40,7 +40,7 @@
 "Polo" = '\bpolo\b( yaka)?( t[- ]?shirt| tisort| shirt)?'
 "Gömlek" = 'gomle[kg]|\bshirts?\b'
 "Bluz" = 'bluz|blouse|\btuni[kc]|(?<!control )\btops?\b'
-"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|esofman ustu|\bpelus\b|\bpolar\b'
+"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|esofman ustu|\bpelus\b|\bpolar\b|\bcrew ?neck$|\bzip[- ]?up$'
 "Kazak ve hırka" = 'kaza[kg]|hirka|triko( tops?\b)?|\bknit(wear|ted)?\b( tops?\b)?|sweater|cardigan|jumper|pullover|suveter|crochet|\bpanco'
 "Elbise ve tulum" = 'elbise|\bdress(es)?\b|\btulum|jumpsuit|playsuit|dungaree|salopet|\boveralls?\b'
 
@@ -91,7 +91,7 @@
 "Sarı" = '\bsari|sari\b|yellow|hardal|mustard|\blimon|altin|gold'
 "Yeşil" = 'yesil|green|\bmint|cagla|petrol|zumrut|\bnane'
 "Mavi" = 'mavi|blue|indigo|denim|turkuaz|\bsaks|buz\b'
-"Gri" = '\bgri|gr[ea]y|\bantra|anthrazit|komur|\bkul\b|fume|anthracite|gumus|silver|melanj|\bfume|kursun|charcoal|\bslate\b'
+"Gri" = '\bgri(?!d|ff|n|me\b|llz)|gr[ea]y|\bantra|anthrazit|komur|\bkul\b|fume|anthracite|gumus|silver|melanj|\bfume|kursun|charcoal|\bslate\b'
 "Siyah" = 'siyah|black'
 "Beyaz" = 'beyaz|white|optik|sedef|fildisi|ivory'
 # Desen adları en sonda: "siyah çizgili" siyah sayılır.

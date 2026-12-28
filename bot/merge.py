@@ -11,7 +11,7 @@ BRAND_NAMES = {"zara": "Zara", "bershka": "Bershka", "pullandbear": "Pull&Bear",
                "aksesuarix": "Aksesuarix", "mattwear": "Mattwear", "hafka": "Hafka", "flawwear": "Flawwear",
                "slatra": "Slatra", "juniorcrime": "Junior Crime", "soldoutclo": "Soldoutclo",
                "lute": "Lute Urban", "serline": "Serline", "oath": "Oath İstanbul",
-               "weswear": "WesWear", "thatway": "ThatWay", "ghostwear": "Ghost Wear", "point2124": "Point2124", "voyant": "Voyant",
+               "weswear": "WesWear", "thatway": "ThatWay", "ghostwear": "Ghost Wear", "point2124": "Point2124", "voyant": "Voyant", "witth": "Witth",
                "lntstep": "LNT Step", "lodblan": "Lod Blan",
                "sneakerlife": "Sneaker Life", "bythreestars": "Three Stars"}
 # Shopier otomatik isteği reddediyor: bu mağazaların listesi elle alınıp data/elle klasörüne konur

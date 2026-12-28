@@ -37,7 +37,15 @@ def test_gender(title, tags, want):
     assert shopify.parse("juniorcrime", BASE, raw(title=title, tags=tags)).gender == want
 
 
-def test_shoe_size_option_has_many_names():
+@pytest.mark.parametrize("title,want", [("WITTH x Garsly Red Tank Top", "unisex"), ("WITTH x Deja Blue Corset Zip Up", "kadin"),
+                                        ("WITTH x Deja Blue Baby Tee", "kadin")])
+def test_shared_shop_is_unisex(title, want):
+    assert shopify.parse("witth", BASE, raw(title=title)).gender == want
+
+
+def test_size_option_has_many_names():
+    top = raw(options=[{"name": "Boyut"}], variants=[variant(1, "M", None, True)])
+    assert [s.name for s in shopify.parse("witth", BASE, top).colors[0].sizes] == ["M"]
     shoe = raw(options=[{"name": "Ayak Numaraları "}], variants=[variant(1, "42", None, True)])
     assert [s.name for s in shopify.parse("lntstep", BASE, shoe).colors[0].sizes] == ["42"]
 

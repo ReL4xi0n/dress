@@ -63,6 +63,8 @@ from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lowe
     (("aksesuarix", [], "", "Deri Kartlık Cüzdan"), "Cüzdan"),
     (("juniorcrime", [], "", "Yıkama Efektli Baggy Jean Pantolon"), "Jean"),
     (("voyant", ["Zip-Up"], "", "Nocturno Zip-Up - Siyah"), "Sweatshirt"),
+    (("witth", [""], "", "WITTH x Mattét Two-Tone Crewneck"), "Sweatshirt"),
+    (("witth", [""], "", "WITTH x Deja Blue Corset Zip Up"), "Sweatshirt"),
     (("hafka", [], "PANTOLON", "Gri Dokulu Soft Jogger Pantolon"), "Eşofman"),
     (("hafka", [], "PANTOLON", "Siyah Premium Basic Boxy Fit Takım Elbise"), "Takım"),
     (("void", [], "Kadın Crop & Body", "Basic Premium Body Suit"), "Atlet ve crop"),
@@ -115,6 +117,7 @@ def test_color(name, want):
 
 @pytest.mark.parametrize("args,want", [
     (("32", "Pantolon", "inch"), "42"),
+    (("1 (XS-S)", "Mont ve kaban", "inch"), "XS-S"), (("3 (XL-2XL)", "Eşofman", "inch"), "XL-XXL"),
     (("Medium", "Tişört", "inch"), "M"), (("X Large", "Tişört", "inch"), "XL"), (("XXLARGE", "Pantolon", "inch"), "XXL"),
     (("Standart Beden ( S-XL arası uyumlu)", "Şapka ve bere", "inch"), "Tek beden"),
     (("32/34", "Jean", "inch"), "42"),

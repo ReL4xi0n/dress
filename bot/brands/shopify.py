@@ -1,4 +1,4 @@
-"""Shopify altyapısındaki mağazalar: Junior Crime, LNT Step, Oath İstanbul, Voyant. Ürünlerin tamamı products.json içinde."""
+"""Shopify altyapısındaki mağazalar: Junior Crime, LNT Step, Oath İstanbul, Voyant, Witth. Ürünlerin tamamı products.json içinde."""
 import re
 from datetime import datetime
 
@@ -6,7 +6,8 @@ from ..classify import NO_COLOR, category, color_group, fold, listed_gender, nor
 from ..model import Color, Product, Size, is_recent
 
 SHOPS = {"juniorcrime": "https://juniorcrime.com", "lntstep": "https://lntstep.com",
-         "oath": "https://oathistanbul.com", "voyant": "https://shopvoyant.com"}
+         "oath": "https://oathistanbul.com", "voyant": "https://shopvoyant.com", "witth": "https://witth.store"}
+UNISEX = {"witth"}  # kadın bölümü yok, aynı parçayı iki cinsiyette modelle çekiyor
 PAGE = 250
 
 
@@ -19,9 +20,10 @@ def parse(brand, base, raw):
     tags = fold(" ".join(raw.get("tags") or []))
     kinds = [fold(o["name"]) for o in raw["options"]]
     at = lambda v, kind: v[f"option{kinds.index(kind) + 1}"] if kind in kinds else None
-    size_kind = next((k for k in kinds if re.search(r"beden|size|numara", k)), None)
+    size_kind = next((k for k in kinds if re.search(r"beden|boyut|size|numara", k)), None)
     cat, group = category(brand, [raw.get("product_type") or ""], "", name), color_group(name)
-    women = "kadin" in tags or cat == "Etek" or "(w)" in fold(name)
+    women = "kadin" in tags or cat == "Etek" or bool(re.search(r"\(w\)|\bcorset|\bbaby tee", fold(name)))
+    shared = brand in UNISEX and not women
     colors = {}
     for v in raw["variants"]:
         price, full = kurus(v["price"]), kurus(v.get("compare_at_price"))
@@ -43,7 +45,7 @@ def parse(brand, base, raw):
     return Product(f"{brand}:{raw['id']}", brand, name, f"{base}/products/{raw['handle']}", cat, "",
                    list(colors.values()),
                    new=is_recent(datetime.fromisoformat(raw["published_at"]).date()),
-                   gender=listed_gender(name, women, not women or "erkek" in tags),
+                   gender=listed_gender(name, women or shared, not women or "erkek" in tags),
                    types=[raw.get("product_type") or ""])
 
 
