@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-28T15:02:41+03:00",
+ "generated": "2026-12-28T21:47:06+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 11085,
+   "count": 11270,
    "since": "2026-12-25"
   },
   {
@@ -14,7 +14,7 @@
    "name": "Bershka",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 2389,
+   "count": 2310,
    "since": "2026-12-25"
   },
   {
@@ -22,7 +22,7 @@
    "name": "Pull&Bear",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 3036,
+   "count": 3092,
    "since": "2026-12-25"
   },
   {
@@ -30,7 +30,7 @@
    "name": "H&M",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 8580,
+   "count": 8605,
    "since": "2026-12-25"
   },
   {
@@ -38,7 +38,7 @@
    "name": "VOID",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 429,
+   "count": 430,
    "since": "2026-12-25"
   },
   {
@@ -78,7 +78,7 @@
    "name": "Hafka",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 1712,
+   "count": 1706,
    "since": "2026-12-25"
   },
   {
@@ -86,7 +86,7 @@
    "name": "Flawwear",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 631,
+   "count": 629,
    "since": "2026-12-25"
   },
   {
@@ -94,7 +94,7 @@
    "name": "Slatra",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 381,
+   "count": 382,
    "since": "2026-12-25"
   },
   {
@@ -102,7 +102,7 @@
    "name": "Junior Crime",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 257,
+   "count": 265,
    "since": "2026-12-25"
   },
   {
@@ -110,7 +110,7 @@
    "name": "Soldoutclo",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 250,
+   "count": 251,
    "since": "2026-12-25"
   },
   {
@@ -118,7 +118,7 @@
    "name": "Lute Urban",
    "updated": "2026-12-28",
    "stale": false,
-   "count": 417,
+   "count": 414,
    "since": "2026-12-25"
   },
   {
@@ -178,6 +178,14 @@
    "since": "2026-12-26"
   },
   {
+   "id": "witth",
+   "name": "Witth",
+   "updated": "2026-12-28",
+   "stale": false,
+   "count": 51,
+   "since": "2026-12-28"
+  },
+  {
    "id": "lntstep",
    "name": "LNT Step",
    "updated": "2026-12-28",
@@ -212,12 +220,11 @@
  ],
  "other": [
   "zara: HYPNOTIC EYES PRESS-ON TAKMA KİRPİK",
-  "zara: DESENLİ PASAPORT KILIFI",
   "zara: DERİ IPAD KILIFI",
+  "zara: DESENLİ PASAPORT KILIFI",
   "zara: DERİ CHARM AIRPODS KILIFI",
   "zara: NAYLON TAKIM ELBİSE KILIFI",
   "zara: 2'Sİ 1 ARADA YÜZ FIRÇASI VE MAKYAJ SÜNGERİ",
-  "zara: KATLANIR ŞEMSİYE",
   "zara: HAIR DRY TEXTURIZING SPRAY 200ML (5.07 FL OZ.)",
   "zara: SAÇ İÇİN DURULANMAYAN BAKIM KREMİ 150 ML",
   "zara: BUKLE BELİRGİNLEŞTİRİCİ 150 ML (5,07 FL OZ.)",
@@ -249,16 +256,16 @@
   "zara: DERİ GÖZLÜK KILIFI",
   "zara: DERİ AYAKKABI ÇEKECEĞİ",
   "zara: PORTFÖY",
+  "bershka: Asimetrik kroşe pelerin",
   "bershka: Kroşe yaka",
   "bershka: iPhone baskılı cep telefonu kılıfı",
+  "bershka: Zımba detaylı dikdörtgen kılıf",
   "bershka: PEMBE TELEFON TUTUCU",
   "bershka: CHOCOLATE SCENT DUDAK RENKLENDİRİCİSİ",
-  "bershka: iPhone için puantiyeli telefon kılıfı",
   "bershka: Yıldız desenli iPhone cep telefonu kılıfı",
   "bershka: Kombinli rozet seti",
   "bershka: Karma rozet seti",
   "bershka: iPhone için sushi tasarımlı telefon kılıfı",
-  "bershka: Zımba detaylı dikdörtgen kılıf",
   "bershka: Dokulu kalemlik",
   "bershka: Güneş zinciri vücut aksesuarı",
   "pullandbear: Acı biber ve ışıltı detaylı iPhone kılıfı",
@@ -266,21 +273,21 @@
   "pullandbear: Çizgili belge kılıfı",
   "pullandbear: Pötikareli çatal bıçak kılıfı",
   "pullandbear: Çizgili kalpli iPhone kılıfı",
-  "pullandbear: Dantel iPhone kılıfı",
-  "pullandbear: Kontrast kenarlı iPhone kılıfı",
   "pullandbear: Vantuzlu iPhone kılıfı",
   "pullandbear: Yengeç Desenli iPhone Kılıfı",
   "pullandbear: Kalp Desenli Ayna Efektli iPhone Kılıfı",
   "pullandbear: Basic iPhone kılıfı",
+  "pullandbear: Puantiyeli iPhone Kılıfı",
+  "pullandbear: Dantel iPhone kılıfı",
   "pullandbear: Çiçekli iPhone kılıfı",
   "pullandbear: Dudak baskılı aynalı iPhone kılıfı",
   "pullandbear: Meyve desenli şeffaf iPhone kılıfı",
   "pullandbear: Sticker'lı iPhone kılıfı",
+  "pullandbear: Dantel iPhone kılıfı",
+  "pullandbear: Kontrast kenarlı iPhone kılıfı",
   "pullandbear: Basic iPhone kılıfı",
   "pullandbear: Leopar desenli iPhone kılıfı",
   "pullandbear: Stitch iPhone Kılıfı",
-  "pullandbear: Puantiyeli iPhone Kılıfı",
-  "pullandbear: Dantel iPhone kılıfı",
   "pullandbear: Cyber Eye Liner PRISM XP",
   "pullandbear: King of Glow Glitter Stik",
   "pullandbear: Op Glow Stick Aydınlatıcı",
