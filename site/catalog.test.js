@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BODY, EMPTY, PIECES, isDress, apply, choose, fold, fromQuery, gap, moveTo, offers, outfit, phrases, pickCat, pieces, sizeGroups, suggest, toQuery, toggleView, withCats, withView } from "./catalog.js";
+import { BODY, EMPTY, PIECES, isDress, apply, choose, fold, fromQuery, gap, mix, moveTo, offers, outfit, pieces, sizeGroups, suggest, toQuery, toggleView, withCats, withView } from "./catalog.js";
 
 const color = (group, sizes, extra = {}) => ({
   name: group, group, image: "", price: 100000, old_price: null,
@@ -178,6 +178,12 @@ test("bölüm adreste durur, filtreleri korur, sıralamayı kendine çeker", () 
   assert.equal(fromQuery("?oran=13", {}).off, null);
 });
 
+test("raflarda markalar sırayla gelir", () => {
+  const row = (brand, n) => ({ product: { brand, n } });
+  const mixed = mix([row("a", 1), row("a", 2), row("b", 3), row("a", 4), row("b", 5)]);
+  assert.deepEqual(mixed.map((r) => r.product.n), [1, 3, 2, 5, 4]);
+});
+
 const garment = (id, category, group, more = {}) => ({
   id, brand: "zara", name: id, category, colors: [{ group, in_stock: true, price: 100, image: `https://x/${id}-f1.jpg?w=5` }], ...more,
 });
@@ -282,29 +288,4 @@ test("ayakkabıya girerken ve çıkarken yalnızca arama taşınır", () => {
   assert.deepEqual(moveTo(s, "kadin"), { ...EMPTY, who: "kadin", q: "siyah" });
   assert.deepEqual(moveTo({ ...s, who: "erkek" }, "ayakkabi"), { ...EMPTY, who: "ayakkabi", q: "siyah" });
   assert.deepEqual(moveTo({ ...s, who: "erkek" }, "kadin"), { ...s, who: "kadin" });
-});
-
-test("seçimler cümleye dönüşür", () => {
-  const say = (s) => phrases({ ...EMPTY, ...s }, BODY, (b) => b.toUpperCase());
-  assert.deepEqual(say({}), { colors: "", cats: "", sizes: "", price: "", brands: "" });
-  assert.deepEqual(say({ colors: ["Siyah", "Beyaz"], cats: ["Tişört"], sizes: ["M"], max: 2000, brands: ["zara"] }),
-    { colors: "siyah ve beyaz", cats: "tişört", sizes: "M beden", price: "2.000 TL altı", brands: "ZARA" });
-  assert.equal(say({ cats: BODY["Üst"] }).cats, "üst giyim");
-  assert.equal(say({ cats: ["Tişört", "Gömlek"] }).cats, "tişört ve gömlek"); // bölgenin bir kısmı bölge diye yazılmaz
-  assert.equal(say({ cats: ["Tişört", "Jean", "Çanta"] }).cats, "tişört ve 2 tür daha");
-  assert.equal(say({ sizes: ["S", "M", "L"] }).sizes, "S ve 2 beden daha");
-  assert.equal(say({ sizes: ["42 numara"] }).sizes, "42 numara");
-  assert.equal(say({ min: 500, max: 1500 }).price, "500-1.500 TL");
-  const shoes = { ...EMPTY, who: "ayakkabi" }, tree = { Nike: ["Nike Dunk", "Air Max"] };
-  assert.equal(phrases({ ...shoes, cats: tree.Nike }, tree, String).cats, "Nike");
-  assert.equal(phrases({ ...shoes, cats: ["Nike Dunk"], sizes: ["42.5 numara"] }, tree, String).cats, "Nike Dunk");
-  assert.equal(phrases({ ...shoes, sizes: ["42 numara", "42.5 numara"] }, tree, String).sizes, "42 ve 42,5 numara");
-});
-
-test("bölge seçiliyken türe basmak listeyi o türe indirir", () => {
-  const top = ["Tişört", "Polo", "Gömlek"];
-  assert.deepEqual(pickCat([...top, "Jean"], top, "Polo"), ["Jean", "Polo"]);
-  assert.deepEqual(pickCat(["Polo"], top, "Tişört"), ["Polo", "Tişört"]);
-  assert.deepEqual(pickCat(["Polo", "Tişört"], top, "Polo"), ["Tişört"]);
-  assert.deepEqual(pickCat(["Gözlük"], ["Gözlük"], "Gözlük"), []); // tek türlü bölge yeniden basınca kapanır
 });

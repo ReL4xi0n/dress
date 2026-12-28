@@ -103,6 +103,9 @@ function spread(items, rankOf) {
   return keyed.map((k) => k.r);
 }
 
+// Raflar için: her markadan sırayla bir ürün, marka içindeki sıra korunur.
+export const mix = (items) => spread(items, () => 0);
+
 // Yalnızca liste. Filtre sayılarına gerek yoksa apply yerine bu yeter.
 export function select(products, s) {
   const words = tokens(s.q);
@@ -205,12 +208,6 @@ export function sizeGroups(counts) {
 export const without = (s, key) =>
   key === "view" ? withView(s, "") : key === "price" ? { ...s, min: null, max: null } : { ...s, [key]: EMPTY[key] };
 
-export const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
-
-// Bölgenin tamamı seçiliyken bir türe basmak listeyi yalnızca o türe indirir.
-export const pickCat = (cats, zone, cat) =>
-  zone.length > 1 && zone.every((c) => cats.includes(c)) ? [...cats.filter((c) => !zone.includes(c)), cat] : toggle(cats, cat);
-
 // Kategori değişince beden seçimi, yeni kategoride de varsa kalır.
 export function withCats(products, s, cats) {
   const next = { ...s, cats };
@@ -281,24 +278,4 @@ export function outfit(pool, random = Math.random) {
     worn[zone] = choose(dress && zone === "Üst" ? { [zone]: pool[DRESS] } : pool, worn, zone, random);
   }
   return worn;
-}
-
-export const ZONE = { "Baş": "şapka ve gözlük", "Üst": "üst giyim", "Dış": "dış giyim", "Alt": "alt giyim", "Ayak": "ayakkabı", "Yanına": "aksesuar" };
-
-// Seçimlerin yazıyla karşılığı. Seçilmemişse boş döner.
-export function phrases(s, tree, nameOf) {
-  const shoes = s.who === "ayakkabi";
-  const low = (t) => (shoes ? t : t.toLocaleLowerCase("tr"));
-  const tl = (n) => n.toLocaleString("tr-TR");
-  const list = (all, rest) => (all.length < 3 ? all.join(" ve ") : `${all[0]} ve ${all.length - 1} ${rest}`);
-  const zone = Object.entries(tree).find(([, cats]) => s.cats.length > 1 && cats.length === s.cats.length && s.cats.every((c) => cats.includes(c)))?.[0];
-  return {
-    colors: list(s.colors.map((c) => c.toLocaleLowerCase("tr")), "renk daha"),
-    cats: zone ? ZONE[zone] ?? zone : list(s.cats.map(low), shoes ? "model daha" : "tür daha"),
-    sizes: s.sizes.length ? shoes || s.sizes.some((z) => z.endsWith(" numara"))
-      ? list(s.sizes.map((z) => z.replace(" numara", "").replace(".", ",")), "numara daha") + (s.sizes.length < 3 ? " numara" : "")
-      : list(s.sizes, "beden daha") + (s.sizes.length < 3 ? " beden" : "") : "",
-    price: s.min != null && s.max != null ? `${tl(s.min)}-${tl(s.max)} TL` : s.max != null ? `${tl(s.max)} TL altı` : s.min != null ? `${tl(s.min)} TL üstü` : "",
-    brands: list(s.brands.map(nameOf), "mağaza daha"),
-  };
 }

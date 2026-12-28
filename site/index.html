@@ -6,73 +6,105 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https: data:; object-src 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#e3e5e1">
 <title>Baştan ayağa</title>
-<meta name="description" content="Türkiye'deki giyim ve ayakkabı mağazalarının ürünleri tek sayfada. Renge, bedene ve fiyata göre süz, aynı ayakkabının fiyatlarını karşılaştır.">
 <link rel="icon" href="data:,">
-<link rel="preload" href="fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/epilogue-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="catalog.js">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body class="wait">
-<header id="top">
-  <div class="container">
-    <a id="mark" href="./" data-home>Baştan ayağa</a>
-    <nav id="who" aria-label="Bölümler">
-      <a href="./" data-who="erkek">Erkek</a>
-      <a href="?kim=kadin" data-who="kadin">Kadın</a>
-      <a href="?kim=ayakkabi" data-who="ayakkabi">Ayakkabı</a>
-    </nav>
-    <search><input id="q" type="search" aria-label="Ürün, renk ya da mağaza ara" placeholder="Ürün, renk, mağaza" autocomplete="off" enterkeyhint="search"></search>
-  </div>
+<header>
+  <a class="name" href="./" data-view="" data-home>Baştan ayağa</a>
+  <nav id="who" aria-label="Erkek, kadın ya da ayakkabı">
+    <a href="./" data-who="erkek">Erkek</a>
+    <a href="?kim=kadin" data-who="kadin">Kadın</a>
+    <a href="?kim=ayakkabi" data-who="ayakkabi">Ayakkabı</a>
+  </nav>
+  <nav id="views" aria-label="Bölümler">
+    <a href="?bolum=yeni" data-view="yeni">Yeni</a>
+    <a href="?bolum=indirim" data-view="indirim">İndirim</a>
+  </nav>
+  <search>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75"/><path d="m13 13 4.5 4.5"/></svg>
+    <input id="q" type="search" aria-label="Ürün ara" placeholder="Ürün, renk ya da marka ara" autocomplete="off" enterkeyhint="search">
+  </search>
 </header>
 
-<div id="shell" class="container">
-  <aside id="filters" aria-label="Filtreler">
-    <details data-group="cats" open><summary></summary><div></div></details>
-    <details data-group="sizes" open><summary></summary><div></div></details>
-    <details data-group="colors"><summary></summary><div></div></details>
-    <details data-group="price"><summary></summary><div></div></details>
-    <details data-group="brands"><summary></summary><div></div></details>
-    <p id="finish"><button id="done" class="btn" type="button"></button></p>
-  </aside>
-
-  <main>
-    <div id="head">
-      <h1 id="title" tabindex="-1"></h1>
-      <p id="count" role="status">Yükleniyor</p>
-      <label id="order"><span class="sr">Sırala</span> <select id="sort"></select></label>
-      <div id="zoom" role="group" aria-label="Fotoğraf boyu">
-        <button id="smaller" type="button" aria-label="Fotoğrafları küçült" title="Fotoğrafları küçült"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
-        <button id="bigger" type="button" aria-label="Fotoğrafları büyüt" title="Fotoğrafları büyüt"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
-      </div>
-    </div>
-    <div id="strip" role="group" aria-label="Listeyi belirleyen seçimler">
-      <button id="open" class="pill" type="button" aria-expanded="false" aria-controls="filters"></button>
-      <div id="pills"></div>
-    </div>
-
-    <section id="outfit" class="show" aria-labelledby="outfit-title" hidden>
-      <div id="lay"></div>
-      <div>
-        <h2 id="outfit-title">Baştan ayağa bir kombin</h2>
-        <ul id="lines" class="ruled"></ul>
-        <p id="sum"></p>
-        <button id="shuffle" class="btn" type="button">Başka kombin yap</button>
+<main>
+  <div id="top">
+    <nav id="body" aria-label="Kategoriler"></nav>
+    <section id="outfit" aria-labelledby="sum">
+      <div id="pieces"></div>
+      <div id="sum-row">
+        <h1 id="sum"></h1>
+        <button id="shuffle" type="button">Başka kombin yap</button>
       </div>
     </section>
-    <section id="same" class="show" aria-labelledby="same-title" hidden></section>
-
+    <section id="same" aria-labelledby="same-title" hidden></section>
+  </div>
+  <section id="fit" aria-labelledby="fit-title">
+    <h2 id="fit-title">Numaran</h2>
+    <div id="numbers"></div>
+  </section>
+  <nav id="stores" aria-labelledby="stores-title">
+    <h2 id="stores-title">Mağazalar</h2>
+    <div id="brands"></div>
+  </nav>
+  <div id="shelves"></div>
+  <section id="results" aria-labelledby="title">
+    <div id="head">
+      <h2 id="title">Ürünler yükleniyor</h2>
+      <p id="lead"></p>
+      <div id="offs" role="group" aria-label="Listeyi daralt"></div>
+    </div>
+    <div class="bar">
+      <button id="open" type="button" aria-haspopup="dialog">Filtrele</button>
+      <div id="chosen"></div>
+      <label class="sort">Sırala
+        <select id="sort"></select>
+      </label>
+    </div>
     <div id="notes"></div>
-    <ul id="list"></ul>
-    <button id="more" class="btn quiet" type="button" hidden>Daha fazla göster</button>
-  </main>
-</div>
+    <ul id="list">
+      <li class="ghost" aria-hidden="true"></li>
+      <li class="ghost" aria-hidden="true"></li>
+      <li class="ghost" aria-hidden="true"></li>
+      <li class="ghost" aria-hidden="true"></li>
+      <li class="ghost" aria-hidden="true"></li>
+      <li class="ghost" aria-hidden="true"></li>
+    </ul>
+    <button id="more" type="button" hidden>Daha fazla göster</button>
+  </section>
+</main>
 
-<footer><div class="container">
+<footer>
   <p id="updated"></p>
   <p>Fiyat ve stok gün içinde değişebilir. Son hali mağazanın kendi sayfasında.</p>
-</div></footer>
+</footer>
+
+<dialog id="sheet" closedby="any" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <h2 id="sheet-title">Filtrele</h2>
+    <button id="reset" type="button">Temizle</button>
+  </div>
+  <form id="filters">
+    <fieldset id="sizes"><legend>Beden</legend><div class="options"></div></fieldset>
+    <fieldset id="colors"><legend>Renk</legend><div class="options"></div></fieldset>
+    <fieldset id="price">
+      <legend>Fiyat</legend>
+      <div class="range">
+        <label>En az <input id="min" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+        <label>En çok <input id="max" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+        <span>TL</span>
+      </div>
+    </fieldset>
+    <label class="check" id="only-sale"><input id="sale" type="checkbox"> <span>Sadece indirimdekiler</span></label>
+  </form>
+  <button id="close" type="button">Göster</button>
+</dialog>
+
 </body>
 </html>
