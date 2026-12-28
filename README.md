@@ -10,14 +10,16 @@ Ayakkabıcılar: LNT Step, Lod Blan, Sneaker Life, Three Stars.
 
 ## Neler yapar
 
+- **Cümle:** sayfanın başlığı, menüsü ve filtresi tek bir cümledir: *yeni siyah tişört, M beden, 2.000 TL altı*. Ne görüyorsan cümlede o yazar. Sözcüğe basınca seçenekleri altında açılır, × onu cümleden çıkarır. Aşağı inince aynı cümle tek satır olarak üstte kalır.
 - **Erkek ve kadın:** iki ayrı bölüm, site erkekle açılır. İki bölümde de satılan ürün ikisinde de görünür. Bölüm değişince öteki bölümde de geçerli olan filtreler kalır.
-- **Ayakkabı:** yalnızca dört ayakkabıcının olduğu üçüncü bölüm. Marka ve modele göre gezilir (Nike → Dunk), numaralar sayfanın üstünde durur. Giyim mağazalarının ayakkabıları Erkek ve Kadın bölümünde kalır.
-- **Fiyat karşılaştırma:** aynı ayakkabı kaç mağazada olursa olsun tek karttır. Birden çok mağazada olanın kartı beyaz ve iki kat geniştir: aradaki fark kırmızıyla yazar, altında her mağazanın fiyatı ve numaraları ucuzdan pahalıya dizilir. Satıra tıklayınca o mağaza açılır. "Birden çok mağazada" düğmesi yalnızca bunları gösterir, "Fiyat farkı" sıralaması en büyük farkı üste alır.
+- **Ayakkabı:** yalnızca dört ayakkabıcının olduğu üçüncü bölüm. Marka ve modele göre gezilir (Nike → Dunk), numara cümleden seçilir. Giyim mağazalarının ayakkabıları Erkek ve Kadın bölümünde kalır.
+- **Fiyat karşılaştırma:** aynı ayakkabı kaç mağazada olursa olsun tek karttır. Birden çok mağazada olanın kartı iki kat geniştir: aradaki fark kalın yazar, altında her mağazanın fiyatı ve numaraları ucuzdan pahalıya dizilir. Satıra tıklayınca o mağaza açılır. Cümledeki "birden çok mağazada" yalnızca bunları gösterir, "Önce fiyat farkı büyükler" sıralaması en büyük farkı üste alır.
 - **Kombin:** ana sayfa her açılışta gerçek ürünlerden tepeden tırnağa bir kombin serer ve toplamını yazar. Parçalar tek tek ya da topluca değişir, kadın kombininde elbise üstün ve altın yerini tutabilir. Yalnızca düz beyaz fonda çekilmiş fotoğrafları olan Zara, Bershka ve Pull&Bear parçaları kullanılır.
 - **Baştan ayağa gezinme:** Baş, Üst, Dış, Alt, Ayak, Yanına. Her mağazanın kendi kategorileri bu düzene çevrilir.
 - **Yeni:** mağazanın yeni diye sunduğu ürünler ve listeye son iki haftada eklenenler.
 - **İndirim:** en çok ucuzlayan en üstte. %30, %50 ve %70 üstü tek dokunuşla süzülür.
-- **Filtreler:** marka, kategori, beden, renk, fiyat. Seçimler adres çubuğunda durur, bağlantı kaydedilip paylaşılabilir.
+- **Fotoğraf boyu:** − ve + ile telefonda satırda 1-5, bilgisayarda 3-10 ürün. Tarayıcı seçimi hatırlar.
+- **Bağlantı:** seçimler adres çubuğunda durur, bağlantı kaydedilip paylaşılabilir.
 - **Arama:** Türkçe harf gerekmez, "tisort" yazınca "Tişört" de bulunur.
 
 Ürüne tıklayınca mağazanın kendi sayfası açılır. Sepet, üyelik ve fiyat geçmişi yoktur.
@@ -152,10 +154,10 @@ Bu proje Claude Code ile yazıldı. Skill, yapay zekâya bir işin nasıl yapıl
 | `superpowers:brainstorming` | Kadın ve Ayakkabı bölümlerinin, kategorilerin ve ayakkabı eşleştirmenin tasarımı: seçenekler, kararlar, hedef olmayanlar. Sonuç `docs/superpowers/specs/` içinde |
 | `superpowers:writing-plans` | Tasarımın sırayla yapılacak işlere bölünmesi. Sonuç `docs/superpowers/plans/` içinde |
 | `superpowers:test-driven-development`, `superpowers:requesting-code-review` | Kuralların önce testle yazılması, biten işin ayrı bir gözle incelenmesi |
-| `frontend-design`, `taste-skill` (design-taste-frontend) | Sitenin görsel yönü: gri stüdyo zemini, dar ve iri yazı, ana sayfada serilen kombin, beyaz karşılaştırma kartı |
-| `impeccable` | Arayüzün gözden geçirilmesi: hiyerarşi, boşluklar, telefon düzeni |
-| `ui-ux-pro-max` | Kullanım kuralları: klavye, dokunma alanı, yapışkan başlık |
-| `modern-web-guidance` | Tarayıcı özellikleri: seçili bölümün `aria-current` ile gösterilmesi, panellerin yerleşik `<dialog>` ile kurulması ve dışarı tıklayınca kapanması, karşılaştırma kartının ekrana değil kendi genişliğine göre dizilmesi |
+| [`hallmark`](https://github.com/ReL4xi0n/skillbox) | Bugünkü arayüzün yönü: cümle fikri, bölüm renkleri, tek yazı ailesi, denetim aracıyla ölçüm. Kararlar `docs/superpowers/specs/2026-12-28-cumle-arayuzu-design.md` içinde |
+| [`unslop`](https://github.com/ReL4xi0n/skillbox) | Kalıplaşmış yapay zekâ görünümünün ayıklanması |
+| `frontend-design`, `taste-skill`, `impeccable`, `ui-ux-pro-max` | Önceki arayüz. Kombin ve karşılaştırma fikri, klavye ve dokunma kuralları oradan kaldı |
+| `modern-web-guidance` | Tarayıcı özellikleri: seçili bölümün `aria-current` ile gösterilmesi, fotoğraf boyu değişince ürünlerin yeni yerine kayması, kartların ekrana değil kendi genişliğine göre dizilmesi |
 
 ## Kullanılan projeler
 
@@ -165,6 +167,6 @@ Bu proje Claude Code ile yazıldı. Skill, yapay zekâya bir işin nasıl yapıl
 | [reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | Mağazaların veri adreslerini araştırmak için yardımcı araç. Günlük botun parçası değildir, kurulması gerekmez | MIT |
 | [uv](https://github.com/astral-sh/uv) | Python sürümü ve paketleri | MIT / Apache-2.0 |
 | [pytest](https://github.com/pytest-dev/pytest) | Bot testleri | MIT |
-| [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) | Yazı tipi, siteyle birlikte sunulur | SIL OFL 1.1 (`site/fonts/OFL.txt`) |
+| [Archivo](https://github.com/Omnibus-Type/Archivo) | Yazı tipi, siteyle birlikte sunulur | SIL OFL 1.1 (`site/fonts/OFL.txt`) |
 
 Bu, mağazalarla bağlantısı olmayan kişisel bir projedir. Ürün adları, fotoğrafları ve markalar sahiplerine aittir. Fotoğraflar kopyalanmaz, mağazaların kendi adreslerinden yüklenir.
