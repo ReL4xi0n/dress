@@ -205,6 +205,12 @@ export function sizeGroups(counts) {
 export const without = (s, key) =>
   key === "view" ? withView(s, "") : key === "price" ? { ...s, min: null, max: null } : { ...s, [key]: EMPTY[key] };
 
+export const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+
+// Bölgenin tamamı seçiliyken bir türe basmak listeyi yalnızca o türe indirir.
+export const pickCat = (cats, zone, cat) =>
+  zone.length > 1 && zone.every((c) => cats.includes(c)) ? [...cats.filter((c) => !zone.includes(c)), cat] : toggle(cats, cat);
+
 // Kategori değişince beden seçimi, yeni kategoride de varsa kalır.
 export function withCats(products, s, cats) {
   const next = { ...s, cats };
@@ -279,7 +285,7 @@ export function outfit(pool, random = Math.random) {
 
 export const ZONE = { "Baş": "şapka ve gözlük", "Üst": "üst giyim", "Dış": "dış giyim", "Alt": "alt giyim", "Ayak": "ayakkabı", "Yanına": "aksesuar" };
 
-// Seçimlerin cümledeki karşılığı. Seçilmemişse boş döner.
+// Seçimlerin yazıyla karşılığı. Seçilmemişse boş döner.
 export function phrases(s, tree, nameOf) {
   const shoes = s.who === "ayakkabi";
   const low = (t) => (shoes ? t : t.toLocaleLowerCase("tr"));
