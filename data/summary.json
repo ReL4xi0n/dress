@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-29T10:33:48+03:00",
+ "generated": "2026-12-29T14:31:35+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 11331,
+   "count": 11233,
    "since": "2026-12-25"
   },
   {
@@ -14,7 +14,7 @@
    "name": "Bershka",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 2279,
+   "count": 2343,
    "since": "2026-12-25"
   },
   {
@@ -22,7 +22,7 @@
    "name": "Pull&Bear",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 3040,
+   "count": 3041,
    "since": "2026-12-25"
   },
   {
@@ -30,7 +30,7 @@
    "name": "H&M",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 8634,
+   "count": 8648,
    "since": "2026-12-25"
   },
   {
@@ -38,7 +38,7 @@
    "name": "VOID",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 429,
+   "count": 428,
    "since": "2026-12-25"
   },
   {
@@ -62,7 +62,7 @@
    "name": "Aksesuarix",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 1672,
+   "count": 1660,
    "since": "2026-12-25"
   },
   {
@@ -102,7 +102,7 @@
    "name": "Junior Crime",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 264,
+   "count": 265,
    "since": "2026-12-25"
   },
   {
@@ -142,7 +142,7 @@
    "name": "WesWear",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 249,
+   "count": 250,
    "since": "2026-12-25"
   },
   {
@@ -198,7 +198,7 @@
    "name": "LNT Step",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 838,
+   "count": 839,
    "since": "2026-12-25"
   },
   {
@@ -214,7 +214,7 @@
    "name": "Sneaker Life",
    "updated": "2026-12-29",
    "stale": false,
-   "count": 400,
+   "count": 396,
    "since": "2026-12-25"
   },
   {
@@ -233,6 +233,7 @@
   "zara: DESENLİ PASAPORT KILIFI",
   "zara: NAYLON TAKIM ELBİSE KILIFI",
   "zara: 2'Sİ 1 ARADA YÜZ FIRÇASI VE MAKYAJ SÜNGERİ",
+  "zara: ÇİZGİLİ KATLANIR ŞEMSİYE",
   "zara: HAIR DRY TEXTURIZING SPRAY 200ML (5.07 FL OZ.)",
   "zara: SAÇ İÇİN DURULANMAYAN BAKIM KREMİ 150 ML",
   "zara: BUKLE BELİRGİNLEŞTİRİCİ 150 ML (5,07 FL OZ.)",
@@ -268,20 +269,21 @@
   "bershka: iPhone baskılı cep telefonu kılıfı",
   "bershka: Zımba detaylı dikdörtgen kılıf",
   "bershka: Dokulu kalemlik",
+  "bershka: Yıldız desenli iPhone cep telefonu kılıfı",
   "bershka: PEMBE TELEFON TUTUCU",
   "bershka: CHOCOLATE SCENT DUDAK RENKLENDİRİCİSİ",
-  "bershka: Yıldız desenli iPhone cep telefonu kılıfı",
   "bershka: Kroşe yaka",
   "bershka: Kombinli rozet seti",
   "bershka: Karma rozet seti",
   "bershka: iPhone için sushi tasarımlı telefon kılıfı",
+  "bershka: Güneş zinciri vücut aksesuarı",
   "pullandbear: Acı biber ve ışıltı detaylı iPhone kılıfı",
   "pullandbear: Çizgili valiz kılıfı",
   "pullandbear: Çizgili belge kılıfı",
   "pullandbear: Pötikareli çatal bıçak kılıfı",
-  "pullandbear: Çizgili kalpli iPhone kılıfı",
   "pullandbear: Puantiyeli iPhone Kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
+  "pullandbear: Çizgili kalpli iPhone kılıfı",
   "pullandbear: Meyve desenli şeffaf iPhone kılıfı",
   "pullandbear: Sticker'lı iPhone kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
@@ -321,6 +323,7 @@
   "hm: Asimetrik Pelerin Üst",
   "hm: Kotlar için Onarım Yaması",
   "hm: Köpek Atkısı",
+  "hm: Pofuduk Köpek Ceketi",
   "hypetr: 48'li Sticker Set",
   "aksesuarix: Eru X Aksesuarix",
   "aksesuarix: Led Işıklı Peluş Yıldız Yastık FT2508BY",
