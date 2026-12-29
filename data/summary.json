@@ -1,58 +1,58 @@
 {
- "generated": "2026-12-28T21:47:06+03:00",
+ "generated": "2026-12-29T10:33:48+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 11270,
+   "count": 11331,
    "since": "2026-12-25"
   },
   {
    "id": "bershka",
    "name": "Bershka",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 2310,
+   "count": 2279,
    "since": "2026-12-25"
   },
   {
    "id": "pullandbear",
    "name": "Pull&Bear",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 3092,
+   "count": 3040,
    "since": "2026-12-25"
   },
   {
    "id": "hm",
    "name": "H&M",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 8605,
+   "count": 8634,
    "since": "2026-12-25"
   },
   {
    "id": "void",
    "name": "VOID",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 430,
+   "count": 429,
    "since": "2026-12-25"
   },
   {
    "id": "thedad",
    "name": "The Dad",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 98,
+   "count": 97,
    "since": "2026-12-25"
   },
   {
    "id": "hypetr",
    "name": "Hypetr",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 145,
    "since": "2026-12-25"
@@ -60,15 +60,15 @@
   {
    "id": "aksesuarix",
    "name": "Aksesuarix",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 1676,
+   "count": 1672,
    "since": "2026-12-25"
   },
   {
    "id": "mattwear",
    "name": "Mattwear",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 160,
    "since": "2026-12-25"
@@ -76,23 +76,23 @@
   {
    "id": "hafka",
    "name": "Hafka",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 1706,
+   "count": 1700,
    "since": "2026-12-25"
   },
   {
    "id": "flawwear",
    "name": "Flawwear",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 629,
+   "count": 628,
    "since": "2026-12-25"
   },
   {
    "id": "slatra",
    "name": "Slatra",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 382,
    "since": "2026-12-25"
@@ -100,15 +100,15 @@
   {
    "id": "juniorcrime",
    "name": "Junior Crime",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 265,
+   "count": 264,
    "since": "2026-12-25"
   },
   {
    "id": "soldoutclo",
    "name": "Soldoutclo",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 251,
    "since": "2026-12-25"
@@ -116,15 +116,15 @@
   {
    "id": "lute",
    "name": "Lute Urban",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 414,
+   "count": 413,
    "since": "2026-12-25"
   },
   {
    "id": "serline",
    "name": "Serline",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 280,
    "since": "2026-12-25"
@@ -132,7 +132,7 @@
   {
    "id": "oath",
    "name": "Oath İstanbul",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 38,
    "since": "2026-12-25"
@@ -140,7 +140,7 @@
   {
    "id": "weswear",
    "name": "WesWear",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 249,
    "since": "2026-12-25"
@@ -148,7 +148,7 @@
   {
    "id": "thatway",
    "name": "ThatWay",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 161,
    "since": "2026-12-25"
@@ -156,7 +156,7 @@
   {
    "id": "ghostwear",
    "name": "Ghost Wear",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 186,
    "since": "2026-12-25"
@@ -164,7 +164,7 @@
   {
    "id": "point2124",
    "name": "Point2124",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 11,
    "since": "2026-12-25"
@@ -172,7 +172,7 @@
   {
    "id": "voyant",
    "name": "Voyant",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 42,
    "since": "2026-12-26"
@@ -180,17 +180,25 @@
   {
    "id": "witth",
    "name": "Witth",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 51,
    "since": "2026-12-28"
   },
   {
+   "id": "vamos",
+   "name": "Vamos",
+   "updated": "2026-12-29",
+   "stale": false,
+   "count": 1907,
+   "since": "2026-12-29"
+  },
+  {
    "id": "lntstep",
    "name": "LNT Step",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
-   "count": 839,
+   "count": 838,
    "since": "2026-12-25"
   },
   {
@@ -204,7 +212,7 @@
   {
    "id": "sneakerlife",
    "name": "Sneaker Life",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "stale": false,
    "count": 400,
    "since": "2026-12-25"
@@ -220,9 +228,9 @@
  ],
  "other": [
   "zara: HYPNOTIC EYES PRESS-ON TAKMA KİRPİK",
+  "zara: DERİ CHARM AIRPODS KILIFI",
   "zara: DERİ IPAD KILIFI",
   "zara: DESENLİ PASAPORT KILIFI",
-  "zara: DERİ CHARM AIRPODS KILIFI",
   "zara: NAYLON TAKIM ELBİSE KILIFI",
   "zara: 2'Sİ 1 ARADA YÜZ FIRÇASI VE MAKYAJ SÜNGERİ",
   "zara: HAIR DRY TEXTURIZING SPRAY 200ML (5.07 FL OZ.)",
@@ -257,37 +265,36 @@
   "zara: DERİ AYAKKABI ÇEKECEĞİ",
   "zara: PORTFÖY",
   "bershka: Asimetrik kroşe pelerin",
-  "bershka: Kroşe yaka",
   "bershka: iPhone baskılı cep telefonu kılıfı",
   "bershka: Zımba detaylı dikdörtgen kılıf",
+  "bershka: Dokulu kalemlik",
   "bershka: PEMBE TELEFON TUTUCU",
   "bershka: CHOCOLATE SCENT DUDAK RENKLENDİRİCİSİ",
   "bershka: Yıldız desenli iPhone cep telefonu kılıfı",
+  "bershka: Kroşe yaka",
   "bershka: Kombinli rozet seti",
   "bershka: Karma rozet seti",
   "bershka: iPhone için sushi tasarımlı telefon kılıfı",
-  "bershka: Dokulu kalemlik",
-  "bershka: Güneş zinciri vücut aksesuarı",
   "pullandbear: Acı biber ve ışıltı detaylı iPhone kılıfı",
   "pullandbear: Çizgili valiz kılıfı",
   "pullandbear: Çizgili belge kılıfı",
   "pullandbear: Pötikareli çatal bıçak kılıfı",
   "pullandbear: Çizgili kalpli iPhone kılıfı",
-  "pullandbear: Vantuzlu iPhone kılıfı",
-  "pullandbear: Yengeç Desenli iPhone Kılıfı",
-  "pullandbear: Kalp Desenli Ayna Efektli iPhone Kılıfı",
-  "pullandbear: Basic iPhone kılıfı",
   "pullandbear: Puantiyeli iPhone Kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
-  "pullandbear: Çiçekli iPhone kılıfı",
-  "pullandbear: Dudak baskılı aynalı iPhone kılıfı",
   "pullandbear: Meyve desenli şeffaf iPhone kılıfı",
   "pullandbear: Sticker'lı iPhone kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
   "pullandbear: Kontrast kenarlı iPhone kılıfı",
   "pullandbear: Basic iPhone kılıfı",
   "pullandbear: Leopar desenli iPhone kılıfı",
+  "pullandbear: Vantuzlu iPhone kılıfı",
+  "pullandbear: Yengeç Desenli iPhone Kılıfı",
   "pullandbear: Stitch iPhone Kılıfı",
+  "pullandbear: Kalp Desenli Ayna Efektli iPhone Kılıfı",
+  "pullandbear: Basic iPhone kılıfı",
+  "pullandbear: Çiçekli iPhone kılıfı",
+  "pullandbear: Dudak baskılı aynalı iPhone kılıfı",
   "pullandbear: Cyber Eye Liner PRISM XP",
   "pullandbear: King of Glow Glitter Stik",
   "pullandbear: Op Glow Stick Aydınlatıcı",
@@ -295,21 +302,21 @@
   "pullandbear: Rulo çatal bıçak taşıma kılıfı",
   "hm: Onarım Amaçlı Jarse Yama",
   "hm: Paslanmaz Çelik Su Şişesi",
+  "hm: Lastik Örgülü Köpek Kazağı",
   "hm: MAMA Bel Bandı Genişletici",
   "hm: 6'lı Ütüyle Yapıştırılan Mini Yama",
-  "hm: Lastik Örgülü Köpek Kazağı",
   "hm: Köpek Atkısı",
-  "hm: 2'li Direnç Bandı",
   "hm: Mantar Yoga Bloku",
+  "hm: 2'li Direnç Bandı",
+  "hm: Pelüş Köpek Ceketi",
   "hm: Mantar Masaj Topu",
   "hm: Yün Dinlenme Matı",
   "hm: Tiftik Karışımlı ve Yarım Balıkçı Yakalı Pelerin",
   "hm: Dantel Şeritli Viskoz Kalça Şalı",
   "hm: Dantel Kalça Şalı",
-  "hm: Pamuklu Krinkle Sarong",
   "hm: İşlemeli File Kalça Şalı",
+  "hm: Pamuklu Krinkle Sarong",
   "hm: Onarım Amaçlı Fonksiyonel Kumaş Yama",
-  "hm: Pelüş Köpek Ceketi",
   "hm: MAMA Before & After 2 Parçalı Set",
   "hm: Asimetrik Pelerin Üst",
   "hm: Kotlar için Onarım Yaması",
