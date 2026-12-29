@@ -109,7 +109,7 @@ def test_category(args, want):
     ("0-155", "Belirtilmemiş"), ("Dark Taupe", "Bej"), ("LACİVERT", "Lacivert"),
     ("Şarap rengi", "Bordo"), ("Kömür", "Gri"), ("Kestane", "Kahverengi"), ("Koyu erik rengi", "Mor"),
     ("Çi̇zgi̇li̇", "Çok renkli"), ("Çokrenkli", "Çok renkli"), ("Fildişi", "Beyaz"), ("Kemik", "Bej"),
-    ("Orta-devetüyü", "Bej"), ("Nane", "Yeşil"), ("KOYU ANTRA", "Gri"), ("Koyusarı", "Sarı"), ("Saydam", "Belirtilmemiş"), ("Karadut moru", "Mor"),
+    ("Orta-devetüyü", "Bej"), ("Nane", "Yeşil"), ("KOYU ANTRA", "Gri"), ("Koyusarı", "Sarı"), ("Saydam", "Belirtilmemiş"), ("Karadut moru", "Mor"), ("Duman", "Gri"), ("Safran", "Sarı"),
 ])
 def test_color(name, want):
     assert color_group(name) == want

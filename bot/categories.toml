@@ -88,10 +88,10 @@
 "Mor" = '\bmoru?\b|purple|lila|leylak|lilac|\bmurdum|patlican|eflatun|violet|lavanta|\berik|menekse|aubergine|\bmauve|\bplum\b'
 "Turuncu" = 'turuncu|orange|oranj'
 "Kırmızı" = 'kirmizi|\bred\b|\bnar'
-"Sarı" = '\bsari|sari\b|yellow|hardal|mustard|\blimon|altin|gold'
+"Sarı" = '\bsari|sari\b|yellow|hardal|mustard|safran|\blimon|altin|gold'
 "Yeşil" = 'yesil|green|\bmint|cagla|petrol|zumrut|\bnane'
 "Mavi" = 'mavi|blue|indigo|denim|turkuaz|\bsaks|buz\b'
-"Gri" = '\bgri(?!d|ff|n|me\b|llz)|gr[ea]y|\bantra|anthrazit|komur|\bkul\b|fume|anthracite|gumus|silver|melanj|\bfume|kursun|charcoal|\bslate\b'
+"Gri" = '\bgri(?!d|ff|n|me\b|llz)|gr[ea]y|\bantra|anthrazit|komur|\bkul\b|fume|anthracite|gumus|silver|melanj|\bfume|kursun|charcoal|\bslate\b|\bduman\b'
 "Siyah" = 'siyah|black'
 "Beyaz" = 'beyaz|white|optik|sedef|fildisi|ivory'
 # Desen adları en sonda: "siyah çizgili" siyah sayılır.

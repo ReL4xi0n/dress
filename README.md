@@ -1,10 +1,10 @@
 # Baştan ayağa
 
-Yirmi yedi mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
+Yirmi sekiz mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
 
 **Site:** https://rel4xi0n.github.io/dress/
 
-Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul, WesWear, ThatWay, Ghost Wear, Point2124, Voyant, Witth.
+Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul, WesWear, ThatWay, Ghost Wear, Point2124, Voyant, Witth, Vamos.
 
 Ayakkabıcılar: LNT Step, Lod Blan, Sneaker Life, Three Stars.
 
@@ -120,13 +120,14 @@ node --test "site/*.test.js"
 | Hafka | `ticimax.py` | Mağazanın en son eklediği 30 ürün | |
 | Mattwear, Flawwear, Slatra | `ticimax.py` | Mağazanın en son eklediği 30 ürün | Bedenler için her ürünün sayfası açılır, Slatra yaklaşık yarım saat sürer |
 | Junior Crime, LNT Step, Oath İstanbul, Voyant, Witth | `shopify.py` | Yayın tarihi, son 30 gün | Witth'in kadın bölümü yok, ürünleri iki bölümde de görünür |
+| Vamos | `shopify.py` | Yayın tarihi, son 30 gün | Otomatik isteğe doğrulama sayfası açıyor (403), bot zorlamaz. Listesi `data/elle/` klasöründen gelir |
 | Soldoutclo | `tsoft.py` | Mağazanın en son eklediği 30 ürün | Hazır kombinler listeye girmez |
 | Lod Blan, Three Stars | `shopier.py` | Ürünün "yeni" etiketi | Shopier otomatik isteği reddediyor (403), bot zorlamaz. Listeleri `data/elle/` klasöründen gelir, numaraları bilinmez |
 
 - Aksesuarix'in `robots.txt` dosyası istekler arasında 30 saniye istiyor, bot buna uyar. Bedenler yalnızca tek tek ürün sayfalarında olduğu için alınmaz. Hazır kombinler ve ev eşyaları listeye girmez.
 - Bazı mağazalar yurt dışından gelene fiyatı döviz gösterir, GitHub'ın sunucuları da yurt dışındadır. Aksesuarix, Shopify, Soldoutclo ve Ticimax okuyucuları para biriminin TL olduğunu doğrular, değilse durur.
 - Beden filtresi seçiliyken bedeni bilinmeyen ürünler gizlenir, sayfa bunu yazar ve geri getirme düğmesi koyar.
-- Lod Blan ve Three Stars günlük taramada yoktur. Sayfa listelerinin tarihini yazar. Yenilemek için `uv run python -m bot save lodblan` (ve `bythreestars`) çalıştırılıp `data/elle/` gönderilir; Shopier o sırada da reddederse eski liste kalır.
+- Lod Blan, Three Stars ve Vamos günlük taramada yoktur. Sayfa listelerinin tarihini yazar. Yenilemek için `uv run python -m bot save lodblan` (`bythreestars`, `vamos`) çalıştırılıp `data/elle/` gönderilir; mağaza o sırada da reddederse eski liste kalır.
 - Fiyat ve stok günde bir kez okunur. Satın almadan önce mağazanın sayfasına bak.
 
 ## Bir şey ters giderse

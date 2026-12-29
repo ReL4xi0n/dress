@@ -11,11 +11,11 @@ BRAND_NAMES = {"zara": "Zara", "bershka": "Bershka", "pullandbear": "Pull&Bear",
                "aksesuarix": "Aksesuarix", "mattwear": "Mattwear", "hafka": "Hafka", "flawwear": "Flawwear",
                "slatra": "Slatra", "juniorcrime": "Junior Crime", "soldoutclo": "Soldoutclo",
                "lute": "Lute Urban", "serline": "Serline", "oath": "Oath İstanbul",
-               "weswear": "WesWear", "thatway": "ThatWay", "ghostwear": "Ghost Wear", "point2124": "Point2124", "voyant": "Voyant", "witth": "Witth",
+               "weswear": "WesWear", "thatway": "ThatWay", "ghostwear": "Ghost Wear", "point2124": "Point2124", "voyant": "Voyant", "witth": "Witth", "vamos": "Vamos",
                "lntstep": "LNT Step", "lodblan": "Lod Blan",
                "sneakerlife": "Sneaker Life", "bythreestars": "Three Stars"}
-# Shopier otomatik isteği reddediyor: bu mağazaların listesi elle alınıp data/elle klasörüne konur
-BY_HAND = {"lodblan", "bythreestars"}
+# Shopier ve Vamos otomatik isteği reddediyor: bu mağazaların listesi elle alınıp data/elle klasörüne konur
+BY_HAND = {"lodblan", "bythreestars", "vamos"}
 CATEGORIES = {c for cats in ZONES.values() for c in cats}
 NEW_DAYS = 14
 
