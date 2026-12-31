@@ -40,7 +40,7 @@
 "Polo" = '\bpolo\b( yaka)?( t[- ]?shirt| tisort| shirt)?'
 "Gömlek" = 'gomle[kg]|\bshirts?\b'
 "Bluz" = 'bluz|blouse|\btuni[kc]|(?<!control )\btops?\b'
-"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|esofman ustu|\bpelus\b|\bpolar\b|\bcrew ?neck$|\bzip[- ]?up$'
+"Sweatshirt" = 'sweat-?shirt|sweetshirt|swaetshirt|sweat\b|hoodie|kapusonlu(.*\bustu?\b)?|kapsonlu|svit?sort|esofman ustu|\bpelus\b|\bpolar\b|\bcrew ?neck$|\bzip([- ]?up)?$'
 "Kazak ve hırka" = 'kaza[kg]|hirka|triko( tops?\b)?|\bknit(wear|ted)?\b( tops?\b)?|sweater|cardigan|jumper|pullover|suveter|crochet|\bpanco'
 "Elbise ve tulum" = 'elbise|\bdress(es)?\b|\btulum|jumpsuit|playsuit|dungaree|salopet|\boveralls?\b'
 
@@ -84,7 +84,7 @@
 "Bordo" = 'bordo|burgundy|\bvisne|maroon|wine\b|\bsarap'
 "Bej" = '\bbej|beige|taupe|ekru|ecru|krem|cream|vizon|\btas\b|\bkum\b|sand\b|stone|camel|deve tuyu|oatmeal|yulaf|mink|\bbone\b|nude|vanilya|\bkemik|devetuyu|\bsaman|tereyag|naturel|\bhasir'
 "Kahverengi" = 'kahve|brown|\btaba\b|cikolata|chocolate|mocha|\bmoka|karamel|tarcin|coffee|kiremit|ten rengi|kakao|toprak|kestane|tutun|\bpas\b'
-"Pembe" = 'pembe|pink|fusya|somon|\bgul|\brose|pudra|mercan'
+"Pembe" = 'pembe|pink|fusya|fuchsia|somon|\bgul|\brose|pudra|mercan'
 "Mor" = '\bmoru?\b|purple|lila|leylak|lilac|\bmurdum|patlican|eflatun|violet|lavanta|\berik|menekse|aubergine|\bmauve|\bplum\b'
 "Turuncu" = 'turuncu|orange|oranj'
 "Kırmızı" = 'kirmizi|\bred\b|\bnar'

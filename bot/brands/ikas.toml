@@ -1,6 +1,7 @@
 # ikas altyapısındaki mağazalar. categories: sitedeki kategori adresleri, genelden özele.
 # new: mağazanın kendi "yeni gelenler" kategorisi.
 # Ürünün türü, bulunduğu son kategoriden anlaşılır.
+# unisex: ürünlerin hepsi iki bölümde de görünür.
 # Yolunda "KADIN" geçen kategoriler kadın bölümüdür. Öteki kategorilerde de duran ürün unisex sayılır.
 [void]
 base = "https://voidtr.com"
@@ -87,6 +88,14 @@ categories = [
 base = "https://point2124.com"
 scale = "inch"
 categories = ["tum-urunler", "hoodie", "t-shirt", "bottoms", "accessories"]
+
+# Kadın bölümü yok, aynı parçayı iki cinsiyette modelle çekiyor. Türü ürünün adı söylüyor
+[mushroom]
+base = "https://mushroomapparel.com"
+new = "all-products"
+scale = "inch"
+unisex = true
+categories = ["all-products"]
 
 # Ayakkabıcı, bkz. bot/shoes.py
 [sneakerlife]

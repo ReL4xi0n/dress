@@ -65,6 +65,7 @@ from bot.classify import WORDS, ZONES, category, color_group, norm_size, tr_lowe
     (("voyant", ["Zip-Up"], "", "Nocturno Zip-Up - Siyah"), "Sweatshirt"),
     (("witth", [""], "", "WITTH x Mattét Two-Tone Crewneck"), "Sweatshirt"),
     (("witth", [""], "", "WITTH x Deja Blue Corset Zip Up"), "Sweatshirt"),
+    (("mushroom", [], "All Products", "Real Camo Paneled Zip"), "Sweatshirt"),
     (("hafka", [], "PANTOLON", "Gri Dokulu Soft Jogger Pantolon"), "Eşofman"),
     (("hafka", [], "PANTOLON", "Siyah Premium Basic Boxy Fit Takım Elbise"), "Takım"),
     (("void", [], "Kadın Crop & Body", "Basic Premium Body Suit"), "Atlet ve crop"),
@@ -109,7 +110,7 @@ def test_category(args, want):
     ("0-155", "Belirtilmemiş"), ("Dark Taupe", "Bej"), ("LACİVERT", "Lacivert"),
     ("Şarap rengi", "Bordo"), ("Kömür", "Gri"), ("Kestane", "Kahverengi"), ("Koyu erik rengi", "Mor"),
     ("Çi̇zgi̇li̇", "Çok renkli"), ("Çokrenkli", "Çok renkli"), ("Fildişi", "Beyaz"), ("Kemik", "Bej"),
-    ("Orta-devetüyü", "Bej"), ("Nane", "Yeşil"), ("KOYU ANTRA", "Gri"), ("Koyusarı", "Sarı"), ("Saydam", "Belirtilmemiş"), ("Karadut moru", "Mor"), ("Duman", "Gri"), ("Safran", "Sarı"),
+    ("Orta-devetüyü", "Bej"), ("Nane", "Yeşil"), ("KOYU ANTRA", "Gri"), ("Koyusarı", "Sarı"), ("Saydam", "Belirtilmemiş"), ("Karadut moru", "Mor"), ("Duman", "Gri"), ("Safran", "Sarı"), ("Fuchsia", "Pembe"),
 ])
 def test_color(name, want):
     assert color_group(name) == want
@@ -118,7 +119,7 @@ def test_color(name, want):
 @pytest.mark.parametrize("args,want", [
     (("32", "Pantolon", "inch"), "42"),
     (("1 (XS-S)", "Mont ve kaban", "inch"), "XS-S"), (("3 (XL-2XL)", "Eşofman", "inch"), "XL-XXL"),
-    (("Medium", "Tişört", "inch"), "M"), (("X Large", "Tişört", "inch"), "XL"), (("XXLARGE", "Pantolon", "inch"), "XXL"),
+    (("Medium", "Tişört", "inch"), "M"), (("X Large", "Tişört", "inch"), "XL"), (("XXLARGE", "Pantolon", "inch"), "XXL"), (("X-Large", "Ceket", "inch"), "XL"),
     (("Standart Beden ( S-XL arası uyumlu)", "Şapka ve bere", "inch"), "Tek beden"),
     (("32/34", "Jean", "inch"), "42"),
     (("48", "Pantolon", "inch"), "48"),  # inçte 40'tan büyük sayı zaten Avrupa bedeni

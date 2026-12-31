@@ -1,6 +1,6 @@
 import pytest
 
-from bot.fetch import Blocked, Client
+from bot.fetch import Blocked, Client, Missing
 
 
 def make(*replies):
@@ -29,6 +29,12 @@ def test_500_retries_three_times_then_raises():
     with pytest.raises(RuntimeError):
         client.json("https://x/a")
     assert len(calls) == 3
+
+
+def test_404_is_missing():
+    client, _, _ = make((404, ""))
+    with pytest.raises(Missing):
+        client.json("https://x/a")
 
 
 def test_network_error_is_retried():

@@ -23,6 +23,7 @@ BRANDS = {
     "thatway": lambda: ikas.scrape("thatway", Client()),
     "ghostwear": lambda: ikas.scrape("ghostwear", Client()),
     "point2124": lambda: ikas.scrape("point2124", Client()),
+    "mushroom": lambda: ikas.scrape("mushroom", Client()),
     "oath": lambda: shopify.scrape("oath", Client(session_send())),
     "voyant": lambda: shopify.scrape("voyant", Client(session_send())),
     "witth": lambda: shopify.scrape("witth", Client(session_send())),

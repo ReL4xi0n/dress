@@ -1,10 +1,10 @@
 # Baştan ayağa
 
-Yirmi sekiz mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
+Yirmi dokuz mağazanın erkek, kadın ve ayakkabı ürünlerini tek sayfada, ortak kategorilerle gösteren kişisel katalog. Her sabah kendini yeniler, sunucusu yoktur.
 
 **Site:** https://rel4xi0n.github.io/dress/
 
-Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul, WesWear, ThatWay, Ghost Wear, Point2124, Voyant, Witth, Vamos.
+Mağazalar: Zara, Bershka, Pull&Bear, H&M, VOID, The Dad, Hypetr, Aksesuarix, Mattwear, Hafka, Flawwear, Slatra, Junior Crime, Soldoutclo, Lute Urban, Serline, Oath İstanbul, WesWear, ThatWay, Ghost Wear, Point2124, Voyant, Witth, Vamos, Mushroom.
 
 Ayakkabıcılar: LNT Step, Lod Blan, Sneaker Life, Three Stars.
 
@@ -115,7 +115,7 @@ node --test "site/*.test.js"
 | Zara | `zara.py` | Yeni ürünler kategorileri | Beden bilgisi yok. Bütün alt kategoriler gezilir |
 | Bershka, Pull&Bear | `inditex.py` | Satışa çıkış tarihi, son 30 gün | |
 | H&M | `hm.py` | Yeni ürünler listesi | |
-| VOID, The Dad, Hypetr, Lute Urban, Serline, WesWear, ThatWay, Ghost Wear, Point2124, Sneaker Life | `ikas.py` | Mağazanın en son eklediği 30 ürün. Point2124'te listeye son iki haftada eklenenler | Hepsi ikas altyapısında |
+| VOID, The Dad, Hypetr, Lute Urban, Serline, WesWear, ThatWay, Ghost Wear, Point2124, Mushroom, Sneaker Life | `ikas.py` | Mağazanın en son eklediği 30 ürün. Point2124'te listeye son iki haftada eklenenler | Hepsi ikas altyapısında. Mushroom'un kadın bölümü yok, ürünleri iki bölümde de görünür |
 | Aksesuarix | `aksesuarix.py` | Ürün kartındaki "Yeni" işareti | Beden bilgisi yok, tarama iki bölümle bir saate yaklaşır |
 | Hafka | `ticimax.py` | Mağazanın en son eklediği 30 ürün | |
 | Mattwear, Flawwear, Slatra | `ticimax.py` | Mağazanın en son eklediği 30 ürün | Bedenler için her ürünün sayfası açılır, Slatra yaklaşık yarım saat sürer |
@@ -133,6 +133,7 @@ node --test "site/*.test.js"
 ## Bir şey ters giderse
 
 - Bir mağaza alınamazsa sitede önceki verisi tarihiyle kalır, `daily` görevi hata verir ve GitHub e-posta atar.
+- ikas mağazalarında, Bershka'da ve Pull&Bear'da kaldırılmış tek bir kategori (404) mağazayı düşürmez: atlanır ve görevin kaydına yazılır.
 - Ürün sayısı bir günde yarıdan fazla düşen mağaza da bozulmuş sayılır. Düşüş gerçekse: Actions → daily → Run workflow, `accept` alanında mağazayı seç.
 - Ürün yanlış kategorideyse kural `bot/categories.toml`, ayakkabı yanlış eşleştiyse `bot/shoes.toml` içindedir. Eşleşmeyen ürünlerin adları her gün `data/summary.json` dosyasına yazılır.
 

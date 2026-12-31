@@ -9,6 +9,10 @@ class Blocked(Exception):
     """Site bizi reddetti ya da veri yerine başka bir sayfa gönderdi."""
 
 
+class Missing(RuntimeError):
+    """Adres artık yok (404)."""
+
+
 OPTIONS = {"impersonate": "chrome", "stealthy_headers": True, "timeout": 60, "retries": 1}
 
 
@@ -54,7 +58,7 @@ class Client:
             if status in (401, 403, 429):
                 raise Blocked(f"{status} {url}")
             error = f"HTTP {status}"
-        raise RuntimeError(f"{error}: {url}")
+        raise (Missing if error == "HTTP 404" else RuntimeError)(f"{error}: {url}")
 
     def text(self, url, must_contain, **kw):
         body = self._get(url, **kw)

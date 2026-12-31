@@ -6,6 +6,7 @@ import pytest
 
 from bot.brands import ikas
 from bot.classify import fold
+from bot.fetch import Missing
 
 RAW = json.loads((Path(__file__).parent / "fixtures/ikas_product.json").read_text("utf-8"))
 SHOP = {"base": "https://thedad.com.tr", "scale": "inch"}
@@ -28,6 +29,13 @@ def test_page_config(wrapper):
     c = ikas.page_config(html(wrapper))
     assert c == {"apiKey": "key", "storefrontId": "sf", "salesChannelId": "sc", "merchantId": MERCHANT,
                  "categoryId": "c1", "name": "Pantolon", "path": []}
+
+
+def test_page_config_with_shared_objects():
+    table = json.dumps([{"name": "KADIN"}, {"id": "c1", "name": "Pantolon", "categoryPathItems": [{"__ikasRef": 0}]}])
+    page = IKAS % ('(function(p){return p.d})({"t":%s,"d":{%s"pageSpecificData":{"__ikasRef":1}}})' % (table, FIELDS))
+    c = ikas.page_config(page)
+    assert (c["categoryId"], c["name"], c["path"]) == ("c1", "Pantolon", ["KADIN"])
 
 
 def edited(**changes):
@@ -119,3 +127,21 @@ def test_new_list_only_flags_known_products():
     assert [p.new for p in ikas.scrape("thedad", client, {**shop, "new": "yeni"})] == [True]
     assert client.queries[-1] == ("yeni", 1)  # tek sayfa yeter
     assert ikas.scrape("thedad", client, {**shop, "categories": [], "new": "yeni"}) == []
+
+
+def test_removed_category_is_skipped():
+    class Client(FakeClient):
+        def text(self, url, must_contain, **kw):
+            if url.endswith("/plaj"):
+                raise Missing(url)
+            return super().text(url, must_contain, **kw)
+
+    shop = {**SHOP, "categories": ["plaj", "triko"], "new": "plaj"}
+    assert [p.new for p in ikas.scrape("thedad", Client({"triko": []}), shop)] == [False]
+
+
+@pytest.mark.parametrize("name,want", [("Mushroom Sprayed Jacket", "unisex"), ("Banger Black Baby Tee", "kadin")])
+def test_unisex_shop(name, want, monkeypatch):
+    monkeypatch.setitem(RAW, "name", name)
+    shop = {**SHOP, "categories": ["triko"], "unisex": True}
+    assert [p.gender for p in ikas.scrape("mushroom", FakeClient({"triko": []}), shop)] == [want]

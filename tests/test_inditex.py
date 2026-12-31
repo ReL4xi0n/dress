@@ -8,7 +8,7 @@ import pytest
 from bot import __main__ as cli
 from bot.brands import inditex
 from bot.classify import best_source
-from bot.fetch import Blocked
+from bot.fetch import Blocked, Missing
 
 RAW = json.loads((Path(__file__).parent / "fixtures/inditex_products.json").read_text("utf-8"))["products"]
 PUFFER, JEAN, JEAN_OTHER_COLOR = RAW
@@ -115,6 +115,16 @@ def test_same_product_in_two_categories_and_colors_once():
     jean = next(p for p in products if p.id.endswith("07660517"))
     assert sorted(c.name for c in jean.colors) == ["Beyaz", "Orta mavi", "Tütün kahvesi"]
     assert len(client.asked) == 1
+
+
+def test_removed_category_is_skipped():
+    class Client(FakeClient):
+        def json(self, url, **kw):
+            if "/category/8/product" in url:
+                raise Missing(url)
+            return super().json(url, **kw)
+
+    assert len(inditex.scrape("pullandbear", Client())) == 2
 
 
 def test_best_source_prefers_last_meaningful_name():

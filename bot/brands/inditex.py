@@ -1,8 +1,10 @@
 """Bershka ve Pull&Bear: ikisi de aynı Inditex servisini kullanıyor."""
 import re
+import sys
 from datetime import date
 
 from ..classify import best_source, both, category, color_group, norm_size
+from ..fetch import Missing
 from ..model import Color, Product, Size, is_recent
 
 SHOPS = {
@@ -84,7 +86,11 @@ def scrape(brand, client):
     tree = client.json(f"{api.format(2)}/category?{Q}&typeCatalog=1")
     names = {}
     for cat_id, name in adult_categories(tree).items():
-        listing = client.json(f"{api.format(3)}/category/{cat_id}/product?{Q}&showProducts=false")
+        try:
+            listing = client.json(f"{api.format(3)}/category/{cat_id}/product?{Q}&showProducts=false")
+        except Missing as e:  # menüde duran ama kaldırılmış liste
+            print(f"{brand}: kategori atlandı, {name}: {e}", file=sys.stderr)
+            continue
         for pid in listing["productIds"]:
             names.setdefault(pid, []).append(name)
 

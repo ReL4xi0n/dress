@@ -46,7 +46,7 @@ def listed_gender(name, women, men):
     """Mağazanın kadın ve öteki listelerinde görülen ürün. Ortak listelerde kadına özel parçalar da duruyor."""
     if said := gender_of(name):
         return said
-    if women and (not men or re.search(r"\bcrop|\betek|skirt|elbise|dress|bikini|sutyen|\bbra\b|buste", fold(name))):
+    if women and (not men or re.search(r"\bcrop|\bbaby tee|\betek|skirt|elbise|dress|bikini|sutyen|\bbra\b|buste", fold(name))):
         return "kadin"
     return "unisex" if women else "erkek"
 
@@ -113,7 +113,7 @@ def norm_size(name, category, scale, gender="erkek"):
         return str(n + 10 if scale == "inch" and n <= (33 if gender == "kadin" else 40) else n)
     if category in SHOES and re.fullmatch(r"\d{2}([.,]\d)?", name):
         return name.replace(",", ".") + " numara"
-    if m := re.fullmatch(r"(X*) ?(SMALL|MEDIUM|LARGE)", name):  # "X LARGE"
+    if m := re.fullmatch(r"(X*)[ -]?(SMALL|MEDIUM|LARGE)", name):  # "X LARGE"
         name = m[1] + m[2][0]
     if m := re.fullmatch(r"\d \(([^)]+)\)", name):  # "1 (XS-S)"
         name = "-".join(SAME_SIZE.get(s, s) for s in m[1].split("-"))
