@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-31T14:28:29+03:00",
+ "generated": "2026-12-31T15:23:40+03:00",
  "brands": [
   {
    "id": "zara",
    "name": "Zara",
    "updated": "2026-12-31",
    "stale": false,
-   "count": 11587,
+   "count": 11583,
    "since": "2026-12-25"
   },
   {
    "id": "bershka",
    "name": "Bershka",
-   "updated": "2026-12-30",
-   "stale": true,
-   "count": 2435,
+   "updated": "2026-12-31",
+   "stale": false,
+   "count": 2433,
    "since": "2026-12-25"
   },
   {
@@ -36,9 +36,9 @@
   {
    "id": "void",
    "name": "VOID",
-   "updated": "2026-12-29",
-   "stale": true,
-   "count": 428,
+   "updated": "2026-12-31",
+   "stale": false,
+   "count": 430,
    "since": "2026-12-25"
   },
   {
@@ -62,7 +62,7 @@
    "name": "Aksesuarix",
    "updated": "2026-12-31",
    "stale": false,
-   "count": 1657,
+   "count": 1658,
    "since": "2026-12-25"
   },
   {
@@ -78,7 +78,7 @@
    "name": "Hafka",
    "updated": "2026-12-31",
    "stale": false,
-   "count": 1688,
+   "count": 1687,
    "since": "2026-12-25"
   },
   {
@@ -94,7 +94,7 @@
    "name": "Slatra",
    "updated": "2026-12-31",
    "stale": false,
-   "count": 384,
+   "count": 383,
    "since": "2026-12-25"
   },
   {
@@ -118,7 +118,7 @@
    "name": "Lute Urban",
    "updated": "2026-12-31",
    "stale": false,
-   "count": 409,
+   "count": 412,
    "since": "2026-12-25"
   },
   {
@@ -126,7 +126,7 @@
    "name": "Serline",
    "updated": "2026-12-31",
    "stale": false,
-   "count": 279,
+   "count": 280,
    "since": "2026-12-25"
   },
   {
@@ -184,6 +184,14 @@
    "stale": false,
    "count": 51,
    "since": "2026-12-28"
+  },
+  {
+   "id": "mushroom",
+   "name": "Mushroom",
+   "updated": "2026-12-31",
+   "stale": false,
+   "count": 79,
+   "since": "2026-12-31"
   },
   {
    "id": "vamos",
@@ -270,30 +278,31 @@
   "zara: PORTFÖY",
   "bershka: Dokulu kalemlik",
   "bershka: iPhone için sushi tasarımlı telefon kılıfı",
-  "bershka: Kombinli rozet seti",
   "bershka: Zımba detaylı dikdörtgen kılıf",
+  "bershka: Kombinli rozet seti",
+  "bershka: PEMBE TELEFON TUTUCU",
   "bershka: Karma rozet seti",
   "bershka: Kroşe yaka",
-  "bershka: PEMBE TELEFON TUTUCU",
-  "bershka: iPhone baskılı cep telefonu kılıfı",
-  "bershka: Yıldız desenli iPhone cep telefonu kılıfı",
+  "bershka: Desenli, vakumlu iPhone telefon kılıfı",
   "bershka: CHOCOLATE SCENT DUDAK RENKLENDİRİCİSİ",
+  "bershka: Yıldız desenli iPhone cep telefonu kılıfı",
+  "bershka: iPhone baskılı cep telefonu kılıfı",
   "pullandbear: Pötikareli çatal bıçak kılıfı",
   "pullandbear: Acı biber ve ışıltı detaylı iPhone kılıfı",
-  "pullandbear: Çizgili valiz kılıfı",
   "pullandbear: Basic iPhone kılıfı",
+  "pullandbear: Çizgili valiz kılıfı",
   "pullandbear: Sticker'lı iPhone kılıfı",
   "pullandbear: Vantuzlu iPhone kılıfı",
   "pullandbear: Stitch iPhone Kılıfı",
   "pullandbear: Meyve desenli şeffaf iPhone kılıfı",
   "pullandbear: Çiçekli iPhone kılıfı",
-  "pullandbear: Kalp Desenli Ayna Efektli iPhone Kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
+  "pullandbear: Kalp Desenli Ayna Efektli iPhone Kılıfı",
   "pullandbear: Puantiyeli iPhone Kılıfı",
   "pullandbear: Yengeç Desenli iPhone Kılıfı",
+  "pullandbear: Basic iPhone kılıfı",
   "pullandbear: Leopar desenli iPhone kılıfı",
   "pullandbear: Dudak baskılı aynalı iPhone kılıfı",
-  "pullandbear: Basic iPhone kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
   "pullandbear: Kontrast kenarlı iPhone kılıfı",
   "pullandbear: Çizgili kalpli iPhone kılıfı",
