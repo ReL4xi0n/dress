@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T14:36:11+03:00",
+ "generated": "2027-01-02T13:51:52+03:00",
  "brands": [
   {
    "id": "zara",
@@ -12,39 +12,39 @@
   {
    "id": "bershka",
    "name": "Bershka",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 2423,
+   "count": 1681,
    "since": "2026-12-25"
   },
   {
    "id": "pullandbear",
    "name": "Pull&Bear",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 2939,
+   "count": 2529,
    "since": "2026-12-25"
   },
   {
    "id": "hm",
    "name": "H&M",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 8631,
+   "count": 8600,
    "since": "2026-12-25"
   },
   {
    "id": "void",
    "name": "VOID",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 430,
+   "count": 428,
    "since": "2026-12-25"
   },
   {
    "id": "thedad",
    "name": "The Dad",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 98,
    "since": "2026-12-25"
@@ -52,63 +52,63 @@
   {
    "id": "hypetr",
    "name": "Hypetr",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 142,
+   "count": 141,
    "since": "2026-12-25"
   },
   {
    "id": "aksesuarix",
    "name": "Aksesuarix",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 1659,
+   "count": 1654,
    "since": "2026-12-25"
   },
   {
    "id": "mattwear",
    "name": "Mattwear",
    "updated": "2027-01-01",
-   "stale": false,
+   "stale": true,
    "count": 160,
    "since": "2026-12-25"
   },
   {
    "id": "hafka",
    "name": "Hafka",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 1683,
+   "count": 1668,
    "since": "2026-12-25"
   },
   {
    "id": "flawwear",
    "name": "Flawwear",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 737,
+   "count": 732,
    "since": "2026-12-25"
   },
   {
    "id": "slatra",
    "name": "Slatra",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 381,
+   "count": 375,
    "since": "2026-12-25"
   },
   {
    "id": "juniorcrime",
    "name": "Junior Crime",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 288,
+   "count": 286,
    "since": "2026-12-25"
   },
   {
    "id": "soldoutclo",
    "name": "Soldoutclo",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 242,
    "since": "2026-12-25"
@@ -116,23 +116,23 @@
   {
    "id": "lute",
    "name": "Lute Urban",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 405,
+   "count": 403,
    "since": "2026-12-25"
   },
   {
    "id": "serline",
    "name": "Serline",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 280,
+   "count": 279,
    "since": "2026-12-25"
   },
   {
    "id": "oath",
    "name": "Oath İstanbul",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 38,
    "since": "2026-12-25"
@@ -140,23 +140,23 @@
   {
    "id": "weswear",
    "name": "WesWear",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 250,
+   "count": 248,
    "since": "2026-12-25"
   },
   {
    "id": "thatway",
    "name": "ThatWay",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 162,
+   "count": 160,
    "since": "2026-12-25"
   },
   {
    "id": "ghostwear",
    "name": "Ghost Wear",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 185,
    "since": "2026-12-25"
@@ -164,7 +164,7 @@
   {
    "id": "point2124",
    "name": "Point2124",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 11,
    "since": "2026-12-25"
@@ -172,7 +172,7 @@
   {
    "id": "voyant",
    "name": "Voyant",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 42,
    "since": "2026-12-26"
@@ -180,7 +180,7 @@
   {
    "id": "witth",
    "name": "Witth",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 55,
    "since": "2026-12-28"
@@ -188,7 +188,7 @@
   {
    "id": "mushroom",
    "name": "Mushroom",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 79,
    "since": "2026-12-31"
@@ -204,7 +204,7 @@
   {
    "id": "lntstep",
    "name": "LNT Step",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
    "count": 835,
    "since": "2026-12-25"
@@ -220,9 +220,9 @@
   {
    "id": "sneakerlife",
    "name": "Sneaker Life",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "stale": false,
-   "count": 389,
+   "count": 397,
    "since": "2026-12-25"
   },
   {
@@ -278,41 +278,33 @@
   "zara: PORTFÖY",
   "bershka: Dokulu kalemlik",
   "bershka: Zımba detaylı dikdörtgen kılıf",
-  "bershka: iPhone için sushi tasarımlı telefon kılıfı",
-  "bershka: Kombinli rozet seti",
-  "bershka: Karma rozet seti",
-  "bershka: PEMBE TELEFON TUTUCU",
-  "bershka: Desenli, vakumlu iPhone telefon kılıfı",
   "bershka: Kroşe yaka",
+  "bershka: PEMBE TELEFON TUTUCU",
   "bershka: iPhone baskılı cep telefonu kılıfı",
   "bershka: CHOCOLATE SCENT DUDAK RENKLENDİRİCİSİ",
   "bershka: Yıldız desenli iPhone cep telefonu kılıfı",
-  "pullandbear: Acı biber ve ışıltı detaylı iPhone kılıfı",
-  "pullandbear: Pötikareli çatal bıçak kılıfı",
   "pullandbear: Basic iPhone kılıfı",
-  "pullandbear: Sticker'lı iPhone kılıfı",
-  "pullandbear: Stitch iPhone Kılıfı",
   "pullandbear: Çizgili valiz kılıfı",
   "pullandbear: Meyve desenli şeffaf iPhone kılıfı",
+  "pullandbear: Sticker'lı iPhone kılıfı",
+  "pullandbear: Kalp Desenli Ayna Efektli iPhone Kılıfı",
+  "pullandbear: Acı biber ve ışıltı detaylı iPhone kılıfı",
+  "pullandbear: Stitch iPhone Kılıfı",
   "pullandbear: Çiçekli iPhone kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
-  "pullandbear: Vantuzlu iPhone kılıfı",
-  "pullandbear: Kalp Desenli Ayna Efektli iPhone Kılıfı",
   "pullandbear: Basic iPhone kılıfı",
-  "pullandbear: Leopar desenli iPhone kılıfı",
-  "pullandbear: Yengeç Desenli iPhone Kılıfı",
   "pullandbear: Puantiyeli iPhone Kılıfı",
-  "pullandbear: Dudak baskılı aynalı iPhone kılıfı",
-  "pullandbear: Çizgili kalpli iPhone kılıfı",
+  "pullandbear: Leopar desenli iPhone kılıfı",
   "pullandbear: Dantel iPhone kılıfı",
   "pullandbear: Kontrast kenarlı iPhone kılıfı",
+  "pullandbear: Çizgili kalpli iPhone kılıfı",
   "pullandbear: Kapaklı çatal bıçak kılıfı",
   "pullandbear: Rulo çatal bıçak taşıma kılıfı",
   "hm: Onarım Amaçlı Jarse Yama",
+  "hm: 6'lı Ütüyle Yapıştırılan Mini Yama",
   "hm: Lastik Örgülü Köpek Kazağı",
   "hm: Paslanmaz Çelik Su Şişesi",
   "hm: MAMA Bel Bandı Genişletici",
-  "hm: 6'lı Ütüyle Yapıştırılan Mini Yama",
   "hm: Mantar Yoga Bloku",
   "hm: 2'li Direnç Bandı",
   "hm: Yün Dinlenme Matı",
@@ -327,8 +319,9 @@
   "hm: Pelüş Köpek Ceketi",
   "hm: MAMA Before & After 2 Parçalı Set",
   "hm: Asimetrik Pelerin Üst",
+  "hm: İnce Triko Köpek Kazağı",
+  "hm: Kotlar için Onarım Yaması",
   "hm: Köpek Atkısı",
-  "hm: Pofuduk Köpek Ceketi",
   "hypetr: 48'li Sticker Set",
   "aksesuarix: Eru X Aksesuarix",
   "aksesuarix: Led Işıklı Peluş Yıldız Yastık FT2508BY",
